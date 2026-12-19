@@ -103,6 +103,15 @@ function registerStore(){
   var city = document.getElementById('storeCity').value.trim();
   if(!name || !phone){ alert('عبي اسم المتجر ورقم الواتساب'); return; }
   db.collection("stores").add({
+    db.collection("stores").add({
+    storeName: name,
+    sellerPhone: phone,
+    city: city,
+    status: "pending",
+    createdAt: new Date()
+  }).then(function(){
+    document.getElementById('regMsg').innerText = "تم استلام طلبك ✅ بانتظار موافقة الإدارة، بنتواصل معك واتساب";
+  });
     storeName: name,
     sellerPhone: phone,
     city: city,
