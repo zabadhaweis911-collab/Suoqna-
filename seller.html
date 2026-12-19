@@ -3,41 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة تحكم البائع - سوقنا</title>
+<title>دخول البائع - سوقنا حضرموت</title>
 <style>
 body{font-family:system-ui; background:#f5f5f5; margin:0; padding:15px;}
 .box{background:#fff; padding:20px; border-radius:15px; max-width:450px; margin:20px auto; box-shadow:0 2px 10px #0001;}
-input,select{width:100%; padding:13px; margin:7px 0; border:1px solid #ddd; border-radius:10px; box-sizing:border-box;}
+input{width:100%; padding:13px; margin:7px 0; border:1px solid #ddd; border-radius:10px; box-sizing:border-box;}
 button{background:#0a7a42; color:#fff; border:0; padding:14px; width:100%; border-radius:12px; font-size:16px; font-weight:bold;}
-h2{text-align:center; margin:0 0 10px;}
-p{color:#666; font-size:14px; text-align:center;}
+h2{text-align:center;} p{color:#666; font-size:14px; text-align:center;}
 .hidden{display:none;}
 </style>
 </head>
 <body>
-
 <div class="box" id="loginBox">
   <h2>🛍️ دخول البائع</h2>
-  <p>ادخل بيانات متجرك اللي سجلته في سوقنا</p>
-  <input id="storeName" placeholder="اسم المتجر - مثال: الأناقة">
-  <input id="sellerPhone" placeholder="رقم واتسابك - مثال: 777123456">
+  <p>سوق حضرموت - ادخل بيانات متجرك المعتمد</p>
+  <input id="storeName" placeholder="اسم المتجر">
+  <input id="sellerPhone" placeholder="رقم واتسابك">
   <button onclick="login()">دخول لوحة التحكم</button>
   <p>ما عندك متجر؟ <a href="index.html">سجل متجرك من هنا</a></p>
 </div>
-
 <div class="box hidden" id="dashBox">
   <h2 id="welcome">أهلاً فيك 👋</h2>
-  <p>أضف منتج جديد لمتجرك</p>
-  <input id="pName" placeholder="اسم المنتج - مثال: عباية أنيقة">
-  <input id="pPrice" type="number" placeholder="السعر بالريال - مثال: 50000">
-  <input id="pCity" placeholder="المدينة - مثال: عدن">
+  <input id="pName" placeholder="اسم المنتج">
+  <input id="pPrice" type="number" placeholder="السعر بالريال">
+  <input id="pCity" placeholder="المدينة - مثال: الشحر">
   <input id="pImage" placeholder="رابط صورة المنتج">
-  <input id="pDesc" placeholder="وصف قصير للمنتج (اختياري)">
-  <button onclick="addProduct()">+ نشر المنتج في سوقنا</button>
+  <input id="pDesc" placeholder="وصف قصير (اختياري)">
+  <button onclick="addProduct()">+ نشر المنتج</button>
   <p id="msg" style="color:green; font-weight:bold;"></p>
   <p><a href="index.html">شوف متجرك في السوق</a></p>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
@@ -52,45 +47,31 @@ var firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
-var myStore = "";
-var myPhone = "";
-
+var myStore=""; var myPhone="";
 function login(){
-  myStore = document.getElementById('storeName').value.trim();
-  myPhone = document.getElementById('sellerPhone').value.trim();
-  if(!myStore || !myPhone){ alert('عبي اسم المتجر ورقمك'); return; }
+  myStore=document.getElementById('storeName').value.trim();
+  myPhone=document.getElementById('sellerPhone').value.trim();
+  if(!myStore||!myPhone){alert('عبي اسم المتجر ورقمك');return;}
   db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
-    if(snap.empty){
-      alert('المتجر غير موجود، سجل متجرك أولاً في سوقنا، أو تواصل مع الإدارة');
-    } else {
-      document.getElementById('loginBox').classList.add('hidden');
-      document.getElementById('dashBox').classList.remove('hidden');
-      document.getElementById('welcome').innerText = "أهلاً متجر " + myStore + " 👋";
-    }
+    if(snap.empty){alert('المتجر غير موجود، سجل متجرك أولاً');return;}
+    var data=snap.docs[0].data();
+    if(data.status==="pending"){alert('⏳ طلبك قيد المراجعة، بانتظار موافقة الإدارة، بنتواصل معك واتساب');return;}
+    if(data.status==="rejected"){alert('❌ تم رفض طلب متجرك، تواصل مع الإدارة');return;}
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('dashBox').classList.remove('hidden');
+    document.getElementById('welcome').innerText="أهلاً متجر "+myStore+" 👋";
   });
 }
-
 function addProduct(){
-  var name = document.getElementById('pName').value;
-  var price = document.getElementById('pPrice').value;
-  var city = document.getElementById('pCity').value;
-  var image = document.getElementById('pImage').value;
-  var desc = document.getElementById('pDesc').value;
-  if(!name || !price || !image){ alert('عبي اسم المنتج والسعر ورابط الصورة'); return; }
-  db.collection("products").add({
-    name: name,
-    price: Number(price),
-    city: city,
-    image: image,
-    description: desc,
-    storeName: myStore,
-    sellerPhone: myPhone,
-    createdAt: new Date()
-  }).then(function(){
-    document.getElementById('msg').innerText = "تم نشر المنتج ✅ شوفه في السوق الآن";
-    document.getElementById('pName').value="";
-    document.getElementById('pPrice').value="";
-    document.getElementById('pImage').value="";
+  var name=document.getElementById('pName').value;
+  var price=document.getElementById('pPrice').value;
+  var city=document.getElementById('pCity').value;
+  var image=document.getElementById('pImage').value;
+  var desc=document.getElementById('pDesc').value;
+  if(!name||!price||!image){alert('عبي اسم المنتج والسعر ورابط الصورة');return;}
+  db.collection("products").add({name:name,price:Number(price),city:city,image:image,description:desc,storeName:myStore,sellerPhone:myPhone,createdAt:new Date()}).then(function(){
+    document.getElementById('msg').innerText="تم نشر المنتج ✅";
+    document.getElementById('pName').value="";document.getElementById('pPrice').value="";document.getElementById('pImage').value="";
   });
 }
 </script>
