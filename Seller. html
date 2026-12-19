@@ -42,14 +42,17 @@ p{color:#666; font-size:14px; text-align:center;}
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
 // نفس الـ Config حق موقعك الرئيسي، انسخه من index.html
-var firebaseConfig = {
-  apiKey: "حط_هنا_apiKey_نفس_حق_موقعك",
-  authDomain: "حط_هنا_authDomain",
-  projectId: "حط_هنا_projectId",
-  storageBucket: "حط_هنا_storageBucket",
-  messagingSenderId: "حط_هنا_messagingSenderId",
-  appId: "حط_هنا_appId"
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
+  authDomain: "suoqna-a45d3.firebaseapp.com",
+  projectId: "suoqna-a45d3",
+  storageBucket: "suoqna-a45d3.firebasestorage.app",
+  messagingSenderId: "625555499147",
+  appId: "1:625555499147:web:2853a543400f6796260c8e",
+  measurementId: "G-22XLQX2B9W"
 };
+
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
 var myStore = "";
