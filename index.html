@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سوقنا - Suqna</title>
 <style>
-body{font-family:sans-serif;background:#f5f5f5;margin:0;padding-bottom:20px}
+body{font-family:sans-serif;background:#f5f5f5;margin:0;padding-bottom:90px}
 header{background:#16a34a;color:#fff;padding:20px;text-align:center}
 header h1{margin:0;font-size:32px}
 .search{padding:15px;text-align:center}
@@ -19,6 +19,11 @@ header h1{margin:0;font-size:32px}
 .price{color:#16a34a;font-weight:bold}
 .btn{display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px}
 .add{display:block;margin:15px;background:#111;color:#fff;text-align:center;padding:15px;border-radius:15px;text-decoration:none;font-weight:bold}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0;z-index:99}
+.nav a{flex:1;text-align:center;text-decoration:none;color:#555;font-size:13px}
+.nav a b{display:block;font-size:20px}
+.nav a.active{color:#16a34a}
+.section{background:#fff;margin:15px;padding:15px;border-radius:15px}
 </style>
 </head>
 <body>
@@ -32,5 +37,14 @@ header h1{margin:0;font-size:32px}
 <div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div><b>نايك أصلي</b><p>عدن - الشيخ عثمان</p><div class="price">45,000 ريال</div><a class="btn" href="https://wa.me/967739412557?text=مرحبا، أريد حذاء نايك">💬 واتساب</a></div></div>
 </div>
 <a class="add" href="https://wa.me/967739412557?text=مرحبا، أريد أضف إعلان في سوقنا">+ أضف إعلانك مجانا</a>
+<div class="section" id="stores"><h3>🏪 المتاجر</h3><p>متجر حضرموت للجوالات - الشحر ر<br>متجر الريدة للسيارات - الريدةالشرقية<br>متجر الشحر للعقار - الشحر ر</p></div>
+<div class="section" id="orders"><h3>🧾 الطلبات</h3><p>ما عندك طلبات بعد. لما تطلب من واتساب، بيوصلك التأكيد هنا.</p></div>
+<div class="section" id="account"><h3>👤 حسابي</h3><p>الاسم: زائر<br>المدينة: عدن<br><a href="https://wa.me/967739412557?text=مرحبا، أريد افتح متجر في سوقنا">افتح متجرك مجانا</a></p></div>
+<div class="nav">
+<a href="#" class="active"><b>🏠</b>الرئيسية</a>
+<a href="#stores"><b>🏪</b>المتاجر</a>
+<a href="#orders"><b>🧾</b>الطلبات</a>
+<a href="#account"><b>👤</b>حسابي</a>
+</div>
 </body>
 </html>
