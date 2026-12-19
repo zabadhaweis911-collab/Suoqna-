@@ -28,6 +28,50 @@ header h1{margin:0;font-size:32px}
 </head>
 <body>
 <header><h1>🛒 سوقنا</h1><p>بيع واشتري في حضرموت - سهل وسريع</p></header>
+  <!-- زر أضف متجرك -->
+<div style="text-align:center; padding:15px; background:#fff; margin:10px; border-radius:15px; box-shadow:0 2px 8px #0001;">
+  <h2 style="margin:0 0 5px;">عندك متجر؟ 🛍️</h2>
+  <p style="margin:0 0 12px; color:#666; font-size:14px;">اعرض منتجاتك في سوقنا مجاناً ووصل لآلاف الزباين في حضرموت</p>
+  <button onclick="document.getElementById('sellerForm').style.display='block'; this.style.display='none'" style="background:#0a7a42; color:#fff; border:0; padding:12px 30px; border-radius:25px; font-size:16px; font-weight:bold;">+ أضف متجرك مجاناً</button>
+
+  <div id="sellerForm" style="display:none; text-align:right; margin-top:15px;">
+    <input id="storeName" placeholder="اسم المتجر - مثال: متجر النور للعطور" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="sellerName" placeholder="اسمك" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <input id="sellerPhone" placeholder="رقم واتسابك - مثال: 777123456" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <select id="sellerCity" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+      <option>عدن</option>
+      <option>المكلا</option>
+      <option>سيئون</option>
+      <option>الشحر</option>
+      <option>تريم</option>
+      <option>غيل باوزير</option>
+      <option>أخرى</option>
+    </select>
+    <input id="sellerSell" placeholder="وش تبيع؟ - مثال: عطور، جوالات، ملابس" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
+    <button onclick="sendSeller()" style="background:#25D366; color:#fff; border:0; padding:13px; width:100%; border-radius:12px; font-size:16px; font-weight:bold; margin-top:8px;">ارسال طلب إضافة متجر عبر واتساب</button>
+  </div>
+</div>
+
+<script>
+function sendSeller(){
+  var store = document.getElementById('storeName').value;
+  var name = document.getElementById('sellerName').value;
+  var phone = document.getElementById('sellerPhone').value;
+  var city = document.getElementById('sellerCity').value;
+  var sell = document.getElementById('sellerSell').value;
+  if(!store || !name || !phone){
+    alert('عبي اسم المتجر واسمك ورقمك أولاً');
+    return;
+  }
+  var msg = "طلب إضافة متجر جديد في سوقنا%0A%0A" +
+  "اسم المتجر: " + store + "%0A" +
+  "اسم البائع: " + name + "%0A" +
+  "رقم البائع: " + phone + "%0A" +
+  "المدينة: " + city + "%0A" +
+  "يبيع: " + sell;
+  window.open("https://wa.me/967739412557?text=" + msg);
+}
+</script>
 <div class="search"><input placeholder="🔍 دور على أي شي... جوال، سيارة، بيت..."></div>
 <div class="cats"><button>الكل</button><button>📱 جوالات</button><button>🚗 سيارات</button><button>🏠 عقارات</button><button>👗 ملابس</button></div>
 <div class="grid">
