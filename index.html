@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوقنا - Suqna</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;margin:0}
+header{background:#16a34a;color:#fff;padding:20px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin:5px 0 0}
+.search{padding:15px;text-align:center}
+.search input{width:90%;max-width:500px;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.cats{display:flex;gap:10px;overflow:auto;padding:0 15px}
+.cats button{border:0;background:#fff;padding:10px 18px;border-radius:20px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.card{background:#fff;border-radius:15px;overflow:hidden}
+.card img{width:100%;height:140px;object-fit:cover}
+.card div{padding:10px}
+.price{color:#16a34a;font-weight:bold}
+.btn{display:block;background:#16a34a;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px}
+.add{position:fixed;bottom:20px;left:20px;right:20px;background:#111;color:#fff;text-align:center;padding:15px;border-radius:15px;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>🛒 سوقنا</h1><p>بيع واشتري في عدن - سهل وسريع</p></header>
+<div class="search"><input placeholder="🔍 دور على أي شي... جوال، سيارة، بيت..."></div>
+<div class="cats"><button>الكل</button><button>📱 جوالات</button><button>🚗 سيارات</button><button>🏠 عقارات</button><button>👗 ملابس</button><button>💻 إلكترونيات</button></div>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"><div><b>ايفون 13 برو</b><p>عدن - خور مكسر</p><div class="price">450,000 ريال</div><a class="btn" href="#">تواصل واتساب</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500"><div><b>تويوتا كورولا 2018</b><p>عدن - المنصورة</p><div class="price">8,500,000 ريال</div><a class="btn" href="#">تواصل واتساب</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500"><div><b>شقة للإيجار</b><p>عدن - كريتر</p><div class="price">150,000 / شهريا</div><a class="btn" href="#">تواصل واتساب</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div><b>نايك أصلي</b><p>عدن - الشيخ عثمان</p><div class="price">45,000 ريال</div><a class="btn" href="#">تواصل واتساب</a></div></div>
+</div>
+<a class="add" href="#">+ أضف إعلانك مجانا</a>
+</body>
+</html>
