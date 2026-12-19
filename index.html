@@ -2,113 +2,142 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سوقنا - Suqna</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوقنا - سوق حضرموت الإلكتروني</title>
 <style>
-body{font-family:sans-serif;background:#f5f5f5;margin:0;padding-bottom:90px}
-header{background:#16a34a;color:#fff;padding:20px;text-align:center}
-header h1{margin:0;font-size:32px}
-.search{padding:15px;text-align:center}
-.search input{width:90%;max-width:500px;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.cats{display:flex;gap:10px;overflow:auto;padding:0 15px}
-.cats button{border:0;background:#fff;padding:10px 18px;border-radius:20px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#fff;border-radius:15px;overflow:hidden}
-.card img{width:100%;height:140px;object-fit:cover}
-.card div{padding:10px}
-.price{color:#16a34a;font-weight:bold}
-.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;margin-top:8px}
-.add{display:block;margin:15px;background:#111;color:#fff;text-align:center;padding:15px;border-radius:15px;text-decoration:none;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0;z-index:99}
-.nav a{flex:1;text-align:center;text-decoration:none;color:#555;font-size:13px}
-.nav a b{display:block;font-size:20px}
-.nav a.active{color:#16a34a}
-.section{background:#fff;margin:15px;padding:15px;border-radius:15px}
+*{box-sizing:border-box;}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding:0;}
+header{background:#0a7a42; color:#fff; padding:20px 15px; text-align:center;}
+header h1{margin:0; font-size:28px;}
+header p{margin:5px 0 0; opacity:.9;}
+.top{max-width:900px; margin:15px auto; padding:0 12px; display:flex; gap:8px; flex-wrap:wrap;}
+.top input{flex:1; min-width:160px; padding:12px; border:1px solid #ddd; border-radius:10px; background:#fff;}
+.btns{max-width:900px; margin:0 auto; padding:0 12px; display:flex; gap:8px; flex-wrap:wrap;}
+.btns a, .btns button{flex:1; min-width:160px; text-align:center; padding:14px; border-radius:12px; font-weight:bold; font-size:15px; border:0; cursor:pointer; text-decoration:none;}
+.btn-green{background:#0a7a42; color:#fff;}
+.btn-black{background:#111; color:#fff;}
+.grid{max-width:900px; margin:15px auto; padding:0 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
+.card{background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 2px 8px #0001; padding-bottom:10px;}
+.card img{width:100%; height:160px; object-fit:cover; background:#eee;}
+.card h3{margin:8px 10px 3px; font-size:16px;}
+.card p{margin:2px 10px; color:#666; font-size:13px;}
+.price{color:#0a7a42 !important; font-weight:bold; font-size:16px !important;}
+.wa{display:block; margin:10px; background:#25D366; color:#fff; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold;}
+.box{background:#fff; padding:18px; border-radius:15px; max-width:500px; margin:15px auto; box-shadow:0 2px 10px #0001;}
+.box input{width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; border-radius:10px;}
+.box button{background:#0a7a42; color:#fff; border:0; padding:13px; width:100%; border-radius:12px; font-weight:bold; font-size:16px;}
+.hidden{display:none;}
+.center{text-align:center; color:#666;}
+.cities{max-width:900px; margin:10px auto; padding:0 12px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
+.cities span{background:#fff; border:1px solid #ddd; padding:7px 12px; border-radius:20px; font-size:13px; cursor:pointer;}
 </style>
 </head>
 <body>
-<header><h1>🛒 سوقنا</h1><p>بيع واشتري في حضرموت - سهل وسريع</p></header>
-  <!-- زر أضف متجرك -->
-<div style="text-align:center; padding:15px; background:#fff; margin:10px; border-radius:15px; box-shadow:0 2px 8px #0001;">
-  <h2 style="margin:0 0 5px;">عندك متجر؟ 🛍️</h2>
-  <p style="margin:0 0 12px; color:#666; font-size:14px;">اعرض منتجاتك في سوقنا مجاناً ووصل لآلاف الزباين في حضرموت</p>
-  <button onclick="document.getElementById('sellerForm').style.display='block'; this.style.display='none'" style="background:#0a7a42; color:#fff; border:0; padding:12px 30px; border-radius:25px; font-size:16px; font-weight:bold;">+ أضف متجرك مجاناً</button>
 
-  <div id="sellerForm" style="display:none; text-align:right; margin-top:15px;">
-    <input id="storeName" placeholder="اسم المتجر - مثال: متجر النور للعطور" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="sellerName" placeholder="اسمك" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <input id="sellerPhone" placeholder="رقم واتسابك - مثال: 777123456" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <select id="sellerCity" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-      <option>عدن</option>
-      <option>المكلا</option>
-      <option>سيئون</option>
-      <option>الشحر</option>
-      <option>تريم</option>
-      <option>غيل باوزير</option>
-      <option>أخرى</option>
-    </select>
-    <input id="sellerSell" placeholder="وش تبيع؟ - مثال: عطور، جوالات، ملابس" style="width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;">
-    <button onclick="sendSeller()" style="background:#25D366; color:#fff; border:0; padding:13px; width:100%; border-radius:12px; font-size:16px; font-weight:bold; margin-top:8px;">ارسال طلب إضافة متجر عبر واتساب</button>
-  </div>
+<header>
+  <h1>🛒 سوقنا</h1>
+  <p>سوق حضرموت الإلكتروني - من التاجر للزبون مباشرة واتساب</p>
+  <p>المكلا - الشحر - سيئون - غيل باوزير - تريم - كل حضرموت</p>
+</header>
+
+<div class="cities">
+  <span onclick="setCity('')">كل حضرموت</span>
+  <span onclick="setCity('المكلا')">المكلا</span>
+  <span onclick="setCity('الشحر')">الشحر</span>
+  <span onclick="setCity('سيئون')">سيئون</span>
+  <span onclick="setCity('غيل باوزير')">غيل باوزير</span>
+  <span onclick="setCity('تريم')">تريم</span>
 </div>
 
-<script>
-function sendSeller(){
-  var store = document.getElementById('storeName').value;
-  var name = document.getElementById('sellerName').value;
-  var phone = document.getElementById('sellerPhone').value;
-  var city = document.getElementById('sellerCity').value;
-  var sell = document.getElementById('sellerSell').value;
-  if(!store || !name || !phone){
-    alert('عبي اسم المتجر واسمك ورقمك أولاً');
-    return;
-  }
-  var msg = "طلب إضافة متجر جديد في سوقنا%0A%0A" +
-  "اسم المتجر: " + store + "%0A" +
-  "اسم البائع: " + name + "%0A" +
-  "رقم البائع: " + phone + "%0A" +
-  "المدينة: " + city + "%0A" +
-  "يبيع: " + sell;
-  window.open("https://wa.me/967739412557?text=" + msg);
-}
-</script>
-<div class="search"><input placeholder="🔍 دور على أي شي... جوال، سيارة، بيت..."></div>
-<div class="cats"><button>الكل</button><button>📱 جوالات</button><button>🚗 سيارات</button><button>🏠 عقارات</button><button>👗 ملابس</button></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"><div><b>ايفون 13 برو</b><p>عدن - خور مكسر</p><div class="price">450,000 ريال</div><a class="btn" href="https://wa.me/967739412557?text=مرحبا، أريد ايفون 13 برو">💬 واتساب</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500"><div><b>تويوتا كورولا 2018</b><p>عدن - المنصورة</p><div class="price">8,500,000 ريال</div><a class="btn" href="https://wa.me/967739412557?text=مرحبا، أريد تويوتا كورولا 2018">💬 واتساب</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500"><div><b>شقة للإيجار</b><p>عدن - كريتر</p><div class="price">150,000 / شهريا</div><a class="btn" href="https://wa.me/967739412557?text=مرحبا، أريد الشقة للإيجار">💬 واتساب</a></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><div><b>نايك أصلي</b><p>عدن - الشيخ عثمان</p><div class="price">45,000 ريال</div><a class="btn" href="https://wa.me/967739412557?text=مرحبا، أريد حذاء نايك">💬 واتساب</a></div></div>
+<div class="top">
+  <input id="searchInput" placeholder="🔍 دور على منتج... مثال: عباية" oninput="loadProducts()">
+  <input id="cityFilter" placeholder="المدينة - مثال: الشحر" oninput="loadProducts()">
 </div>
-<a class="add" href="https://wa.me/967739412557?text=مرحبا، أريد أضف إعلان في سوقنا">+ أضف إعلانك مجانا</a>
-<div class="section" id="stores"><h3>🏪 المتاجر</h3><p>متجر حضرموت للجوالات - الشحر ر<br>متجر الريدة للسيارات - الريدةالشرقية<br>متجر الشحر للعقار - الشحر ر</p></div>
-<div class="section" id="orders"><h3>🧾 الطلبات</h3><p>ما عندك طلبات بعد. لما تطلب من واتساب، بيوصلك التأكيد هنا.</p></div>
-<div class="section" id="account"><h3>👤 حسابي</h3><p>الاسم: زائر<br>المدينة: عدن<br><a href="https://wa.me/967739412557?text=مرحبا، أريد افتح متجر في سوقنا">افتح متجرك مجانا</a></p></div>
-<div class="nav">
-<a href="#" class="active"><b>🏠</b>الرئيسية</a>
-<a href="#stores"><b>🏪</b>المتاجر</a>
-<a href="#orders"><b>🧾</b>الطلبات</a>
-<a href="#account"><b>👤</b>حسابي</a>
+
+<div class="btns">
+  <button class="btn-green" onclick="showRegister()">➕ سجل متجرك مجاناً</button>
+  <a class="btn-black" href="seller.html">🛍️ دخول البائع - أضف منتجاتك</a>
 </div>
-<!-- قاعدة البيانات Firebase -->
+
+<div class="box hidden" id="registerBox">
+  <h2 style="text-align:center; margin:0;">افتح متجرك في سوقنا</h2>
+  <p class="center">عبي بياناتك، وبعدها ادخل من زر دخول البائع وانشر منتجاتك</p>
+  <input id="storeName" placeholder="اسم المتجر - مثال: الأناقة">
+  <input id="sellerPhone" placeholder="رقم واتسابك - مثال: 777123456">
+  <input id="storeCity" placeholder="المدينة - مثال: الشحر">
+  <button onclick="registerStore()">تسجيل المتجر ✅</button>
+  <p id="regMsg" style="text-align:center; color:green; font-weight:bold;"></p>
+</div>
+
+<div class="grid" id="products"></div>
+<p class="center" id="emptyMsg">جاري تحميل المنتجات...</p>
+
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
 var firebaseConfig = {
-  apiKey: "حط_هنا_apiKey",
-  authDomain: "حط_هنا_authDomain",
-  projectId: "حط_هنا_projectId",
-  storageBucket: "حط_هنا_storageBucket",
-  messagingSenderId: "حط_هنا_messagingSenderId",
-  appId: "حط_هنا_appId"
+  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
+  authDomain: "suoqna-a45d3.firebaseapp.com",
+  projectId: "suoqna-a45d3",
+  storageBucket: "suoqna-a45d3.firebasestorage.app",
+  messagingSenderId: "625555499147",
+  appId: "1:625555499147:web:2853a543400f6796260c8e",
+  measurementId: "G-22XLQX2B9W"
 };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
 
-// جلب المنتجات من قاعدة البيانات
-db.collection("products").onSnapshot(function(snapshot){
-  console.log("المنتجات من قاعدة البيانات:", snapshot.size);
-});
+function setCity(c){
+  document.getElementById('cityFilter').value = c;
+  loadProducts();
+}
+
+function showRegister(){
+  document.getElementById('registerBox').classList.remove('hidden');
+  window.scrollTo({top:200, behavior:'smooth'});
+}
+
+function registerStore(){
+  var name = document.getElementById('storeName').value.trim();
+  var phone = document.getElementById('sellerPhone').value.trim();
+  var city = document.getElementById('storeCity').value.trim();
+  if(!name || !phone){ alert('عبي اسم المتجر ورقم الواتساب'); return; }
+  db.collection("stores").add({
+    storeName: name,
+    sellerPhone: phone,
+    city: city,
+    createdAt: new Date()
+  }).then(function(){
+    document.getElementById('regMsg').innerText = "تم تسجيل متجرك بنجاح ✅ الآن اضغط دخول البائع وادخل بنفس الاسم والرقم";
+  });
+}
+
+function loadProducts(){
+  var q = document.getElementById('searchInput').value.trim();
+  var city = document.getElementById('cityFilter').value.trim();
+  db.collection("products").orderBy("createdAt","desc").get().then(function(snap){
+    var html = "";
+    var count = 0;
+    snap.forEach(function(doc){
+      var p = doc.data();
+      if(q && p.name && !p.name.includes(q)) return;
+      if(city && p.city && !p.city.includes(city)) return;
+      count++;
+      var wa = "https://wa.me/967" + (p.sellerPhone||"").replace(/^0+/,"");
+      html += '<div class="card">'
+        + '<img src="'+(p.image||'https://via.placeholder.com/300')+'" onerror="this.src=\'https://via.placeholder.com/300\'">'
+        + '<h3>'+(p.name||'منتج')+'</h3>'
+        + '<p>🏪 '+(p.storeName||'')+'</p>'
+        + '<p>📍 '+(p.city||'')+'</p>'
+        + '<p class="price">'+(p.price||0)+' ريال</p>'
+        + '<a class="wa" target="_blank" href="'+wa+'">💬 اطلب واتساب</a>'
+        + '</div>';
+    });
+    document.getElementById('products').innerHTML = html;
+    document.getElementById('emptyMsg').innerText = count==0 ? "لا توجد منتجات بعد، كن أول من ينشر في حضرموت!" : "";
+  });
+}
+loadProducts();
 </script>
 </body>
 </html>
