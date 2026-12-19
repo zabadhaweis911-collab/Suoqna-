@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كل المتاجر - سوقنا</title>
+<style>
+*{box-sizing:border-box;}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding:0; padding-bottom:80px;}
+header{background:#0a7a42; color:#fff; padding:20px; text-align:center;}
+header h1{margin:0;}
+.grid{max-width:900px; margin:15px auto; padding:0 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
+.card{background:#fff; border-radius:15px; padding:15px; text-align:center; box-shadow:0 2px 8px #0001;}
+.card h3{margin:5px 0;}
+.card p{margin:3px 0; color:#666; font-size:13px;}
+.card a{display:block; background:#25D366; color:#fff; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px;}
+.card button{display:block; width:100%; background:#111; color:#fff; padding:10px; border:0; border-radius:10px; font-weight:bold; margin-top:5px; cursor:pointer;}
+.bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex; justify-content:space-around; padding:8px 0 12px; z-index:100;}
+.bottom-nav a{text-decoration:none; color:#666; text-align:center; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:2px;}
+.bottom-nav a.active{color:#0a7a42; font-weight:bold;}
+.bottom-nav span{font-size:22px;}
+</style>
+</head>
+<body>
+<header><h1>🏪 كل المتاجر</h1><p>متاجر حضرموت - المكلا - الشحر - سيئون - تريم</p></header>
+<div class="grid" id="stores"></div>
+<p id="msg" style="text-align:center; color:#666;">جاري تحميل المتاجر...</p>
+
+<div class="bottom-nav">
+  <a href="index.html"><span>🏠</span>الرئيسية</a>
+  <a href="stores.html" class="active"><span>🏪</span>المتاجر</a>
+  <a href="seller.html"><span>🧾</span>الطلبات</a>
+  <a href="seller.html"><span>👤</span>حسابي</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig = {
+  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
+  authDomain: "suoqna-a45d3.firebaseapp.com",
+  projectId: "suoqna-a45d3",
+  storageBucket: "suoqna-a45d3.firebasestorage.app",
+  messagingSenderId: "625555499147",
+  appId: "1:625555499147:web:2853a543400f6796260c8e",
+  measurementId: "G-22XLQX2B9W"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+db.collection("stores").get().then(function(snap){
+  var html = "";
+  snap.forEach(function(doc){
+    var s = doc.data();
+    if(s.status !== "approved") return;
+    var cleanPhone = (s.sellerPhone||"").toString().replace(/^0+/,"");
+    var wa = "https://wa.me/967" + cleanPhone;
+    html += '<div class="card"><div style="font-size:40px;">🏪</div><h3>'+(s.storeName||'متجر')+'</h3><p>📍 '+(s.city||'')+'</p><p>📱 '+(s.sellerPhone||'')+'</p><a target="_blank" href="'+wa+'">💬 واتساب المتجر</a><button onclick="location.href=\'index.html?store='+encodeURIComponent(s.storeName)+'\'">🛍️ شوف منتجاته</button></div>';
+  });
+  document.getElementById('stores').innerHTML = html;
+  document.getElementById('msg').innerText = html=="" ? "لا توجد متاجر مقبولة بعد" : "";
+});
+</script>
+</body>
+</html>
