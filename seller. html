@@ -41,9 +41,7 @@ p{color:#666; font-size:14px; text-align:center;}
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-// نفس الـ Config حق موقعك الرئيسي، انسخه من index.html
-
-const firebaseConfig = {
+var firebaseConfig = {
   apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
   authDomain: "suoqna-a45d3.firebaseapp.com",
   projectId: "suoqna-a45d3",
@@ -52,7 +50,6 @@ const firebaseConfig = {
   appId: "1:625555499147:web:2853a543400f6796260c8e",
   measurementId: "G-22XLQX2B9W"
 };
-
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
 var myStore = "";
@@ -62,7 +59,6 @@ function login(){
   myStore = document.getElementById('storeName').value.trim();
   myPhone = document.getElementById('sellerPhone').value.trim();
   if(!myStore || !myPhone){ alert('عبي اسم المتجر ورقمك'); return; }
-  // نتحقق هل المتجر موجود ومعتمد
   db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
     if(snap.empty){
       alert('المتجر غير موجود، سجل متجرك أولاً في سوقنا، أو تواصل مع الإدارة');
