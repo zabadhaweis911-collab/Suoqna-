@@ -46,5 +46,25 @@ header h1{margin:0;font-size:32px}
 <a href="#orders"><b>🧾</b>الطلبات</a>
 <a href="#account"><b>👤</b>حسابي</a>
 </div>
+<!-- قاعدة البيانات Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig = {
+  apiKey: "حط_هنا_apiKey",
+  authDomain: "حط_هنا_authDomain",
+  projectId: "حط_هنا_projectId",
+  storageBucket: "حط_هنا_storageBucket",
+  messagingSenderId: "حط_هنا_messagingSenderId",
+  appId: "حط_هنا_appId"
+};
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+
+// جلب المنتجات من قاعدة البيانات
+db.collection("products").onSnapshot(function(snapshot){
+  console.log("المنتجات من قاعدة البيانات:", snapshot.size);
+});
+</script>
 </body>
 </html>
