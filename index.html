@@ -118,6 +118,29 @@ function renderDotsMenu(){
 }
 renderNav();
 renderDotsMenu();
+  // === إضافة فقط: إذا المالك حذف متجري، اطردني تماتيك وارجعني زائر ===
+function checkMyStoreDeleted(){
+  var myStore = localStorage.getItem('myStoreName');
+  if(!myStore) return;
+  if(localStorage.getItem('isOwner')==='1') return; // المالك ما نطرده
+  db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
+    if(snap.empty){
+      localStorage.removeItem('myStoreName');
+      localStorage.removeItem('myStorePhone');
+      alert('⛔ تم حذف متجرك من قبل إدارة سوقنا');
+      location.reload();
+    } else {
+      var s = snap.docs[0].data();
+      if(s.status==='مرفوض'){
+        localStorage.removeItem('myStoreName');
+        localStorage.removeItem('myStorePhone');
+        alert('⛔ تم رفض متجرك من قبل الإدارة');
+        location.reload();
+      }
+    }
+  });
+}
+checkMyStoreDeleted();
 
 // فتح / اغلاق قائمة الثلاث نقاط
 document.getElementById('dotsBtn').addEventListener('click', function(e){
