@@ -20,7 +20,6 @@ header .cartCount{position:absolute; top:-8px; left:-8px; background:#fff; color
 .thumbs{display:flex; gap:10px; margin-top:12px; overflow-x:auto;}
 .thumbs img{width:80px; height:80px; object-fit:cover; border-radius:14px; border:2px solid #eee; cursor:pointer; flex-shrink:0;}
 .thumbs img.active{border-color:#ff6a00;}
-.more{width:80px; height:80px; border-radius:14px; background:#f5f5f5; display:flex; align-items:center; justify-content:center; color:#888; font-size:14px; flex-shrink:0;}
 .info{background:#fff; margin:14px; padding:16px; border-radius:22px;}
 .badges{display:flex; gap:8px;}
 .cat{background:#fff8e1; color:#f9a825; padding:7px 14px; border-radius:20px; font-weight:bold; font-size:14px;}
@@ -53,8 +52,7 @@ h1{font-size:22px; line-height:1.6; margin:14px 0 6px;}
 
 <header>
   <div style="display:flex; gap:14px; align-items:center;">
-    <span class="icon" onclick="history.back()">⋮</span>
-    <span class="icon" onclick="openCart()">🛒<span class="cartCount" id="cartCount">2</span></span>
+    <span class="icon" onclick="openCart()">🛒<span class="cartCount" id="cartCount">0</span></span>
   </div>
   <b>تفاصيل المنتج</b>
   <span class="icon" onclick="history.back()">→</span>
@@ -62,7 +60,7 @@ h1{font-size:22px; line-height:1.6; margin:14px 0 6px;}
 
 <div class="gallery">
   <div class="mainBox">
-    <span class="counter" id="counter">1 / 5</span>
+    <span class="counter" id="counter">1 / 1</span>
     <span class="heart" onclick="toggleFav(this)">♡</span>
     <img id="mainImg" src="">
     <span class="share" onclick="shareProduct()">↗</span>
@@ -72,7 +70,7 @@ h1{font-size:22px; line-height:1.6; margin:14px 0 6px;}
 
 <div class="info">
   <div class="badges">
-    <div class="cat">🏷️ <span id="pCat">اسم-التصنيف</span></div>
+    <div class="cat">🏷️ <span id="pCat">عام</span></div>
     <div class="stock">● متوفر (<span id="pQty">0</span>)</div>
   </div>
   <h1 id="pName">اسم-المنتج</h1>
@@ -101,11 +99,17 @@ h1{font-size:22px; line-height:1.6; margin:14px 0 6px;}
   <div class="total"><small>الإجمالي</small><br><b id="totalPrice">0</b></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
+var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+
 let p = JSON.parse(localStorage.getItem('currentProduct') || 'null') || {
-  name:'اسم-المنتج', price:249, old:299, cat:'اسم-التصنيف', qty:164,
+  name:'اسم-المنتج', price:249, old:299, cat:'عام', qty:164,
   desc:'وصف-المنتج-هنا - تفاصيل كاملة عن المنتج يكتبها البائع هنا.',
-  images:['https://via.placeholder.com/600x600?text=1','https://via.placeholder.com/600x600?text=2','https://via.placeholder.com/600x600?text=3','https://via.placeholder.com/600x600?text=4','https://via.placeholder.com/600x600?text=5']
+  images:['https://via.placeholder.com/600x600?text=1']
 };
 let imgs = p.images && p.images.length ? p.images : [p.img];
 let current = 0;
@@ -136,13 +140,30 @@ showImg(0);
 function toggleDesc(){ document.getElementById('pDesc').classList.toggle('open'); }
 function toggleFav(el){ el.textContent = el.textContent=='♡' ? '♥' : '♡'; }
 function shareProduct(){ if(navigator.share) navigator.share({title:p.name, text:p.name}); else alert('رابط المنتج'); }
-function openCart(){ alert('السلة'); }
+function openCart(){ alert('السلة: ' + (JSON.parse(localStorage.getItem('cart') || '[]').length) + ' منتج'); }
 function addToCart(){
+  var custName = prompt('اكتب اسمك:');
+  if(!custName) return;
+  var custPhone = prompt('اكتب رقم جوالك / واتساب:');
+  if(!custPhone) return;
   let cart = JSON.parse(localStorage.getItem('cart') || '[]');
   cart.push(p);
   localStorage.setItem('cart', JSON.stringify(cart));
   document.getElementById('cartCount').textContent = cart.length;
-  alert('تمت الإضافة إلى السلة');
+  db.collection("orders").add({
+    storeName: p.storeName || '',
+    productName: p.name || '',
+    price: p.price || 0,
+    total: p.price || 0,
+    customerName: custName,
+    customerPhone: custPhone,
+    status: "جديد",
+    createdAt: new Date()
+  }).then(function(){
+    alert('تمت الإضافة إلى السلة ✅\nوتم إرسال طلبك لصاحب المتجر، بيتواصل معك على واتساب');
+  }).catch(function(e){
+    alert('انضاف للسلة، بس ما وصل للبائع: ' + e.message);
+  });
 }
 </script>
 </body>
