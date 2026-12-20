@@ -3,178 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سوقنا - سوق حضرموت الإلكتروني</title>
+<title>سوقنا</title>
 <style>
-*{box-sizing:border-box;}
-body{font-family:system-ui; background:#f5f5f5; margin:0; padding:0; padding-bottom:80px;}
-header{background:#0a7a42; color:#fff; padding:20px 15px; text-align:center;}
-header h1{margin:0; font-size:28px;}
-header p{margin:5px 0 0; opacity:.9;}
-.top{max-width:900px; margin:15px auto; padding:0 12px; display:flex; gap:8px; flex-wrap:wrap;}
-.top input{flex:1; min-width:160px; padding:12px; border:1px solid #ddd; border-radius:10px; background:#fff;}
-.btns{max-width:900px; margin:0 auto; padding:0 12px; display:flex; gap:8px; flex-wrap:wrap;}
-.btns a, .btns button{flex:1; min-width:160px; text-align:center; padding:14px; border-radius:12px; font-weight:bold; font-size:15px; border:0; cursor:pointer; text-decoration:none;}
-.btn-green{background:#0a7a42; color:#fff;}
-.btn-black{background:#111; color:#fff;}
-.grid{max-width:900px; margin:15px auto; padding:0 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
-.card{background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 2px 8px #0001; padding-bottom:10px;}
-.card img{width:100%; height:160px; object-fit:cover; background:#eee;}
-.card h3{margin:8px 10px 3px; font-size:16px;}
-.card p{margin:2px 10px; color:#666; font-size:13px;}
-.price{color:#0a7a42 !important; font-weight:bold; font-size:16px !important;}
-.wa{display:block; margin:10px; background:#25D366; color:#fff; text-align:center; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold;}
-.box{background:#fff; padding:18px; border-radius:15px; max-width:500px; margin:15px auto; box-shadow:0 2px 10px #0001;}
-.box input{width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; border-radius:10px;}
-.box button{background:#0a7a42; color:#fff; border:0; padding:13px; width:100%; border-radius:12px; font-weight:bold; font-size:16px;}
-.hidden{display:none;}
-.center{text-align:center; color:#666;}
-.cities{max-width:900px; margin:10px auto; padding:0 12px; display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
-.cities span{background:#fff; border:1px solid #ddd; padding:7px 12px; border-radius:20px; font-size:13px; cursor:pointer;}
-.bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex; justify-content:space-around; padding:8px 0 12px; z-index:100;}
-.bottom-nav a{text-decoration:none; color:#666; text-align:center; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:2px;}
-.bottom-nav a.active{color:#0a7a42; font-weight:bold;}
-.bottom-nav span{font-size:22px;}
+*{box-sizing:border-box}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding-bottom:20px;}
+.header{background:#0a7a42; color:#fff; padding:18px 15px 20px; text-align:center; position:relative; border-radius:0 0 18px 18px;}
+.header h1{margin:0; font-size:32px;}
+.header p{margin:5px 0 0; font-size:14px; opacity:.95;}
+.dotsBtn{position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; width:42px; height:42px; border-radius:50%; font-size:24px; font-weight:bold; cursor:pointer; line-height:1;}
+.products{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;}
+.card{background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 6px #0001;}
+.card img{width:100%; height:150px; object-fit:cover;}
+.card .info{padding:10px;}
+.card .info b{display:block; font-size:15px;}
+.card .info span{font-size:13px; color:#666;}
+.price{color:#0a7a42; font-weight:bold; font-size:16px; margin-top:5px;}
+.orderBtn{width:100%; background:#25D366; color:#fff; border:0; padding:9px; border-radius:8px; font-weight:bold; margin-top:8px; cursor:pointer;}
+.empty{text-align:center; color:#999; padding:40px 10px; grid-column:1/3;}
 </style>
 </head>
 <body>
 
-<header>
-  <h1 id="logoTitle" onclick="secretTap()" style="cursor:pointer;">🛒 سوقنا</h1>
-  <p>سوق حضرموت الإلكتروني - من التاجر للزبون مباشرة واتساب</p>
-  <p>المكلا - الشحر - سيئون - غيل باوزير - تريم - كل حضرموت</p>
-</header>
-
-<div class="cities">
-  <span onclick="setCity('')">كل حضرموت</span>
-  <span onclick="setCity('المكلا')">المكلا</span>
-  <span onclick="setCity('الشحر')">الشحر</span>
-  <span onclick="setCity('سيئون')">سيئون</span>
-  <span onclick="setCity('غيل باوزير')">غيل باوزير</span>
-  <span onclick="setCity('تريم')">تريم</span>
+<div class="header">
+  <button class="dotsBtn" onclick="alert('قائمة الخيارات بنسويها في الخطوة الجاية')">⋮</button>
+  <h1>سوقنا</h1>
+  <p>سوق حضرموت الإلكتروني - كل ما تحتاجه بضغطة زر  </p>
 </div>
 
-<div class="top">
-  <input id="searchInput" placeholder="🔍 دور على منتج... مثال: عباية" oninput="loadProducts()">
-  <input id="cityFilter" placeholder="المدينة - مثال: الشحر" oninput="loadProducts()">
-</div>
+<div class="products" id="products">جاري تحميل المنتجات...</div>
 
-<div class="btns">
-  <button class="btn-green" onclick="showRegister()">➕ سجل متجرك مجاناً</button>
-  <a class="btn-black" href="seller.html">🛍️ دخول البائع - أضف منتجاتك</a>
-</div>
-
-<div class="box hidden" id="registerBox">
-  <h2 style="text-align:center; margin:0;">افتح متجرك في سوقنا</h2>
-  <p class="center">عبي بياناتك، وبعدها انتظر موافقة الإدارة</p>
-  <input id="storeName" placeholder="اسم المتجر - مثال: الأناقة">
-  <input id="sellerPhone" placeholder="رقم واتسابك - مثال: 777123456">
-  <input id="storeCity" placeholder="المدينة - مثال: الشحر">
-  <button onclick="registerStore()">تسجيل المتجر ✅</button>
-  <p id="regMsg" style="text-align:center; color:green; font-weight:bold;"></p>
-</div>
-
-<div class="grid" id="products"></div>
-<p class="center" id="emptyMsg">جاري تحميل المنتجات...</p>
-
-<div class="btns" style="margin-top:20px; margin-bottom:20px;">
-</div>
-
-<div class="bottom-nav">
-  <a href="index.html"><span>🏠</span>الرئيسية</a>
-  <a href="stores.html"><span>🏪</span>المتاجر</a>
-  <a href="admin.html" id="ownerOrdersBtn" style="display:none;"><span>🧾</span>الطلبات</a>
-  <a href="owner.html" id="ownerAccountBtn" style="display:none;"><span>👤</span>حسابي</a>
-</div>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
-  authDomain: "suoqna-a45d3.firebaseapp.com",
-  projectId: "suoqna-a45d3",
-  storageBucket: "suoqna-a45d3.firebasestorage.app",
-  messagingSenderId: "625555499147",
-  appId: "1:625555499147:web:2853a543400f6796260c8e",
-  measurementId: "G-22XLQX2B9W"
-};
+var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
-
-function setCity(c){
-  document.getElementById('cityFilter').value = c;
-  loadProducts();
-}
-
-function showRegister(){
-  var b = document.getElementById('registerBox');
-  b.classList.remove('hidden');
-  b.scrollIntoView({behavior:'smooth'});
-}
-
-function registerStore(){
-  var name = document.getElementById('storeName').value.trim();
-  var phone = document.getElementById('sellerPhone').value.trim();
-  var city = document.getElementById('storeCity').value.trim();
-  if(!name || !phone){ alert('عبي اسم المتجر ورقم الواتساب'); return; }
-  document.getElementById('regMsg').innerText = "جاري التسجيل...";
-  db.collection("stores").add({
-    storeName: name,
-    sellerPhone: phone,
-    city: city,
-    status: "pending",
-    createdAt: new Date()
-  }).then(function(){
-    document.getElementById('regMsg').innerText = "تم استلام طلبك ✅ بانتظار موافقة الإدارة، بنتواصل معك واتساب";
-  }).catch(function(e){
-    alert('صار خطأ: ' + e.message);
+db.collection("products").onSnapshot(function(snap){
+  var box=document.getElementById('products');
+  if(snap.empty){ box.innerHTML='<div class="empty">لا توجد منتجات بعد</div>'; return; }
+  var h='';
+  snap.forEach(function(doc){
+    var p=doc.data();
+    var waPhone=(p.sellerPhone||'').toString().replace(/^0+/,'');
+    var wa='https://wa.me/967'+waPhone+'?text='+encodeURIComponent('مرحبا، أبغى أطلب: '+(p.name||'')+' - '+p.price+' ريال من متجر '+(p.storeName||''));
+    h+='<div class="card"><img src="'+(p.image||'https://via.placeholder.com/300')+'"><div class="info"><b>'+(p.name||'')+'</b><span>🏪 '+(p.storeName||'')+'</span><div class="price">'+p.price+' ريال</div><button class="orderBtn" onclick="window.open(\''+wa+'\',\'_blank\')">اطلب واتساب 💬</button></div></div>';
   });
-}
-
-function loadProducts(){
-  var q = document.getElementById('searchInput').value.trim();
-  var city = document.getElementById('cityFilter').value.trim();
-  db.collection("products").get().then(function(snap){
-    var html = "";
-    var count = 0;
-    snap.forEach(function(doc){
-      var p = doc.data();
-      if(q && p.name && p.name.indexOf(q)===-1) return;
-      if(city && p.city && p.city.indexOf(city)===-1) return;
-      count++;
-      var cleanPhone = (p.sellerPhone||"").toString().replace(/^0+/,"");
-      var wa = "https://wa.me/967" + cleanPhone;
-      html += '<div class="card">'
-        + '<img src="'+(p.image||'https://via.placeholder.com/300')+'" onerror="this.src=\'https://via.placeholder.com/300\'">'
-        + '<h3>'+(p.name||'منتج')+'</h3>'
-        + '<p>🏪 '+(p.storeName||'')+'</p>'
-        + '<p>📍 '+(p.city||'')+'</p>'
-        + '<p class="price">'+(p.price||0)+' ريال</p>'
-        + '<a class="wa" target="_blank" href="'+wa+'">💬 اطلب واتساب</a>'
-        + '</div>';
-    });
-    document.getElementById('products').innerHTML = html;
-    document.getElementById('emptyMsg').innerText = count==0 ? "لا توجد منتجات بعد، كن أول من ينشر في حضرموت!" : "";
-  }).catch(function(e){
-    document.getElementById('emptyMsg').innerText = "خطأ في التحميل: " + e.message;
-  });
-}
-  var tapCount = 0;
-function secretTap(){
-  tapCount++;
-  if(tapCount >= 5){
-    tapCount = 0;
-    var code = prompt('🔐 منطقة المالك فقط\nاكتب الكود السري:');
-    if(code === "911"){
-      document.getElementById('ownerOrdersBtn').style.display = "flex";
-      document.getElementById('ownerAccountBtn').style.display = "flex";
-      alert('أهلاً مالك السوق 🔐');
-    } else {
-      alert('هذا القسم خاص بالمالك فقط');
-    }
-  }
-  setTimeout(function(){ tapCount = 0; }, 3000);
-    }
-loadProducts();
+  box.innerHTML=h;
+});
 </script>
 </body>
 </html>
