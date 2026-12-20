@@ -3,61 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كل المتاجر - سوقنا</title>
+<title>المتاجر - سوقنا</title>
 <style>
-*{box-sizing:border-box;}
-body{font-family:system-ui; background:#f5f5f5; margin:0; padding:0; padding-bottom:80px;}
-header{background:#0a7a42; color:#fff; padding:20px; text-align:center;}
-header h1{margin:0;}
-.grid{max-width:900px; margin:15px auto; padding:0 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
-.card{background:#fff; border-radius:15px; padding:15px; text-align:center; box-shadow:0 2px 8px #0001;}
-.card h3{margin:5px 0;}
-.card p{margin:3px 0; color:#666; font-size:13px;}
-.card a{display:block; background:#25D366; color:#fff; padding:10px; border-radius:10px; text-decoration:none; font-weight:bold; margin-top:10px;}
-.card button{display:block; width:100%; background:#111; color:#fff; padding:10px; border:0; border-radius:10px; font-weight:bold; margin-top:5px; cursor:pointer;}
-.bottom-nav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex; justify-content:space-around; padding:8px 0 12px; z-index:100;}
-.bottom-nav a{text-decoration:none; color:#666; text-align:center; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:2px;}
-.bottom-nav a.active{color:#0a7a42; font-weight:bold;}
-.bottom-nav span{font-size:22px;}
+*{box-sizing:border-box}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding:15px; padding-bottom:80px;}
+h2{text-align:center; margin:10px 0;}
+.topBar{background:#fff; padding:10px; border-radius:12px; display:flex; gap:8px; max-width:600px; margin:0 auto 12px;}
+.topBar input{flex:1; padding:11px; border:1px solid #ddd; border-radius:10px;}
+.topBar select{padding:11px; border:1px solid #ddd; border-radius:10px;}
+.card{background:#fff; border-radius:14px; padding:14px; margin:10px auto; max-width:600px; box-shadow:0 2px 6px #0001; display:flex; gap:12px; align-items:center; cursor:pointer;}
+.card img{width:70px; height:70px; object-fit:cover; border-radius:12px; background:#eee;}
+.card b{font-size:17px; display:block;}
+.card span{font-size:13px; color:#666;}
+.card button{padding:10px 12px; background:#0a7a42; color:#fff; border:0; border-radius:10px; font-weight:bold; cursor:pointer;}
+.bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex;}
+.bottomNav a{flex:1; text-align:center; padding:10px 2px 12px; text-decoration:none; color:#666; font-size:13px; display:flex; flex-direction:column; gap:2px; align-items:center;}
+.bottomNav a.active{color:#0a7a42; font-weight:bold;}
+.bottomNav span{font-size:21px;}
+.pCard{background:#fff; border-radius:12px; padding:10px; margin:8px auto; max-width:600px; display:flex; gap:10px; align-items:center; box-shadow:0 2px 6px #0001;}
+.pCard img{width:60px; height:60px; object-fit:cover; border-radius:10px;}
+.pCard button{padding:10px 12px; background:#0a7a42; color:#fff; border:0; border-radius:10px; font-weight:bold; cursor:pointer;}
 </style>
 </head>
 <body>
-<header><h1>🏪 كل المتاجر</h1><p>متاجر حضرموت - المكلا - الشحر - سيئون - تريم</p></header>
-<div class="grid" id="stores"></div>
-<p id="msg" style="text-align:center; color:#666;">جاري تحميل المتاجر...</p>
-<div class="bottom-nav">
+<h2>🏪 المتاجر</h2>
+<div class="topBar">
+  <input id="searchStore" placeholder="🔍 ابحث عن متجر..." oninput="loadStores()">
+  <select id="cityFilter" onchange="loadStores()">
+    <option value="">كل المدن</option>
+    <option>المكلا</option>
+    <option>سيئون</option>
+    <option>الشحر</option>
+    <option>تريم</option>
+    <option>القطن</option>
+    <option>غيل باوزير</option>
+  </select>
+</div>
+
+<div id="storesList"></div>
+<div id="storeProducts" style="display:none;">
+  <h2 id="storeTitle"></h2>
+  <button onclick="backToStores()" style="display:block; margin:0 auto 10px; padding:10px 16px; background:#111; color:#fff; border:0; border-radius:10px; font-weight:bold;">← رجوع للمتاجر</button>
+  <div id="productsList"></div>
+</div>
+
+<div class="bottomNav">
   <a href="index.html"><span>🏠</span>الرئيسية</a>
-  <a href="stores.html"><span>🏪</span>المتاجر</a>
-  <a href="admin.html" id="ownerOrdersBtn" style="display:none;"><span>🧾</span>الطلبات</a>
-  <a href="owner.html" id="ownerAccountBtn" style="display:none;"><span>👤</span>حسابي</a>
+  <a href="stores.html" class="active"><span>🏪</span>المتاجر</a>
+  <a href="owner.html"><span>👤</span>حسابي</a>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
-  authDomain: "suoqna-a45d3.firebaseapp.com",
-  projectId: "suoqna-a45d3",
-  storageBucket: "suoqna-a45d3.firebasestorage.app",
-  messagingSenderId: "625555499147",
-  appId: "1:625555499147:web:2853a543400f6796260c8e",
-  measurementId: "G-22XLQX2B9W"
-};
+var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
-db.collection("stores").get().then(function(snap){
-  var html = "";
-  snap.forEach(function(doc){
-    var s = doc.data();
-    if(s.status !== "approved") return;
-    var cleanPhone = (s.sellerPhone||"").toString().replace(/^0+/,"");
-    var wa = "https://wa.me/967" + cleanPhone;
-    html += '<div class="card"><div style="font-size:40px;">🏪</div><h3>'+(s.storeName||'متجر')+'</h3><p>📍 '+(s.city||'')+'</p><p>📱 '+(s.sellerPhone||'')+'</p><a target="_blank" href="'+wa+'">💬 واتساب المتجر</a><button onclick="location.href=\'index.html?store='+encodeURIComponent(s.storeName)+'\'">🛍️ شوف منتجاته</button></div>';
+
+function loadStores(){
+  var q = document.getElementById('searchStore').value.trim();
+  var city = document.getElementById('cityFilter').value;
+  document.getElementById('storeProducts').style.display='none';
+  db.collection("stores").get().then(function(snap){
+    var h = '';
+    var count = 0;
+    snap.forEach(function(doc){
+      var s = doc.data();
+      // === الإصلاح فقط هنا: نظهر المتجر إذا كان نشط أو مقبول أو قديم ما له حالة ===
+      // ونخفي بس اللي بانتظار الموافقة أو معلق أو مرفوض
+      if(s.status==='بانتظار الموافقة' || s.status==='معلق' || s.status==='مرفوض') return;
+      if(city && s.city !== city) return;
+      if(q && !(s.storeName||'').includes(q)) return;
+      count++;
+      h += '<div class="card" onclick="openStore(\''+(s.storeName||'').replace(/'/g,"")+'\')">'
+        + '<div style="font-size:40px;">🏪</div>'
+        + '<div style="flex:1; text-align:right;"><b>'+(s.storeName||'')+'</b><br><span>📍 '+(s.city||'')+' | 📝 '+(s.desc||'متجر في سوقنا')+'</span></div>'
+        + '<button>عرض المتجر →</button>'
+        + '</div>';
+    });
+    document.getElementById('storesList').innerHTML = h || '<div style="text-align:center; color:#888; padding:30px;">لا توجد متاجر مقبولة بعد 😴<br>المتاجر المعلقة ما تظهر إلا بعد موافقة الإدارة</div>';
   });
-  document.getElementById('stores').innerHTML = html;
-  document.getElementById('msg').innerText = html=="" ? "لا توجد متاجر مقبولة بعد" : "";
-});
+}
+loadStores();
+
+function openStore(storeName){
+  document.getElementById('storesList').style.display='none';
+  document.querySelector('.topBar').style.display='none';
+  var sp = document.getElementById('storeProducts');
+  sp.style.display='block';
+  document.getElementById('storeTitle').innerText='🏪 '+storeName;
+  db.collection("products").where("storeName","==",storeName).get().then(function(snap){
+    var h='';
+    if(snap.empty) h='<div style="text-align:center; color:#888; padding:20px;">لا توجد منتجات في هذا المتجر بعد</div>';
+    snap.forEach(function(doc){
+      var p=doc.data();
+      h+='<div class="pCard"><img src="'+(p.image||'https://via.placeholder.com/300')+'"><div style="flex:1; text-align:right;"><b>'+(p.name||'')+'</b><br>'+p.price+' ريال</div><button onclick="orderProduct(\''+(p.storeName||'').replace(/'/g,"")+'\', \''+(p.name||'').replace(/'/g,"")+'\', '+p.price+')">🛒 طلب</button></div>';
+    });
+    document.getElementById('productsList').innerHTML=h;
+  });
+}
+function backToStores(){
+  document.getElementById('storesList').style.display='block';
+  document.querySelector('.topBar').style.display='flex';
+  document.getElementById('storeProducts').style.display='none';
+}
+
+// === نفس زر طلب اللي في الرئيسية، بدون واتساب البائع ===
+function orderProduct(storeName, productName, price){
+  if(!storeName) return alert('هذا المنتج ما له متجر');
+  var custName = prompt('اكتب اسمك:');
+  if(!custName) return;
+  var custPhone = prompt('اكتب رقم جوالك / واتساب:');
+  if(!custPhone) return;
+  db.collection("orders").add({
+    storeName: storeName,
+    productName: productName,
+    price: price,
+    total: price,
+    customerName: custName,
+    customerPhone: custPhone,
+    status: "جديد",
+    createdAt: new Date()
+  }).then(function(){
+    alert('تم إرسال طلبك ✅\nصاحب متجر '+storeName+' بيتواصل معك على واتساب');
+  }).catch(function(){ alert('صار خطأ، حاول مرة ثانية'); });
+}
 </script>
 </body>
 </html>
