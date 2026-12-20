@@ -71,6 +71,30 @@ function checkStatus(){
   });
 }
 checkStatus();
+  var selectedImage = '';
+function previewProductImage(input){
+  var file = input.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    // تصغير الصورة عشان ما تثقل قاعدة البيانات
+    var img = new Image();
+    img.onload = function(){
+      var canvas = document.createElement('canvas');
+      var max = 800;
+      var w = img.width, h = img.height;
+      if(w > max){ h = h * max / w; w = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      selectedImage = canvas.toDataURL('image/jpeg', 0.7);
+      var pv = document.getElementById('pImgPreview');
+      pv.src = selectedImage;
+      pv.style.display = 'block';
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
 function addProduct(){
   var name=document.getElementById('pName').value.trim();
   var price=document.getElementById('pPrice').value.trim();
