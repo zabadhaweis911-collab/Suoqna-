@@ -32,10 +32,10 @@ button{padding:12px 16px; background:#0a7a42; color:#fff; border:0; border-radiu
     <input id="pName" placeholder="اسم المنتج *">
     <input id="pPrice" type="number" placeholder="السعر بالريال *">
     <label style="display:block; background:#f1f1f1; padding:14px; border-radius:12px; text-align:center; cursor:pointer; margin:7px 0; font-weight:bold;">
-  📷 إضافة صورة المنتج - اضغط هنا لاختيار صورة
-  <input id="pImgFile" type="file" accept="image/*" style="display:none;" onchange="previewProductImage(this)">
-</label>
-<img id="pImgPreview" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px; display:none; margin:7px 0;">
+      📷 إضافة صورة المنتج - اضغط هنا لاختيار صورة
+      <input id="pImgFile" type="file" accept="image/*" style="display:none;" onchange="previewProductImage(this)">
+    </label>
+    <img id="pImgPreview" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px; display:none; margin:7px 0;">
     <button onclick="addProduct()">إضافة المنتج ✅</button>
   </div>
   <div id="myProducts"></div>
@@ -57,7 +57,13 @@ if(!myStore){ alert('ما عندك متجر، أنشئ متجر أولاً'); wi
 
 function checkStatus(){
   db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
-    if(snap.empty){ document.getElementById('waitBox').style.display='block'; document.getElementById('waitStoreName').innerText='متجر: '+myStore; return; }
+    if(snap.empty){
+      localStorage.removeItem('myStoreName');
+      localStorage.removeItem('myStorePhone');
+      alert('⛔ تم حذف متجرك من قبل إدارة سوقنا');
+      window.location.href='index.html';
+      return;
+    }
     var s=snap.docs[0].data();
     if(s.status==='بانتظار الموافقة' || s.status==='معلق'){
       document.getElementById('waitBox').style.display='block';
@@ -71,13 +77,13 @@ function checkStatus(){
   });
 }
 checkStatus();
-  var selectedImage = '';
+
+var selectedImage = '';
 function previewProductImage(input){
   var file = input.files[0];
   if(!file) return;
   var reader = new FileReader();
   reader.onload = function(e){
-    // تصغير الصورة عشان ما تثقل قاعدة البيانات
     var img = new Image();
     img.onload = function(){
       var canvas = document.createElement('canvas');
@@ -95,15 +101,16 @@ function previewProductImage(input){
   };
   reader.readAsDataURL(file);
 }
+
 function addProduct(){
   var name=document.getElementById('pName').value.trim();
   var price=document.getElementById('pPrice').value.trim();
-  var img=document.getElementById('pImg').value.trim();
+  var img = selectedImage || 'https://via.placeholder.com/300';
   if(!name || !price) return alert('عبّي اسم المنتج والسعر');
   db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
     var s=snap.docs[0].data();
-    return db.collection("products").add({name:name, price:Number(price), image: img||'https://via.placeholder.com/300', storeName:myStore, sellerPhone:s.sellerPhone||'', city:s.city||'', createdAt:new Date()});
-  }).then(function(){ alert('تم إضافة المنتج ✅'); document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pImg').value=''; loadMyProducts(); });
+    return db.collection("products").add({name:name, price:Number(price), image: img, storeName:myStore, sellerPhone:s.sellerPhone||'', city:s.city||'', createdAt:new Date()});
+  }).then(function(){ alert('تم إضافة المنتج ✅'); document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; selectedImage=''; document.getElementById('pImgFile').value=''; document.getElementById('pImgPreview').style.display='none'; loadMyProducts(); });
 }
 function loadMyProducts(){
   db.collection("products").where("storeName","==",myStore).get().then(function(snap){
