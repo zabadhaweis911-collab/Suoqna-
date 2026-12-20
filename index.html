@@ -14,23 +14,28 @@ header .icons{display:flex; gap:12px; align-items:center; font-size:22px; cursor
 .topBar input{flex:1; padding:11px; border:1px solid #ddd; border-radius:10px; font-size:14px;}
 .topBar select{padding:11px; border:1px solid #ddd; border-radius:10px;}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;}
-.card{background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 6px #0001; padding-bottom:10px;}
-.card img{width:100%; height:140px; object-fit:cover;}
-.card .info{padding:8px 10px; text-align:right;}
-.card .info b{font-size:15px; display:block;}
-.card .price{color:#e91e63; font-weight:bold; margin:4px 0;}
+.card{background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 4px 15px #0001; padding-bottom:14px; position:relative; border:1px solid #eee; cursor:pointer;}
+.card .badge{position:absolute; top:12px; left:50%; transform:translateX(-50%); background:#fff; color:#d4a017; border:1px solid #ffeaa7; padding:6px 14px; border-radius:25px; font-weight:bold; font-size:13px; z-index:2; white-space:nowrap;}
+.card img{width:100%; height:280px; object-fit:cover; display:block;}
+.card .info{padding:10px 14px 0; text-align:center;}
+.card .info b{font-size:18px; display:block; line-height:1.5; min-height:54px;}
 .card .store{font-size:12px; color:#888;}
+.card .price-row{display:flex; justify-content:space-between; align-items:center; padding:10px 14px 0; border-top:1px solid #eee; margin-top:10px;}
+.card .price-box{text-align:right;}
+.card .price-label{color:#999; font-size:13px;}
+.card .price{color:#e31e24; font-weight:800; font-size:24px; margin:0;}
+.card .arrow-btn{width:52px; height:52px; background:#ffd400; border:0; border-radius:14px; font-size:24px; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center;}
 .card button{width:calc(100% - 20px); margin:5px 10px 0; padding:11px; background:linear-gradient(135deg, #3b0a7a, #e91e63, #ff6a00); color:#fff; border:0; border-radius:10px; font-weight:bold; cursor:pointer; font-size:14px;}
 .card .waBtn{background:#fff; color:#25D366; border:1px solid #25D366;}
 .menuModal{display:none; position:fixed; inset:0; background:#0005; z-index:50;}
 .menuBox{background:#fff; max-width:360px; margin:60px auto; border-radius:16px; padding:16px;}
 .menuBox button{width:100%; padding:13px; margin:6px 0; border:0; border-radius:10px; font-weight:bold; cursor:pointer; background:#f1f1f1; font-size:15px; text-align:right;}
-.menuBox .green{background:#0a7a42; color:#fff;}
+.menuBox .green{background:linear-gradient(135deg, #3b0a7a, #e91e63, #ff6a00); color:#fff;}
 .menuBox .red{background:#c00; color:#fff;}
 .menuBox .black{background:#111; color:#fff;}
 .bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex; z-index:20;}
 .bottomNav a{flex:1; text-align:center; padding:9px 2px 11px; text-decoration:none; color:#666; font-size:13px; display:flex; flex-direction:column; gap:2px; align-items:center;}
-.bottomNav a.active{color:#0a7a42; font-weight:bold;}
+.bottomNav a.active{color:#7b1fa2; font-weight:bold;}
 .bottomNav span{font-size:21px;}
 .rulesBox{background:#fff; max-width:360px; margin:60px auto; border-radius:16px; padding:18px; white-space:pre-line; font-size:14px; line-height:1.8;}
 </style>
@@ -169,13 +174,34 @@ function openRules(){
 }
 function closeRules(){ document.getElementById('rulesModal').style.display='none'; }
 
-// === عرض المنتجات + زر طلب تحت كل منتج ===
+// === عرض المنتجات + الضغط يفتح صفحة التفاصيل ===
+var allProducts = [];
+function openProductByIndex(idx){
+  var p = allProducts[idx];
+  if(!p) return;
+  var imgs = p.images && p.images.length ? p.images : [p.image || 'https://via.placeholder.com/300'];
+  var data = {
+    name: p.name || '',
+    price: p.price || 0,
+    old: p.oldPrice || '',
+    cat: p.cat || p.category || 'عام',
+    desc: p.desc || p.description || '',
+    qty: p.qty || p.quantity || 0,
+    storeName: p.storeName || '',
+    sellerPhone: p.sellerPhone || '',
+    images: imgs,
+    img: imgs[0]
+  };
+  localStorage.setItem('currentProduct', JSON.stringify(data));
+  location.href = 'product.html';
+}
 function loadProducts(){
   var q = document.getElementById('searchInput').value.trim();
   var city = document.getElementById('cityFilter').value;
   db.collection("products").get().then(function(snap){
     var h = '';
     var count = 0;
+    allProducts = [];
     snap.forEach(function(doc){
       var p = doc.data();
       if(city && p.city !== city) return;
@@ -184,10 +210,16 @@ function loadProducts(){
       var img = p.image || 'https://via.placeholder.com/300';
       var waText = encodeURIComponent('مرحبا، أبغى هذا المنتج من سوقنا: '+(p.name||'')+' - '+p.price+' ريال');
       var sellerWa = p.sellerPhone ? 'https://wa.me/967'+p.sellerPhone.toString().replace(/^0+/,"")+'?text='+waText : 'https://wa.me/'+OWNER_WA+'?text='+waText;
-      h += '<div class="card">'
+      allProducts.push(p);
+      var idx = allProducts.length - 1;
+      h += '<div class="card" onclick="openProductByIndex('+idx+')">'
+        + '<div class="badge">🏷️ '+(p.cat || p.category || 'عام')+'</div>'
         + '<img src="'+img+'">'
-        + '<div class="info"><b>'+(p.name||'')+'</b><div class="price">'+p.price+' ريال</div><div class="store">🏪 '+(p.storeName||'')+' | 📍 '+(p.city||'')+'</div></div>'
-        + '<button onclick="orderProduct(\''+(p.storeName||'').replace(/'/g,"")+'\', \''+(p.name||'').replace(/'/g,"")+'\', '+p.price+')">🛒 طلب</button>'
+        + '<div class="info"><b>'+(p.name||'')+'</b><div class="store">🏪 '+(p.storeName||'')+' | 📍 '+(p.city||'')+'</div></div>'
+        + '<div class="price-row">'
+        + '<button class="arrow-btn">←</button>'
+        + '<div class="price-box"><div class="price-label">السعر</div><div class="price">'+p.price+'</div></div>'
+        + '</div>'
         + '</div>';
     });
     document.getElementById('products').innerHTML = h;
