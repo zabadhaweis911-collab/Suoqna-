@@ -1,61 +1,28 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إدارة سوقنا</title>
-<style>
-body{font-family:system-ui; background:#f5f5f5; padding:15px;}
-.box{background:#fff; padding:15px; border-radius:12px; margin:10px auto; max-width:500px; box-shadow:0 2px 8px #0001;}
-button{padding:10px 15px; border:0; border-radius:8px; font-weight:bold; margin:3px; cursor:pointer;}
-.ok{background:#0a7a42; color:#fff;} .no{background:#c00; color:#fff;}
-input{width:100%; padding:12px; margin:5px 0; border:1px solid #ddd; border-radius:10px;}
-</style>
-</head>
-<body>
-<div class="box" id="passBox">
-<h2>🔐 دخول الإدارة</h2>
-<input id="pass" type="password" placeholder="كلمة سر الإدارة">
-<button class="ok" style="width:100%" onclick="checkPass()">دخول</button>
-<p>كلمة السر الحالية: 1234 - غيرها بعدين</p>
-</div>
-<div id="list" style="display:none;"></div>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الأدمن - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:18px;text-align:center}header b{font-size:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:#fff;border-radius:16px;padding:15px;text-align:center}.stats b{font-size:20px;color:#059669;display:block}.stats small{color:#888}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:28px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.card{background:#fff;margin:12px 16px;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}.card p{color:#888;font-size:13px;margin-top:4px}.del{border:0;background:#fef2f2;color:#dc2626;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;margin-top:12px}.clear{width:calc(100% - 32px);margin:14px 16px;background:#dc2626;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;cursor:pointer}.sec{margin:18px 16px 6px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
+<header><b>لوحة الأدمن 🛡️</b><p style="opacity:.85;font-size:13px;margin-top:5px">تحكم كامل في سوقنا</p></header>
+<div class="stats"><div><b id="aStores">0</b><small>متجر حقيقي</small></div><div><b id="aProducts">0</b><small>منتج حقيقي</small></div><div><b>0</b><small>طلب حقيقي</small></div><div><b>0 ر.س</b><small>إجمالي المبيعات</small></div></div>
+<div class="sec"><h3>المتاجر الحقيقية 🏪</h3></div>
+<div id="storesBox"></div>
+<div class="sec"><h3>المنتجات الحقيقية 📦</h3></div>
+<div id="productsBox"></div>
+<button class="clear" onclick="clearAll()">🗑️ حذف كل البيانات الحقيقية - إعادة ضبط</button>
+<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="admin.html"><div class="on">⚙️<br>الإدارة</div></a></div>
 <script>
-var firebaseConfig = {
-  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
-  authDomain: "suoqna-a45d3.firebaseapp.com",
-  projectId: "suoqna-a45d3",
-  storageBucket: "suoqna-a45d3.firebasestorage.app",
-  messagingSenderId: "625555499147",
-  appId: "1:625555499147:web:2853a543400f6796260c8e",
-  measurementId: "G-22XLQX2B9W"
-};
-firebase.initializeApp(firebaseConfig);
-var db = firebase.firestore();
-function checkPass(){
-  if(document.getElementById('pass').value==="1234"){
-    document.getElementById('passBox').style.display="none";
-    document.getElementById('list').style.display="block";
-    loadStores();
-  } else alert('كلمة السر غلط');
+function load(){
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+document.getElementById('aStores').innerText=stores.length;
+document.getElementById('aProducts').innerText=products.length;
+let sb=document.getElementById('storesBox');
+if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>لا توجد متاجر حقيقية بعد</b><p>ستظهر المتاجر الحقيقية هنا عند إنشائها</p></div>';}
+else{sb.innerHTML=stores.map((s,i)=>'<div class="card"><div><b>'+s.name+'</b><p>'+s.cat+' • '+s.city+' • '+s.phone+'</p></div><button class="del" onclick="delStore('+i+')">حذف</button></div>').join('');}
+let pb=document.getElementById('productsBox');
+if(products.length==0){pb.innerHTML='<div class="empty"><div style="font-size:40px">📦</div><b>لا توجد منتجات بعد</b></div>';}
+else{pb.innerHTML=products.map((p,i)=>'<div class="card"><div><b>'+p.name+'</b><p>'+p.store+' • '+p.price+' ر.س</p></div><button class="del" onclick="delProduct('+i+')">حذف</button></div>').join('');}
 }
-function loadStores(){
-  db.collection("stores").orderBy("createdAt","desc").get().then(function(snap){
-    var h="<h2 style='text-align:center'>طلبات المتاجر</h2>";
-    snap.forEach(function(doc){
-      var s=doc.data();
-      h+='<div class="box"><b>🏪 '+s.storeName+'</b><br>📱 '+s.sellerPhone+'<br>📍 '+(s.city||'')+'<br>الحالة: '+(s.status||'pending')+'<br>';
-      if(s.status==="pending"){
-        h+='<button class="ok" onclick="setStatus(\''+doc.id+'\',\'approved\')">✅ قبول</button><button class="no" onclick="setStatus(\''+doc.id+'\',\'rejected\')">❌ رفض</button>';
-      }
-      h+='</div>';
-    });
-    document.getElementById('list').innerHTML=h;
-  });
-}
-function setStatus(id,st){ db.collection("stores").doc(id).update({status:st}).then(function(){ loadStores(); }); }
+function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');s.splice(i,1);localStorage.setItem('suqna_stores',JSON.stringify(s));load();}
+function delProduct(i){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));load();}
+function clearAll(){if(!confirm('متأكد تحذف كل البيانات؟ هذا بيمسح كل المتاجر والمنتجات الحقيقية'))return;localStorage.removeItem('suqna_stores');localStorage.removeItem('suqna_products');localStorage.removeItem('suqna_my_store');localStorage.removeItem('suqna_orders');alert('تم حذف كل البيانات ✅');load();}
+load();
 </script>
-</body>
-</html>
+</body></html>
