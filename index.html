@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سوقنا - السوق اليمني</title>
+<title>سوقنا - السوق الحضرمي</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:system-ui; background:#f5f5f5; margin:0; padding:0; padding-bottom:80px;}
@@ -188,7 +188,6 @@ function loadProducts(){
         + '<img src="'+img+'">'
         + '<div class="info"><b>'+(p.name||'')+'</b><div class="price">'+p.price+' ريال</div><div class="store">🏪 '+(p.storeName||'')+' | 📍 '+(p.city||'')+'</div></div>'
         + '<button onclick="orderProduct(\''+(p.storeName||'').replace(/'/g,"")+'\', \''+(p.name||'').replace(/'/g,"")+'\', '+p.price+')">🛒 طلب</button>'
-        + '<a target="_blank" href="'+sellerWa+'"><button class="waBtn">💬 واتساب البائع</button></a>'
         + '</div>';
     });
     document.getElementById('products').innerHTML = h;
