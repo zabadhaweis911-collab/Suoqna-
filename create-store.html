@@ -64,13 +64,13 @@ function createStore(){
     sellerPhone: sellerPhone,
     city: city,
     desc: desc,
-    status: "نشط",
+    status: "بانتظار الموافقة",
     createdAt: new Date()
   }).then(function(){
     // هذا السطر هو اللي يخلي الموقع يعرف انك صرت بائع
     localStorage.setItem('myStoreName', storeName);
     localStorage.setItem('myStorePhone', sellerPhone);
-    alert('مبروك 🎉 تم إنشاء متجرك: '+storeName);
+    alert('تم استلام طلبك ⏳ متجرك بانتظار موافقة الإدارة، بنتواصل معك في واتساب أول ما نوافق');
     window.location.href='index.html';
   }).catch(function(){ alert('صار خطأ، حاول مرة ثانية'); });
 }
