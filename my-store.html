@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجري - سوقنا</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding:15px; padding-bottom:80px;}
+.box{background:#fff; max-width:600px; margin:15px auto; padding:20px; border-radius:16px; box-shadow:0 2px 8px #0001; text-align:center;}
+input{width:100%; padding:12px; margin:7px 0; border:1px solid #ddd; border-radius:12px;}
+button{padding:12px 16px; background:#0a7a42; color:#fff; border:0; border-radius:10px; font-weight:bold; cursor:pointer; margin:5px;}
+.wait{background:#fff3cd; border:1px solid #ffc107;}
+.card{background:#fff; border-radius:12px; padding:12px; margin:10px auto; max-width:600px; display:flex; gap:10px; align-items:center; box-shadow:0 2px 6px #0001;}
+.card img{width:60px; height:60px; object-fit:cover; border-radius:10px;}
+.bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex;}
+.bottomNav a{flex:1; text-align:center; padding:10px 2px 12px; text-decoration:none; color:#666; font-size:13px; display:flex; flex-direction:column; gap:2px; align-items:center;}
+</style>
+</head>
+<body>
+<div id="waitBox" class="box wait" style="display:none;">
+  <h2>⏳ متجرك بانتظار موافقة الإدارة</h2>
+  <p id="waitStoreName"></p>
+  <p>تم استلام طلبك، والإدارة بتراجعه قريباً.<br>أول ما يوافق المالك، بيشتغل متجرك وتقدر تضيف منتجات.</p>
+  <button onclick="window.location.href='index.html'">رجوع للرئيسية</button>
+</div>
+
+<div id="dash" style="display:none;">
+  <div class="box"><h2 id="storeTitle">🏪 متجري</h2><p id="storeInfo"></p></div>
+  <div class="box">
+    <h3>➕ أضف منتج جديد</h3>
+    <input id="pName" placeholder="اسم المنتج *">
+    <input id="pPrice" type="number" placeholder="السعر بالريال *">
+    <input id="pImg" placeholder="رابط صورة المنتج">
+    <button onclick="addProduct()">إضافة المنتج ✅</button>
+  </div>
+  <div id="myProducts"></div>
+</div>
+
+<div class="bottomNav">
+  <a href="index.html"><span>🏠</span>الرئيسية</a>
+  <a href="stores.html"><span>🏪</span>المتاجر</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+var myStore = localStorage.getItem('myStoreName') || '';
+if(!myStore){ alert('ما عندك متجر، أنشئ متجر أولاً'); window.location.href='create-store.html'; }
+
+function checkStatus(){
+  db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
+    if(snap.empty){ document.getElementById('waitBox').style.display='block'; document.getElementById('waitStoreName').innerText='متجر: '+myStore; return; }
+    var s=snap.docs[0].data();
+    if(s.status==='بانتظار الموافقة' || s.status==='معلق'){
+      document.getElementById('waitBox').style.display='block';
+      document.getElementById('waitStoreName').innerText='متجر: '+myStore;
+    } else {
+      document.getElementById('dash').style.display='block';
+      document.getElementById('storeTitle').innerText='🏪 '+myStore;
+      document.getElementById('storeInfo').innerText='📍 '+(s.city||'')+' | 📱 '+(s.sellerPhone||'');
+      loadMyProducts();
+    }
+  });
+}
+checkStatus();
+function addProduct(){
+  var name=document.getElementById('pName').value.trim();
+  var price=document.getElementById('pPrice').value.trim();
+  var img=document.getElementById('pImg').value.trim();
+  if(!name || !price) return alert('عبّي اسم المنتج والسعر');
+  db.collection("stores").where("storeName","==",myStore).get().then(function(snap){
+    var s=snap.docs[0].data();
+    return db.collection("products").add({name:name, price:Number(price), image: img||'https://via.placeholder.com/300', storeName:myStore, sellerPhone:s.sellerPhone||'', city:s.city||'', createdAt:new Date()});
+  }).then(function(){ alert('تم إضافة المنتج ✅'); document.getElementById('pName').value=''; document.getElementById('pPrice').value=''; document.getElementById('pImg').value=''; loadMyProducts(); });
+}
+function loadMyProducts(){
+  db.collection("products").where("storeName","==",myStore).get().then(function(snap){
+    var h='<div class="box"><h3>🛍️ منتجاتي</h3></div>';
+    if(snap.empty) h+='<div class="box">لا توجد منتجات بعد</div>';
+    snap.forEach(function(doc){ var p=doc.data(); h+='<div class="card"><img src="'+(p.image||'')+'"><div style="flex:1; text-align:right;"><b>'+(p.name||'')+'</b><br>'+p.price+' ريال</div><button style="background:#c00;" onclick="delProduct(\''+doc.id+'\')">حذف</button></div>'; });
+    document.getElementById('myProducts').innerHTML=h;
+  });
+}
+function delProduct(id){ if(!confirm('تحذف المنتج؟')) return; db.collection("products").doc(id).delete().then(loadMyProducts); }
+</script>
+</body>
+</html>
