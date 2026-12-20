@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إنشاء متجر - سوقنا</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui; background:#f5f5f5; margin:0; padding:15px; padding-bottom:80px;}
+.box{background:#fff; max-width:500px; margin:20px auto; padding:20px; border-radius:16px; box-shadow:0 2px 8px #0001;}
+h2{text-align:center; margin:0 0 5px;}
+p{text-align:center; color:#666; font-size:14px;}
+input, select{width:100%; padding:13px; margin:7px 0; border:1px solid #ddd; border-radius:12px; font-size:15px;}
+button{width:100%; padding:14px; background:#0a7a42; color:#fff; border:0; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:10px;}
+.back{display:block; text-align:center; margin-top:12px; color:#0a7a42; text-decoration:none;}
+.bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex;}
+.bottomNav a{flex:1; text-align:center; padding:10px 2px 12px; text-decoration:none; color:#666; font-size:13px; display:flex; flex-direction:column; gap:2px; align-items:center;}
+.bottomNav a.active{color:#0a7a42; font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>🏪 إنشاء متجر</h2>
+  <p>املأ بيانات متجرك، وابدأ البيع في سوقنا</p>
+  <input id="storeName" placeholder="اسم المتجر *">
+  <input id="sellerName" placeholder="اسم صاحب المتجر *">
+  <input id="sellerPhone" type="tel" placeholder="رقم الواتساب * مثال: 739412557">
+  <select id="city">
+    <option value="">اختر مدينتك *</option>
+    <option>المكلا</option>
+    <option>سيئون</option>
+    <option>الشحر</option>
+    <option>تريم</option>
+    <option>القطن</option>
+    <option>غيل باوزير</option>
+  </select>
+  <input id="storeDesc" placeholder="وصف متجرك (اختياري) - مثال: ملابس، جوالات...">
+  <button onclick="createStore()">إنشاء المتجر ✅</button>
+  <a class="back" href="index.html">← رجوع للرئيسية</a>
+</div>
+<div class="bottomNav">
+  <a href="index.html" class="active"><span>🏠</span>الرئيسية</a>
+  <a href="stores.html"><span>🏪</span>المتاجر</a>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
+firebase.initializeApp(firebaseConfig);
+var db = firebase.firestore();
+
+function createStore(){
+  var storeName=document.getElementById('storeName').value.trim();
+  var sellerName=document.getElementById('sellerName').value.trim();
+  var sellerPhone=document.getElementById('sellerPhone').value.trim();
+  var city=document.getElementById('city').value;
+  var desc=document.getElementById('storeDesc').value.trim();
+  if(!storeName || !sellerName || !sellerPhone || !city) return alert('عبّي كل الحقول اللي عليها * ❌');
+  // حفظ المتجر في قاعدة البيانات
+  db.collection("stores").add({
+    storeName: storeName,
+    sellerName: sellerName,
+    sellerPhone: sellerPhone,
+    city: city,
+    desc: desc,
+    status: "نشط",
+    createdAt: new Date()
+  }).then(function(){
+    // هذا السطر هو اللي يخلي الموقع يعرف انك صرت بائع
+    localStorage.setItem('myStoreName', storeName);
+    localStorage.setItem('myStorePhone', sellerPhone);
+    alert('مبروك 🎉 تم إنشاء متجرك: '+storeName);
+    window.location.href='index.html';
+  }).catch(function(){ alert('صار خطأ، حاول مرة ثانية'); });
+}
+</script>
+</body>
+</html>
