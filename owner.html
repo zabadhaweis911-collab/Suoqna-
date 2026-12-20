@@ -19,31 +19,9 @@ input, textarea{width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 .bottom-nav a{text-decoration:none; color:#666; text-align:center; font-size:13px; display:flex; flex-direction:column; align-items:center;}
 .bottom-nav a.active{color:#0a7a42; font-weight:bold;}
 .bottom-nav span{font-size:22px;}
-/* === إضافة فقط: تنسيق اسم سوقنا + العربة === */
-.topHeader{background:#0a7a42; color:#fff; padding:14px; border-radius:15px; max-width:600px; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; gap:10px;}
-.topHeader h1{margin:0; font-size:28px;}
-.cartBtn{background:#fff; border:0; width:44px; height:44px; border-radius:50%; font-size:21px; cursor:pointer;}
-.ownerModal{display:none; position:fixed; inset:0; background:#0008; z-index:999; align-items:center; justify-content:center; padding:20px;}
-.ownerModalBox{background:#fff; width:100%; max-width:320px; border-radius:16px; padding:20px; text-align:center;}
 </style>
 </head>
 <body>
-<!-- === إضافة فقط: سوقنا + العربة جنبها === -->
-<div class="topHeader">
-  <h1>سوقنا</h1>
-  <button class="cartBtn" id="cartBtn">🛒</button>
-</div>
-
-<!-- === إضافة فقط: نافذة رمز المالك للـ 5 ضغطات === -->
-<div class="ownerModal" id="ownerModal5">
-  <div class="ownerModalBox">
-    <h3 style="margin:0;">👑 رمز المالك</h3>
-    <input id="ownerCode5" type="password" placeholder="•••" style="text-align:center; letter-spacing:5px;">
-    <button class="ok" style="width:100%" onclick="checkCode5()">دخول</button>
-    <button class="black" style="width:100%" onclick="document.getElementById('ownerModal5').style.display='none'">إلغاء</button>
-  </div>
-</div>
-
 <div id="loginBox" class="box">
 <h2 style="text-align:center;">👑 حساب المالك</h2>
 <input id="ownerPass" type="password" placeholder="كلمة سر المالك">
@@ -53,6 +31,14 @@ input, textarea{width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 <div id="dash" style="display:none;">
 <h2 style="text-align:center;">👑 مرحباً مالك سوقنا</h2>
 <div class="box"><h3>📊 إحصائيات السوق</h3><div class="stats"><div class="stat"><b id="storeCount">0</b>🏪 عدد المتاجر</div><div class="stat" style="background:#111;"><b id="productCount">0</b>🛍️ عدد المنتجات</div></div></div>
+
+<!-- === إضافة فقط: طلبات المتاجر الجديدة - الموافقة من هنا === -->
+<div class="box" style="border:2px solid #ff9800;">
+<h3>⏳ طلبات المتاجر الجديدة - بانتظار موافقتك</h3>
+<p style="font-size:13px; color:#666;">من هنا توافق على المتاجر الجديدة، مو من صفحة الطلبات</p>
+<div id="pendingList">جاري التحميل...</div>
+</div>
+
 <div class="box"><h3>💰 أرباحي - عمولتي</h3><input id="commissionRate" type="number" value="5" placeholder="نسبة العمولة %"><input id="totalSales" type="number" placeholder="مجموع مبيعات السوق بالريال"><button class="ok" onclick="calcProfit()">احسب أرباحي 💰</button><h2 id="profitResult" style="text-align:center; color:#0a7a42;"></h2></div>
 <div class="box"><h3>📝 قوانين السوق</h3><textarea id="rulesText" rows="6">1- ممنوع بيع منتجات مقلدة أو مغشوشة
 2- ممنوع رفع أسعار غير حقيقية
@@ -62,6 +48,7 @@ input, textarea{width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 <div class="box"><h3>🔐 تغيير كلمة سر الإدارة</h3><input id="newPass" placeholder="كلمة السر الجديدة"><button class="orange" onclick="changePass()">تغيير كلمة السر</button></div>
 <div class="box"><h3>🏪 كل المتاجر - حذف / تنبيه</h3><div id="storesList"></div></div>
 <div class="box"><h3>🛍️ كل المنتجات - حذف منتج مخالف</h3><div id="productsList"></div></div>
+<div class="box" style="text-align:center;"><button class="no" onclick="logoutOwner()">🚪 تسجيل خروج من المالك</button></div>
 </div>
 <div class="bottom-nav">
   <a href="index.html"><span>🏠</span>الرئيسية</a>
@@ -76,38 +63,43 @@ var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDo
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
 var ownerCode = localStorage.getItem('ownerCode') || "911";
-function loginOwner(){ var p=document.getElementById('ownerPass').value; if(p===ownerCode){ document.getElementById('loginBox').style.display="none"; document.getElementById('dash').style.display="block"; loadAll(); } else alert('كود المالك غلط'); }
+if(localStorage.getItem('isOwner')==='1'){ document.getElementById('loginBox').style.display="none"; document.getElementById('dash').style.display="block"; loadAll(); }
+function loginOwner(){ var p=document.getElementById('ownerPass').value.trim(); if(p===ownerCode){ localStorage.setItem('isOwner','1'); document.getElementById('loginBox').style.display="none"; document.getElementById('dash').style.display="block"; loadAll(); } else alert('كود المالك غلط'); }
+function logoutOwner(){ if(!confirm('تبغى تطلع من حساب المالك؟')) return; localStorage.removeItem('isOwner'); location.reload(); }
 function calcProfit(){ var rate=Number(document.getElementById('commissionRate').value||0); var sales=Number(document.getElementById('totalSales').value||0); document.getElementById('profitResult').innerText="أرباحك: "+(sales*rate/100)+" ريال"; }
 function saveRules(){ localStorage.setItem('marketRules', document.getElementById('rulesText').value); document.getElementById('rulesMsg').innerText="تم حفظ القوانين ✅"; }
 function changePass(){ var np=document.getElementById('newPass').value.trim(); if(!np) return alert('اكتب كلمة جديدة'); localStorage.setItem('ownerCode',np); ownerCode=np; alert('تم تغيير كلمة سر المالك إلى: '+np); }
-function loadAll(){ var sr=localStorage.getItem('marketRules'); if(sr) document.getElementById('rulesText').value=sr; db.collection("stores").get().then(function(snap){ document.getElementById('storeCount').innerText=snap.size; var h=""; snap.forEach(function(doc){ var s=doc.data(); var cleanPhone=(s.sellerPhone||"").toString().replace(/^0+/,""); var wa="https://wa.me/967"+cleanPhone+"?text="+encodeURIComponent("⚠️ تنبيه من إدارة سوقنا: متجرك "+(s.storeName||"")+" خالف قوانين السوق"); h+='<div class="card"><div style="flex:1"><b>🏪 '+(s.storeName||'')+'</b><br>📱 '+(s.sellerPhone||'')+' | 📍 '+(s.city||'')+' | '+(s.status||'')+'</div><a target="_blank" href="'+wa+'"><button class="orange">📢 تنبيه</button></a><button class="no" onclick="deleteStore(\''+doc.id+'\',\''+(s.storeName||'')+'\')">🗑️ حذف</button></div>'; }); document.getElementById('storesList').innerHTML=h||"لا توجد متاجر"; }); db.collection("products").get().then(function(snap){ document.getElementById('productCount').innerText=snap.size; var h=""; snap.forEach(function(doc){ var p=doc.data(); h+='<div class="card"><img src="'+(p.image||'')+'"><div style="flex:1"><b>'+(p.name||'')+'</b><br>🏪 '+(p.storeName||'')+' | '+p.price+' ريال</div><button class="no" onclick="deleteProduct(\''+doc.id+'\')">🗑️ حذف منتج مخالف</button></div>'; }); document.getElementById('productsList').innerHTML=h||"لا توجد منتجات"; }); }
+
+// === إضافة فقط: دوال الموافقة والرفض ===
+function approveStore(id, name){
+  if(!confirm('توافق على متجر '+name+' ؟')) return;
+  db.collection("stores").doc(id).update({status:"نشط"}).then(function(){ alert('تمت الموافقة على '+name+' ✅\nالآن يقدر يضيف منتجات'); loadAll(); });
+}
+function rejectStore(id, name){
+  if(!confirm('ترفض متجر '+name+' نهائياً؟')) return;
+  db.collection("stores").doc(id).delete().then(function(){ alert('تم رفض وحذف '+name+' ❌'); loadAll(); });
+}
+
+function loadAll(){
+  var sr=localStorage.getItem('marketRules'); if(sr) document.getElementById('rulesText').value=sr;
+  db.collection("stores").get().then(function(snap){
+    document.getElementById('storeCount').innerText=snap.size;
+    var h=""; var ph="";
+    snap.forEach(function(doc){ var s=doc.data(); var cleanPhone=(s.sellerPhone||"").toString().replace(/^0+/,""); var wa="https://wa.me/967"+cleanPhone+"?text="+encodeURIComponent("⚠️ تنبيه من إدارة سوقنا: متجرك "+(s.storeName||"")+" خالف قوانين السوق");
+      // الطلبات المعلقة تروح لقسم الموافقة
+      if(s.status==='بانتظار الموافقة'){
+        ph+='<div class="card"><div style="flex:1; text-align:right;"><b>🏪 '+(s.storeName||'')+'</b><br>👤 '+(s.sellerName||'')+'<br>📱 '+(s.sellerPhone||'')+' | 📍 '+(s.city||'')+'<br>📝 '+(s.desc||'')+'</div><div><button class="ok" onclick="approveStore(\''+doc.id+'\',\''+(s.storeName||'')+'\')">✅ موافقة</button><br><button class="no" onclick="rejectStore(\''+doc.id+'\',\''+(s.storeName||'')+'\')">❌ رفض</button></div></div>';
+      } else {
+        h+='<div class="card"><div style="flex:1"><b>🏪 '+(s.storeName||'')+'</b><br>📱 '+(s.sellerPhone||'')+' | 📍 '+(s.city||'')+' | '+(s.status||'')+'</div><a target="_blank" href="'+wa+'"><button class="orange">📢 تنبيه</button></a><button class="no" onclick="deleteStore(\''+doc.id+'\',\''+(s.storeName||'')+'\')">🗑️ حذف</button></div>';
+      }
+    });
+    document.getElementById('storesList').innerHTML=h||"لا توجد متاجر";
+    document.getElementById('pendingList').innerHTML=ph||"لا توجد طلبات جديدة ✅";
+  });
+  db.collection("products").get().then(function(snap){ document.getElementById('productCount').innerText=snap.size; var h=""; snap.forEach(function(doc){ var p=doc.data(); h+='<div class="card"><img src="'+(p.image||'')+'"><div style="flex:1"><b>'+(p.name||'')+'</b><br>🏪 '+(p.storeName||'')+' | '+p.price+' ريال</div><button class="no" onclick="deleteProduct(\''+doc.id+'\')">🗑️ حذف منتج مخالف</button></div>'; }); document.getElementById('productsList').innerHTML=h||"لا توجد منتجات"; });
+}
 function deleteStore(id,name){ if(!confirm('تحذف متجر '+name+' نهائياً؟')) return; db.collection("stores").doc(id).delete().then(function(){ return db.collection("products").where("storeName","==",name).get(); }).then(function(snap){ var pr=[]; snap.forEach(function(d){ pr.push(db.collection("products").doc(d.id).delete()); }); return Promise.all(pr); }).then(function(){ alert('تم حذف المتجر ✅'); loadAll(); }); }
 function deleteProduct(id){ if(!confirm('تحذف هذا المنتج المخالف؟')) return; db.collection("products").doc(id).delete().then(function(){ alert('تم حذف المنتج ✅'); loadAll(); }); }
-
-// === إضافة فقط: 5 ضغطات على العربة = رمز المالك ===
-var cartClicks = 0;
-var cartTimer = null;
-document.getElementById('cartBtn').addEventListener('click', function(){
-  cartClicks++;
-  clearTimeout(cartTimer);
-  cartTimer = setTimeout(function(){ cartClicks = 0; }, 2000);
-  if(cartClicks >= 5){
-    cartClicks = 0;
-    document.getElementById('ownerModal5').style.display = 'flex';
-    document.getElementById('ownerCode5').value = '';
-    document.getElementById('ownerCode5').focus();
-  }
-});
-function checkCode5(){
-  var c = document.getElementById('ownerCode5').value.trim();
-  if(c === ownerCode){
-    document.getElementById('ownerModal5').style.display = 'none';
-    document.getElementById('ownerPass').value = c;
-    loginOwner();
-  } else {
-    alert('كود المالك غلط');
-  }
-}
 </script>
 </body>
 </html>
