@@ -13,6 +13,11 @@
 <div id="productsBox"></div>
 <div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="owner.html"><div class="on">⚙️<br>الإدارة</div></a></div>
 <script>
+if(sessionStorage.getItem('suqna_owner')!=='yes'){
+let c=prompt('🔐 رمز المالك:');
+if(c!=='7768'){alert('رمز خاطئ');window.location.href='index.html';}
+else{sessionStorage.setItem('suqna_owner','yes');}
+}
 function load(){
 let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
 let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
@@ -29,7 +34,7 @@ function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟'))re
 function delProduct(i){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));load();}
 function showCity(){alert('مدينتك: عدن\nأنت مالك سوقنا 👑');}
 function showAccount(){alert('حسابي 👤\nالاسم: مالك سوقنا\nالدور: المالك والمدير العام\nالمدينة: عدن');}
-function logoutOwner(){if(!confirm('متأكد تريد تسجيل الخروج من المالك؟'))return;alert('تم تسجيل الخروج من المالك');window.location.href='index.html';}
+function logoutOwner(){if(!confirm('متأكد تريد تسجيل الخروج من المالك؟'))return;sessionStorage.removeItem('suqna_owner');alert('تم تسجيل الخروج من المالك');window.location.href='index.html';}
 document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
 load();
 </script>
