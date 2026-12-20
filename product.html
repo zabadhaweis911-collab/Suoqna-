@@ -1,19 +1,37 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المنتجات - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:center;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}header b{font-size:22px}.logo span{background:#064e3b;color:#fbbf24;padding:4px 9px;border-radius:10px}.head{text-align:center;padding:22px 16px 6px}.head small{color:#059669;font-weight:900}.head h2{font-size:30px;margin:8px 0}.head p{color:#888;font-size:13px}.search{margin:12px 16px;background:#fff;padding:13px;border-radius:14px;border:1px solid #eee}.search input{border:0;outline:none;width:100%;font-size:15px;font-family:Tahoma}.card{background:#fff;margin:12px 16px;border-radius:20px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.05)}.card img{width:100%;height:200px;object-fit:cover}.body{padding:14px}.row{display:flex;justify-content:space-between;align-items:center}.price{font-size:20px;font-weight:900;color:#059669}.order{width:100%;margin-top:12px;background:#064e3b;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}.empty{background:#fff;margin:14px 16px;border-radius:20px;padding:30px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin:8px 0 14px;line-height:1.6}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
-<header><b><span class="logo"><span>S</span></span> سوقنا</b></header>
-<div class="head"><small>✨ مختارات سوقنا</small><h2>منتجات مميزة</h2><p>اكتشف أحدث المنتجات الحقيقية من المتاجر</p></div>
-<div class="search">🔍 <input id="q" placeholder="ابحث عن منتج..." oninput="render()"></div>
-<div id="box"></div>
-<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="create-store.html"><div>➕<br>أنشئ متجر</div></a></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المنتج - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:90px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.back{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:18px;cursor:pointer;border:0}.logo{font-weight:900;font-size:20px}.mainImg{width:100%;height:320px;object-fit:cover;background:#fff}.thumbs{display:flex;gap:8px;padding:12px 16px;overflow:auto}.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:2px solid #e5e7eb;cursor:pointer}.thumbs img.on{border-color:#059669}.box{background:#fff;margin:0 16px 12px;border-radius:18px;padding:16px}.row{display:flex;justify-content:space-between;align-items:center}.price{color:#059669;font-size:22px;font-weight:900}.store{color:#059669;font-weight:800}.desc{color:#555;font-size:14px;line-height:1.8;margin-top:8px}.meta{color:#888;font-size:13px;margin-top:8px}.basket{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:12px 16px;border-top:1px solid #eee;display:flex;gap:10px}.basket button{flex:1;border:0;padding:14px;border-radius:14px;font-weight:900;font-size:16px;font-family:Tahoma;cursor:pointer}.add{background:#059669;color:#fff}.backBtn{background:#f3f4f6}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:200;align-items:flex-end}.overlay.show{display:flex}.sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:20px;padding-bottom:30px}.sheet h3{text-align:center;margin-bottom:12px}.sheet p{color:#555;font-size:14px;line-height:1.7;text-align:center}label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px}input{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:Tahoma;outline:none}.btns{display:flex;gap:10px;margin-top:16px}.confirm{flex:1;background:#059669;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}.reject{flex:1;background:#fef2f2;color:#dc2626;border:1px solid #fecaca;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}.empty{text-align:center;padding:40px 16px}.empty p{color:#888;font-size:14px;margin-top:8px}</style></head><body>
+<header><button class="back" onclick="history.back()">→</button><div class="logo">سوقنا</div><div style="width:40px"></div></header>
+<div id="content"></div>
+<div class="basket" id="basketBar" style="display:none"><button class="backBtn" onclick="history.back()">رجوع</button><button class="add" onclick="openSheet()">🧺 أضف إلى السلة</button></div>
+<div class="overlay" id="sheet"><div class="sheet"><h3>🧺 تأكيد الطلب</h3><p id="orderSummary"></p><label>الاسم *</label><input id="cName" placeholder="اكتب اسمك الكامل"><label>رقم الواتساب *</label><input id="cPhone" placeholder="مثال: 739412557"><div class="btns"><button class="reject" onclick="closeSheet()">❌ رفض</button><button class="confirm" onclick="confirmOrder()">✅ تأكيد الشراء</button></div><p style="font-size:12px;color:#888;margin-top:10px">إذا أكدت، بيروح الطلب للبائع في طلبات متجري، وهو بيتواصل معك عبر واتساب</p></div></div>
 <script>
-function render(){
+let params=new URLSearchParams(location.search);
+let idx=parseInt(params.get('id')||'0');
 let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
-let q=document.getElementById('q').value.trim();
-let list=products.filter(p=>!q||p.name.includes(q)||p.store.includes(q));
-let box=document.getElementById('box');
-if(list.length==0){box.innerHTML='<div class="empty"><div style="font-size:40px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يضيفها البائعون الحقيقيون</p><a href="create-store.html" class="btn">➕ أنشئ متجرك الآن</a></div>';return;}
-box.innerHTML=list.map((p,i)=>'<div class="card"><img src="'+(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800')+'"><div class="body"><span style="background:#ecfdf5;color:#059669;padding:4px 9px;border-radius:20px;font-size:11px">'+p.cat+'</span><div class="row" style="margin-top:8px"><b>'+p.name+'</b><span>⭐ جديد</span></div><p style="color:#888;font-size:13px">من متجر: '+p.store+'</p><div class="row" style="margin-top:8px"><div class="price">'+p.price+' ر.س</div></div><button class="order" onclick="orderMe(\''+p.name+'\')">🛒 اطلب الآن عبر واتساب</button></div></div>').join('');
+let p=products[idx];
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let storeInfo=stores.find(s=>s.name===(p?p.store:''))||{};
+let currentImg=0;
+function render(){
+if(!p){document.getElementById('content').innerHTML='<div class="empty"><div style="font-size:40px">📦</div><b>المنتج غير موجود</b><p>ارجع للرئيسية واختر منتج آخر</p></div>';return;}
+let imgs=p.images&&p.images.length?p.images:[p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800'];
+document.getElementById('content').innerHTML='<img class="mainImg" id="mainImg" src="'+imgs[0]+'"><div class="thumbs">'+imgs.map((im,i)=>'<img src="'+im+'" class="'+(i==0?'on':'')+'" onclick="changeImg('+i+',this)">').join('')+'</div><div class="box"><div class="row"><span class="store">🏪 '+(p.store||'')+' ✅ موثق</span><span>⭐ جديد</span></div><h2 style="margin:10px 0">'+p.name+'</h2><div class="price">'+p.price+' ريال يمني</div><p class="meta">📍 '+(storeInfo.city||'عدن')+' • 🛍️ '+(p.cat||storeInfo.cat||'')+' • 📸 '+imgs.length+' صورة</p></div><div class="box"><b>📝 وصف المنتج</b><p class="desc">'+(p.desc||'لا يوجد وصف')+'</p></div>';
+document.getElementById('basketBar').style.display='flex';
+document.getElementById('orderSummary').innerHTML='بتطلب: <b>'+p.name+'</b><br>السعر: <b>'+p.price+' ريال يمني</b><br>من متجر: <b>'+p.store+'</b>';
+window._imgs=imgs;
 }
-function orderMe(name){alert('طلبك: '+name+'\nسيتواصل معك البائع قريباً ✅');window.location.href='my-orders.html';}
+function changeImg(i,el){document.getElementById('mainImg').src=window._imgs[i];document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('on'));el.classList.add('on');}
+function openSheet(){document.getElementById('sheet').classList.add('show');}
+function closeSheet(){document.getElementById('sheet').classList.remove('show');}
+function confirmOrder(){
+let name=document.getElementById('cName').value.trim();
+let phone=document.getElementById('cPhone').value.trim();
+if(!name||!phone){alert('اكتب اسمك ورقم الواتساب');return;}
+let orders=JSON.parse(localStorage.getItem('suqna_orders')||'[]');
+orders.push({product:p.name,price:p.price,desc:p.desc,store:p.store,img:(p.images&&p.images[0])||p.img||'',customerName:name,customerPhone:phone,date:new Date().toLocaleString('ar'),status:'new'});
+localStorage.setItem('suqna_orders',JSON.stringify(orders));
+alert('✅ تم تأكيد طلبك بنجاح\nالبائع بيشوف طلبك في طلبات متجري وبيتواصل معك عبر واتساب');
+window.location.href='index.html';
+}
 render();
 </script>
 </body></html>
