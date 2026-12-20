@@ -31,7 +31,11 @@ button{padding:12px 16px; background:#0a7a42; color:#fff; border:0; border-radiu
     <h3>➕ أضف منتج جديد</h3>
     <input id="pName" placeholder="اسم المنتج *">
     <input id="pPrice" type="number" placeholder="السعر بالريال *">
-    <input id="pImg" placeholder="رابط صورة المنتج">
+    <label style="display:block; background:#f1f1f1; padding:14px; border-radius:12px; text-align:center; cursor:pointer; margin:7px 0; font-weight:bold;">
+  📷 إضافة صورة المنتج - اضغط هنا لاختيار صورة
+  <input id="pImgFile" type="file" accept="image/*" style="display:none;" onchange="previewProductImage(this)">
+</label>
+<img id="pImgPreview" style="width:100%; max-height:200px; object-fit:cover; border-radius:12px; display:none; margin:7px 0;">
     <button onclick="addProduct()">إضافة المنتج ✅</button>
   </div>
   <div id="myProducts"></div>
