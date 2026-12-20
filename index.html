@@ -39,7 +39,7 @@ header p{margin:5px 0 0; opacity:.9;}
 <body>
 
 <header>
-  <h1>🛒 سوقنا</h1>
+  <h1 id="logoTitle" onclick="secretTap()" style="cursor:pointer;">🛒 سوقنا</h1>
   <p>سوق حضرموت الإلكتروني - من التاجر للزبون مباشرة واتساب</p>
   <p>المكلا - الشحر - سيئون - غيل باوزير - تريم - كل حضرموت</p>
 </header>
@@ -158,6 +158,22 @@ function loadProducts(){
     document.getElementById('emptyMsg').innerText = "خطأ في التحميل: " + e.message;
   });
 }
+  var tapCount = 0;
+function secretTap(){
+  tapCount++;
+  if(tapCount >= 5){
+    tapCount = 0;
+    var code = prompt('🔐 منطقة المالك فقط\nاكتب الكود السري:');
+    if(code === "911"){
+      document.getElementById('ownerOrdersBtn').style.display = "flex";
+      document.getElementById('ownerAccountBtn').style.display = "flex";
+      alert('أهلاً مالك السوق 🔐');
+    } else {
+      alert('هذا القسم خاص بالمالك فقط');
+    }
+  }
+  setTimeout(function(){ tapCount = 0; }, 3000);
+    }
 loadProducts();
 </script>
 </body>
