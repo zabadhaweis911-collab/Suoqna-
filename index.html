@@ -9,12 +9,12 @@
 <div class="search">🔍 ابحث عن منتجات، متاجر...</div>
 <div class="hero"><h1>كل ما تحتاجه<br>في <b>سوق واحد</b></h1><p>اكتشف المنتجات من متاجرك المحلية المفضلة، مع توصيل سريع ودفع آمن.</p><a href="stores.html" class="btn o">تسوّق الآن ←</a> <a href="stores.html" class="btn w">تصفّح المتاجر</a></div>
 <div class="feat"><div>🛡️<b>دفع آمن</b><small>معاملات محمية 100%</small></div><div>🚀<b>شحن سريع</b><small>توصيل خلال 24 ساعة</small></div><div>✅<b>متاجر موثقة</b><small>جودة مضمونة</small></div><div>🎧<b>دعم 24/7</b><small>نحن هنا لمساعدتك</small></div></div>
-<div class="banner"><small>🔥 عروض نهاية الأسبوع</small><h2>خصومات تصل إلى 20%</h2><p>على المتاجر الحقيقية عند إضافتها</p></div>
-<div class="stats"><div><b id="cStores">0</b><small>متجر حقيقي</small></div><div><b id="cProducts">0</b><small>منتج حقيقي</small></div><div><b>⭐ -</b><small>تقييم العملاء</small></div></div>
-<div class="stores-head"><small>✨ مختارات سوقنا</small><h2>المتاجر المميزة</h2><p>تسوّق مباشرة من أفضل المتاجر المحلية<br>الموثقة لدينا</p><a href="stores.html">عرض جميع المتاجر ←</a></div>
+<div class="banner"><small>🔥 عروض نهاية الأسبوع</small><h2>خصومات تصل إلى 20%</h2><p>على المتاجر المقبولة من الإدارة فقط</p></div>
+<div class="stats"><div><b id="cStores">0</b><small>متجر مقبول</small></div><div><b id="cProducts">0</b><small>منتج</small></div><div><b>⭐ -</b><small>تقييم العملاء</small></div></div>
+<div class="stores-head"><small>✨ مختارات سوقنا</small><h2>المتاجر المميزة</h2><p>تسوّق مباشرة من أفضل المتاجر المحلية<br>الموثقة والمقبولة من الإدارة</p><a href="stores.html">عرض جميع المتاجر ←</a></div>
 <div id="storesBox"></div>
 <div class="sec"><h3>منتجات مميزة 🔥</h3><p>اكتشف أحدث المنتجات والعروض</p></div>
-<div id="productsBox"><div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يضيفها البائعون الحقيقيون</p></div></div>
+<div id="productsBox"><div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يقبل المالك متجراً وينشر البائع منتجاته</p></div></div>
 <div class="bottom"><a href="index.html"><div class="on">🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="create-store.html"><div>➕<br>أنشئ متجر</div></a></div>
 <script>
 let tapCount=0;let tapTimer=null;
@@ -29,15 +29,17 @@ if(code==='7768'){sessionStorage.setItem('suqna_owner','yes');window.location.hr
 else if(code!==null){alert('رمز خاطئ');}
 }
 });
-let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
-let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+let allStores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let stores=allStores.filter(s=>s.status==='approved');
+let allProducts=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+let products=allProducts.filter(p=>p.storeStatus==='approved'||!p.storeStatus&&allStores.find(s=>s.name===p.store&&s.status==='approved'));
 document.getElementById('cStores').innerText=stores.length;
 document.getElementById('cProducts').innerText=products.length;
 let sb=document.getElementById('storesBox');
-if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:38px">🏪</div><b>لا توجد متاجر حقيقية بعد</b><p>عندما ينشئ بائع متجر حقيقي، سيظهر هنا مباشرة</p><a href="create-store.html" class="btn o">➕ أنشئ متجرك الآن</a></div>';}
-else{sb.innerHTML=stores.map(s=>'<div class="card"><img src="'+(s.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800')+'"><div class="body"><div class="row"><b>'+s.name+'</b><span>⭐ جديد</span></div><p style="color:#888;font-size:13px;margin:6px 0">'+s.cat+' • '+s.city+'</p><a href="stores.html" class="visit">زيارة المتجر ←</a></div></div>').join('');}
+if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:38px">🏪</div><b>لا توجد متاجر مقبولة بعد</b><p>عندما يقبل المالك أول متجر، سيظهر هنا مباشرة</p><a href="create-store.html" class="btn o">➕ أنشئ متجرك الآن</a></div>';}
+else{sb.innerHTML=stores.map(s=>'<div class="card"><img src="'+(s.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800')+'"><div class="body"><div class="row"><b>'+s.name+'</b><span>✅ موثق</span></div><p style="color:#888;font-size:13px;margin:6px 0">'+s.cat+' • '+s.city+'</p><a href="stores.html" class="visit">زيارة المتجر ←</a></div></div>').join('');}
 let pb=document.getElementById('productsBox');
-if(products.length>0){pb.innerHTML=products.map(p=>'<div class="card"><img src="'+(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800')+'"><div class="body"><b>'+p.name+'</b><p style="color:#888;font-size:13px">'+p.store+'</p><div class="row" style="margin-top:8px"><b style="color:#059669">'+p.price+' ر.س</b><span>'+p.cat+'</span></div></div></div>').join('');}
+if(products.length>0){pb.innerHTML=products.map(p=>'<div class="card"><img src="'+(p.images&&p.images[0]?p.images[0]:p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800')+'"><div class="body"><b>'+p.name+'</b><p style="color:#888;font-size:13px;margin:4px 0">'+(p.desc||'')+'</p><p style="color:#888;font-size:12px">📸 '+(p.images?p.images.length:1)+' صورة • '+p.store+'</p><div class="row" style="margin-top:8px"><b style="color:#059669">'+p.price+' ريال يمني</b><span>'+p.cat+'</span></div></div></div>').join('');}
 function showCity(){let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}
 function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
 function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
