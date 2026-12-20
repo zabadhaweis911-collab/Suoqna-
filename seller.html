@@ -1,8 +1,36 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:18px;text-align:center}header b{font-size:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:#fff;border-radius:16px;padding:15px;text-align:center}.stats b{font-size:20px;color:#059669;display:block}.stats small{color:#888}.addbtn{display:block;margin:0 16px;background:#f59e0b;color:#fff;text-align:center;padding:14px;border-radius:14px;font-weight:900}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:30px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:18px;text-align:center}header b{font-size:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:#fff;border-radius:16px;padding:15px;text-align:center}.stats b{font-size:20px;color:#059669;display:block}.stats small{color:#888}.box{background:#fff;margin:14px 16px;border-radius:18px;padding:18px}.box h3{margin-bottom:12px}label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px}input,select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:Tahoma;outline:none}.btn{width:100%;background:#f59e0b;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:28px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.card{background:#fff;margin:12px 16px;border-radius:18px;overflow:hidden;display:flex;gap:12px;padding:12px;align-items:center}.card img{width:80px;height:80px;object-fit:cover;border-radius:12px}.card .price{color:#059669;font-weight:900;margin-top:4px}.del{border:0;background:#fef2f2;color:#dc2626;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:6px;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
 <header><b>متجري 🏪</b><p style="opacity:.85;font-size:13px;margin-top:5px">لوحة تحكم البائع</p></header>
-<div class="stats"><div><b>0 ر.س</b><small>مبيعات اليوم</small></div><div><b>0</b><small>طلبات</small></div><div><b>0</b><small>منتج</small></div><div><b>⭐ -</b><small>تقييم متجرك</small></div></div>
-<a href="create-store.html" class="addbtn">➕ إضافة منتج جديد</a>
-<div class="empty"><div style="font-size:40px">📦</div><b>لا توجد منتجات حقيقية بعد</b><p>أضف أول منتج حقيقي لمتجرك وسيظهر هنا وفي صفحة الزبون</p></div>
-<div class="empty"><div style="font-size:40px">🧾</div><b>لا توجد طلبات بعد</b><p>ستظهر الطلبات الحقيقية هنا عندما يطلب الزبائن منك</p></div>
+<div id="myStoreBox"></div>
+<div class="stats"><div><b id="sSales">0 ر.س</b><small>مبيعات اليوم</small></div><div><b id="sOrders">0</b><small>طلبات</small></div><div><b id="sCount">0</b><small>منتج</small></div><div><b>⭐ -</b><small>تقييم متجرك</small></div></div>
+<div class="box"><h3>➕ إضافة منتج جديد</h3><label>اسم المنتج *</label><input id="pName" placeholder="مثال: سماعات لاسلكية"><label>السعر بالريال *</label><input id="pPrice" type="number" placeholder="مثال: 299"><label>القسم</label><select id="pCat"><option>إلكترونيات</option><option>أزياء</option><option>عطور</option><option>المنزل</option><option>أخرى</option></select><label>رابط صورة المنتج (اختياري)</label><input id="pImg" placeholder="اتركه فاضي لصورة افتراضية"><button class="btn" onclick="addProduct()">إضافة المنتج</button></div>
+<div id="productsBox"></div>
+<div class="empty"><div style="font-size:36px">🧾</div><b>لا توجد طلبات بعد</b><p>ستظهر الطلبات الحقيقية هنا عندما يطلب الزبائن منك</p></div>
 <div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="seller.html"><div class="on">🏪<br>متجري</div></a></div>
+<script>
+function load(){
+let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+let box=document.getElementById('myStoreBox');
+if(!my){box.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>ليس لديك متجر بعد</b><p>أنشئ متجرك أولاً، وبعدها ستظهر منتجاتك هنا</p><a href="create-store.html" style="display:inline-block;background:#f59e0b;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;margin-top:10px">➕ أنشئ متجرك</a></div>';}
+else{box.innerHTML='<div class="box" style="text-align:center"><div style="font-size:36px">🏪</div><h3 style="margin-top:8px">'+my.name+'</h3><p style="color:#888;font-size:13px">'+my.cat+' • '+my.city+' • 📞 '+my.phone+'</p></div>';}
+let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+document.getElementById('sCount').innerText=products.length;
+let pb=document.getElementById('productsBox');
+if(products.length==0){pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات حقيقية بعد</b><p>أضف أول منتج حقيقي لمتجرك وسيظهر في صفحة الزبون</p></div>';}
+else{pb.innerHTML=products.map((p,i)=>'<div class="card"><img src="'+(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400')+'"><div style="flex:1"><b>'+p.name+'</b><p style="color:#888;font-size:13px">'+p.cat+' • '+p.store+'</p><div class="price">'+p.price+' ر.س</div><button class="del" onclick="delP('+i+')">حذف</button></div></div>').join('');}
+}
+function addProduct(){
+let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+if(!my){alert('أنشئ متجرك أولاً');window.location.href='create-store.html';return;}
+let name=document.getElementById('pName').value.trim();
+let price=document.getElementById('pPrice').value.trim();
+if(!name||!price){alert('اكتب اسم المنتج والسعر');return;}
+let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+products.push({name:name,price:price,cat:document.getElementById('pCat').value,img:document.getElementById('pImg').value.trim(),store:my.name});
+localStorage.setItem('suqna_products',JSON.stringify(products));
+document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pImg').value='';
+alert('تم إضافة المنتج ✅');load();
+}
+function delP(i){let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));load();}
+load();
+</script>
 </body></html>
