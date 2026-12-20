@@ -12,7 +12,7 @@ body{font-family:system-ui; background:#f5f5f5; margin:0; padding-bottom:80px;}
 .titleRow h1{margin:0; font-size:32px;}
 .cartBtn{background:#fff; border:0; width:46px; height:46px; border-radius:50%; font-size:22px; cursor:pointer;}
 .header p{margin:5px 0 0; font-size:14px; opacity:.95;}
-.dotsBtn{position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; width:42px; height:42px; border-radius:50%; font-size:24px; font-weight:bold; cursor:pointer;}
+.dotsBtn{position:absolute; top:12px; left:12px; background:#fff; color:#111; border:0; width:42px; height:42px; border-radius:50%; font-size:24px; font-weight:bold; cursor:pointer; z-index:50;}
 .products{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px;}
 .card{background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 2px 6px #0001;}
 .card img{width:100%; height:150px; object-fit:cover;}
@@ -20,20 +20,29 @@ body{font-family:system-ui; background:#f5f5f5; margin:0; padding-bottom:80px;}
 .price{color:#0a7a42; font-weight:bold; margin-top:5px;}
 .orderBtn{width:100%; background:#25D366; color:#fff; border:0; padding:9px; border-radius:8px; font-weight:bold; margin-top:8px; cursor:pointer;}
 .empty{text-align:center; color:#999; padding:40px 10px; grid-column:1/3;}
-.bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex;}
+.bottomNav{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #ddd; display:flex; z-index:100;}
 .bottomNav a{flex:1; text-align:center; padding:10px 2px 12px; text-decoration:none; color:#666; font-size:13px; display:flex; flex-direction:column; gap:2px; align-items:center;}
 .bottomNav a.active{color:#0a7a42; font-weight:bold;}
+/* قائمة الثلاث نقاط */
+.dotsMenu{display:none; position:absolute; top:58px; left:12px; background:#fff; color:#111; width:220px; border-radius:14px; box-shadow:0 8px 25px #0003; overflow:hidden; z-index:99; text-align:right;}
+.dotsMenu button{display:block; width:100%; background:#fff; border:0; border-bottom:1px solid #f0f0f0; padding:13px 14px; font-size:15px; text-align:right; cursor:pointer;}
+.dotsMenu button:last-child{border-bottom:0;}
+.dotsMenu button:active{background:#f5f5f5;}
 .modal{display:none; position:fixed; inset:0; background:#0008; z-index:200; align-items:center; justify-content:center; padding:20px;}
-.modalBox{background:#fff; width:100%; max-width:320px; border-radius:16px; padding:20px; text-align:center;}
-.modalBox input{width:100%; padding:13px; font-size:20px; text-align:center; border:1px solid #ddd; border-radius:12px; margin:12px 0; letter-spacing:5px;}
+.modalBox{background:#fff; width:100%; max-width:340px; border-radius:16px; padding:20px; text-align:center; color:#111; max-height:85vh; overflow:auto;}
+.modalBox input{width:100%; padding:13px; font-size:16px; text-align:center; border:1px solid #ddd; border-radius:12px; margin:12px 0;}
 .modalBox button{width:100%; padding:12px; border-radius:10px; border:0; font-weight:bold; margin:4px 0; cursor:pointer;}
 .loginBtn{background:#0a7a42; color:#fff;} .cancelBtn{background:#eee;}
+.cityBtn{background:#f5f5f5; color:#111;}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <button class="dotsBtn" onclick="alert('القائمة بنسويها بعدين')">⋮</button>
+  <button class="dotsBtn" id="dotsBtn">⋮</button>
+  <!-- قائمة الثلاث نقاط - تتغير حسب الشخص -->
+  <div class="dotsMenu" id="dotsMenu"></div>
+
   <div class="titleRow">
     <h1>سوقنا</h1>
     <button class="cartBtn" id="cartBtn">🛒</button>
@@ -44,12 +53,39 @@ body{font-family:system-ui; background:#f5f5f5; margin:0; padding-bottom:80px;}
 <div class="products" id="products">جاري تحميل المنتجات...</div>
 <div class="bottomNav" id="bottomNav"></div>
 
+<!-- نافذة رمز المالك -->
 <div class="modal" id="ownerModal">
   <div class="modalBox">
     <h3 style="margin:0;">👑 رمز المالك</h3>
     <input type="password" id="ownerCodeInput" placeholder="•••">
     <button class="loginBtn" onclick="checkOwner()">دخول</button>
-    <button class="cancelBtn" onclick="document.getElementById('ownerModal').style.display='none'">إلغاء</button>
+    <button class="cancelBtn" onclick="closeModal('ownerModal')">إلغاء</button>
+  </div>
+</div>
+
+<!-- نافذة مدينتي -->
+<div class="modal" id="cityModal">
+  <div class="modalBox">
+    <h3 style="margin:0;">📍 مدينتي</h3>
+    <p style="color:#666; font-size:13px;">اختر مدينتك، عشان نعرض لك متاجر مدينتك</p>
+    <p style="font-weight:bold;">مدينتك الحالية: <span id="currentCity">الكل</span></p>
+    <button class="cityBtn" onclick="setCity('المكلا')">المكلا</button>
+    <button class="cityBtn" onclick="setCity('سيئون')">سيئون</button>
+    <button class="cityBtn" onclick="setCity('الشحر')">الشحر</button>
+    <button class="cityBtn" onclick="setCity('تريم')">تريم</button>
+    <button class="cityBtn" onclick="setCity('القطن')">القطن</button>
+    <button class="cityBtn" onclick="setCity('غيل باوزير')">غيل باوزير</button>
+    <button class="cityBtn" onclick="setCity('الكل')">كل حضرموت</button>
+    <button class="cancelBtn" onclick="closeModal('cityModal')">إغلاق</button>
+  </div>
+</div>
+
+<!-- نافذة قوانين سوقنا -->
+<div class="modal" id="rulesModal">
+  <div class="modalBox" style="text-align:right;">
+    <h3 style="text-align:center; margin:0;">📜 قوانين سوقنا</h3>
+    <p id="rulesTextShow" style="white-space:pre-line; line-height:1.8; font-size:15px;"></p>
+    <button class="loginBtn" onclick="closeModal('rulesModal')">تمام ✅</button>
   </div>
 </div>
 
@@ -59,15 +95,73 @@ body{font-family:system-ui; background:#f5f5f5; margin:0; padding-bottom:80px;}
 var firebaseConfig = { apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok", authDomain: "suoqna-a45d3.firebaseapp.com", projectId: "suoqna-a45d3", storageBucket: "suoqna-a45d3.firebasestorage.app", messagingSenderId: "625555499147", appId: "1:625555499147:web:2853a543400f6796260c8e", measurementId: "G-22XLQX2B9W" };
 firebase.initializeApp(firebaseConfig);
 var db = firebase.firestore();
+
 function getRole(){ if(localStorage.getItem('isOwner')==='1') return 'owner'; if(localStorage.getItem('myStoreName')) return 'seller'; return 'visitor'; }
+
 function renderNav(){
   var n=document.getElementById('bottomNav');
   if(getRole()==='owner') n.innerHTML='<a href="index.html" class="active"><span>🏠</span>الرئيسية</a><a href="stores.html"><span>🏪</span>المتاجر</a><a href="admin.html"><span>🧾</span>الطلبات</a><a href="owner.html"><span>👤</span>حسابي</a>';
   else n.innerHTML='<a href="index.html" class="active"><span>🏠</span>الرئيسية</a><a href="stores.html"><span>🏪</span>المتاجر</a>';
 }
-renderNav();
 
-// 5 ضغطات على العربة
+// === قائمة الثلاث نقاط حسب الشخص ===
+function renderDotsMenu(){
+  var role=getRole();
+  var m=document.getElementById('dotsMenu');
+  if(role==='owner'){
+    m.innerHTML='<button onclick="openCity()">📍 مدينتي</button><button onclick="goPage(\'owner.html\')">👤 حسابي</button><button onclick="goPage(\'stores.html\')">🏪 كل المتاجر</button><button onclick="logoutOwner()">🚪 تسجيل خروج من المالك</button>';
+  } else if(role==='seller'){
+    m.innerHTML='<button onclick="openCity()">📍 مدينتي</button><button onclick="goPage(\'my-store.html\')">🏪 متجري</button><button onclick="goPage(\'seller-orders.html\')">🧾 طلبات متجري</button><button onclick="logoutSeller()">🚪 تسجيل خروج من المتجر</button><button onclick="contactUs()">💬 تواصل معنا</button><button onclick="openRules()">📜 قوانين سوقنا</button>';
+  } else {
+    m.innerHTML='<button onclick="openCity()">📍 مدينتي</button><button onclick="goPage(\'create-store.html\')">🏪 إنشاء متجر</button><button onclick="contactUs()">💬 تواصل معنا</button><button onclick="openRules()">📜 قوانين سوقنا</button>';
+  }
+}
+renderNav();
+renderDotsMenu();
+
+// فتح / اغلاق قائمة الثلاث نقاط
+document.getElementById('dotsBtn').addEventListener('click', function(e){
+  e.stopPropagation();
+  var m=document.getElementById('dotsMenu');
+  m.style.display = (m.style.display==='block' ? 'none' : 'block');
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.dotsMenu') && !e.target.closest('.dotsBtn')){
+    document.getElementById('dotsMenu').style.display='none';
+  }
+});
+
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+function goPage(page){ window.location.href=page; }
+function openCity(){
+  document.getElementById('dotsMenu').style.display='none';
+  document.getElementById('currentCity').innerText=localStorage.getItem('myCity')||'الكل';
+  document.getElementById('cityModal').style.display='flex';
+}
+function setCity(c){ localStorage.setItem('myCity',c); alert('تم حفظ مدينتك: '+c+' 📍'); closeModal('cityModal'); }
+function openRules(){
+  document.getElementById('dotsMenu').style.display='none';
+  var r=localStorage.getItem('marketRules') || '1- ممنوع بيع منتجات مقلدة أو مغشوشة\n2- ممنوع رفع أسعار غير حقيقية\n3- لازم الرد على الزبون في واتساب خلال ساعتين\n4- ممنوع نشر صور مخلة أو مسيئة\n5- أي مخالفة = تنبيه، ثم حذف المتجر نهائياً';
+  document.getElementById('rulesTextShow').innerText=r;
+  document.getElementById('rulesModal').style.display='flex';
+}
+function contactUs(){
+  document.getElementById('dotsMenu').style.display='none';
+  // تواصل معنا - يروح تماتيك لواتساب المالك بدون ما يظهر الرقم
+  window.open('https://wa.me/967739412557?text='+encodeURIComponent('مرحبا، عندي استفسار عن سوقنا'),'_blank');
+}
+function logoutOwner(){
+  if(!confirm('تبغى تطلع من حساب المالك؟')) return;
+  localStorage.removeItem('isOwner');
+  location.reload();
+}
+function logoutSeller(){
+  if(!confirm('تبغى تطلع من متجرك؟')) return;
+  localStorage.removeItem('myStoreName');
+  location.reload();
+}
+
+// 5 ضغطات على العربة = رمز المالك
 var clicks=0, timer=null, singleTimer=null;
 document.getElementById('cartBtn').addEventListener('click', function(){
   clicks++;
@@ -80,17 +174,15 @@ document.getElementById('cartBtn').addEventListener('click', function(){
     document.getElementById('ownerCodeInput').focus();
     return;
   }
-  // ضغطة واحدة: لا تروح لـ cart.html لانه مو موجود، بس تطلع تنبيه
-  singleTimer=setTimeout(function(){
-    if(clicks>0 && clicks<5){ clicks=0; alert('🛒 العربة - صفحة العربة بنسويها بعدين، الآن اضغط 5 مرات للدخول كمالك'); }
-  },500);
+  singleTimer=setTimeout(function(){ if(clicks>0 && clicks<5){ clicks=0; alert('🛒 العربة - صفحة العربة بنسويها بعدين'); } },500);
 });
 function checkOwner(){
   var c=document.getElementById('ownerCodeInput').value.trim();
   var real=localStorage.getItem('ownerCode')||'911';
-  if(c===real){ localStorage.setItem('isOwner','1'); alert('أهلاً بك يا مالك 👑'); document.getElementById('ownerModal').style.display='none'; renderNav(); }
+  if(c===real){ localStorage.setItem('isOwner','1'); alert('أهلاً بك يا مالك 👑'); closeModal('ownerModal'); renderNav(); renderDotsMenu(); }
   else alert('الرمز غلط ❌');
 }
+
 db.collection("products").onSnapshot(function(snap){
   var box=document.getElementById('products');
   if(snap.empty){ box.innerHTML='<div class="empty">لا توجد منتجات بعد</div>'; return; }
