@@ -1,7 +1,26 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الإدارة - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:18px;text-align:center}header b{font-size:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:#fff;border-radius:16px;padding:15px;text-align:center}.stats b{font-size:20px;color:#059669;display:block}.stats small{color:#888}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:28px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;margin-top:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الإدارة - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:80px}a{text-decoration:none;color:inherit}header{background:linear-gradient(135deg,#064e3b,#059669);color:#fff;padding:18px;text-align:center}header b{font-size:21px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:#fff;border-radius:16px;padding:15px;text-align:center}.stats b{font-size:20px;color:#059669;display:block}.stats small{color:#888}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:28px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.card{background:#fff;margin:12px 16px;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}.card p{color:#888;font-size:13px;margin-top:4px}.del{border:0;background:#fef2f2;color:#dc2626;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;margin-top:12px}.sec{margin:18px 16px 6px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:11px;border-top:1px solid #eee}.bottom div{text-align:center;font-size:13px;color:#888}.bottom .on{color:#059669;font-weight:800}</style></head><body>
 <header><b>لوحة المالك 👑</b><p style="opacity:.85;font-size:13px;margin-top:5px">إدارة سوقنا بالكامل</p></header>
-<div class="stats"><div><b>0</b><small>متجر حقيقي</small></div><div><b>0</b><small>بائع</small></div><div><b>0</b><small>طلب حقيقي</small></div><div><b>0 ر.س</b><small>إجمالي المبيعات</small></div></div>
-<div class="empty"><div style="font-size:40px">🏪</div><b>لا توجد متاجر حقيقية بعد</b><p>عندما ينشئ أي بائع متجر حقيقي، سيظهر هنا للمراجعة والقبول أو الحذف</p><a href="stores.html" class="btn">عرض المتاجر</a></div>
-<div class="empty"><div style="font-size:40px">👥</div><b>لا يوجد بائعون بعد</b><p>سيظهر البائعون الحقيقيون هنا</p></div>
+<div class="stats"><div><b id="oStores">0</b><small>متجر حقيقي</small></div><div><b id="oProducts">0</b><small>منتج حقيقي</small></div><div><b>0</b><small>طلب حقيقي</small></div><div><b>0 ر.س</b><small>إجمالي المبيعات</small></div></div>
+<div class="sec"><h3>المتاجر الحقيقية 🏪</h3></div>
+<div id="storesBox"></div>
+<div class="sec"><h3>المنتجات الحقيقية 📦</h3></div>
+<div id="productsBox"></div>
 <div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="owner.html"><div class="on">⚙️<br>الإدارة</div></a></div>
+<script>
+function load(){
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+document.getElementById('oStores').innerText=stores.length;
+document.getElementById('oProducts').innerText=products.length;
+let sb=document.getElementById('storesBox');
+if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>لا توجد متاجر حقيقية بعد</b><p>عندما ينشئ أي بائع متجر حقيقي، سيظهر هنا للمراجعة والقبول أو الحذف</p><a href="stores.html" class="btn">عرض المتاجر</a></div>';}
+else{sb.innerHTML=stores.map((s,i)=>'<div class="card"><div><b>'+s.name+'</b><p>'+s.cat+' • '+s.city+' • 📞 '+s.phone+'</p></div><button class="del" onclick="delStore('+i+')">حذف</button></div>').join('');}
+let pb=document.getElementById('productsBox');
+if(products.length==0){pb.innerHTML='<div class="empty"><div style="font-size:40px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات الحقيقية هنا</p></div>';}
+else{pb.innerHTML=products.map((p,i)=>'<div class="card"><div><b>'+p.name+'</b><p>'+p.store+' • '+p.price+' ر.س</p></div><button class="del" onclick="delProduct('+i+')">حذف</button></div>').join('');}
+}
+function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');s.splice(i,1);localStorage.setItem('suqna_stores',JSON.stringify(s));load();}
+function delProduct(i){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));load();}
+load();
+</script>
 </body></html>
