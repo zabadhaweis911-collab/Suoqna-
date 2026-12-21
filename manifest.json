@@ -1,20 +1,21 @@
 {
-  "name": "Suqna",
-  "short_name": "Suqna",
+  "name": "سوقنا - Suqna",
+  "short_name": "سوقنا",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#16a34a",
+  "theme_color": "#064e3b",
   "icons": [
     {
-      "src": "icon-192.png.jpg",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "icon-192.png.jpg",
+      "src": "icon-192.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
