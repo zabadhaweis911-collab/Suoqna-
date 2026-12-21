@@ -39,8 +39,21 @@ if(products.length==0){prb.innerHTML='<div class="empty"><div style="font-size:3
 else{prb.innerHTML=products.map((p,i)=>'<div class="card"><b>'+p.name+'</b><p>'+(p.desc||'')+'</p><p style="color:#059669;font-weight:900">'+p.price+' ريال يمني • متجر: '+p.store+'</p><button class="del" onclick="delProduct('+i+')">حذف المنتج</button></div>').join('');}
 }
 function approveStore(i){let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');s[i].status='approved';localStorage.setItem('suqna_stores',JSON.stringify(s));let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my&&my.name===s[i].name){my.status='approved';localStorage.setItem('suqna_my_store',JSON.stringify(my));}let prods=JSON.parse(localStorage.getItem('suqna_products')||'[]');prods.forEach(p=>{if(p.store===s[i].name)p.storeStatus='approved';});localStorage.setItem('suqna_products',JSON.stringify(prods));alert('✅ تم قبول متجر '+s[i].name+'\nالآن سيظهر للزبائن');load();}
-function rejectStore(i){if(!confirm('متأكد تريد رفض هذا المتجر؟ سيتم حذفه'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let name=s[i].name;s.splice(i,1);localStorage.setItem('suqna_stores',JSON.stringify(s));alert('❌ تم رفض متجر '+name);load();}
-function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');s.splice(i,1);localStorage.setItem('suqna_stores',JSON.stringify(s));load();}
+function deleteStoreEverywhere(storeName){
+  let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+  s=s.filter(x=>x.name!==storeName);
+  localStorage.setItem('suqna_stores',JSON.stringify(s));
+  let prods=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+  prods=prods.filter(p=>p.store!==storeName);
+  localStorage.setItem('suqna_products',JSON.stringify(prods));
+  let orders=JSON.parse(localStorage.getItem('suqna_orders')||'[]');
+  orders=orders.filter(o=>o.store!==storeName&&o.storeName!==storeName);
+  localStorage.setItem('suqna_orders',JSON.stringify(orders));
+  let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+  if(my&&my.name===storeName){localStorage.removeItem('suqna_my_store');}
+}
+function rejectStore(i){if(!confirm('متأكد تريد رفض هذا المتجر؟ سيتم حذفه'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let name=s[i].name;deleteStoreEverywhere(name);alert('❌ تم رفض متجر '+name+'\nتم حذفه من السوق ومن عند صاحب المتجر ومنتجاته كلها');load();}
+function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟ سيتم حذفه من السوق ومن عند صاحب المتجر ومنتجاته كلها'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let name=s[i].name;deleteStoreEverywhere(name);alert('🗑️ تم حذف متجر '+name+' بالكامل ✅');load();}
 function delProduct(i){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));load();}
 function showCity(){alert('مدينتك: عدن\nأنت مالك سوقنا 👑');}
 function showAccount(){alert('حسابي 👤\nالاسم: مالك سوقنا\nالدور: المالك والمدير العام\nالمدينة: عدن');}
