@@ -40,8 +40,10 @@ let newStore={name:name,fullName:fullName,bank:document.getElementById('sBank').
 stores.push(newStore);
 localStorage.setItem('suqna_stores',JSON.stringify(stores));
 localStorage.setItem('suqna_my_store',JSON.stringify(newStore));
+if(window.suQnaPush) window.suQnaPush();
 alert('✅ تم إرسال طلبك بنجاح\nمتجرك الآن قيد المراجعة، وسيظهر للزبائن بعد موافقة الإدارة');
-window.location.href='seller.html';
+setTimeout(function(){window.location.href='seller.html';},600);
 }
 </script>
+<script type="module" src="firebase-sync.js"></script>
 </body></html>
