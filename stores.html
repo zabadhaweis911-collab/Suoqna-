@@ -29,8 +29,9 @@ function filterCat(c,btn){currentCat=c;document.querySelectorAll('.filter button
 function showCity(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my){alert('مدينتك: '+my.city+'\nمتجرك: '+my.name);}else{let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
 function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
 function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
-function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'سوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
+function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'sوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
 document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
 render();
 </script>
+<script type="module" src="firebase-sync.js"></script>
 </body></html>
