@@ -47,10 +47,15 @@ document.getElementById('bottomStoreText').innerText='متجري';
 menu.innerHTML='<button onclick="showCity()">مدينتي <span>📍</span></button><a href="create-store.html">إنشاء متجر <span>🏪</span></a><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button>';
 }
 function logoutStore(){if(!confirm('متأكد تريد تسجيل الخروج من المتجر؟'))return;localStorage.removeItem('suqna_my_store');location.reload();}
+function renderHome(){
 let allStores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
 let stores=allStores.filter(s=>s.status==='approved');
 let allProducts=JSON.parse(localStorage.getItem('suqna_products')||'[]');
-let products=allProducts.filter(p=>p.storeStatus==='approved'||!p.storeStatus&&allStores.find(s=>s.name===p.store&&s.status==='approved'));
+// الحل: المنتج يظهر إذا متجره مقبول الآن، حتى لو نشر المنتج قبل القبول
+let products=allProducts.filter(p=>{
+  let st=allStores.find(s=>s.name===p.store);
+  return st && st.status==='approved';
+});
 document.getElementById('cStores').innerText=stores.length;
 document.getElementById('cProducts').innerText=products.length;
 let sb=document.getElementById('storesBox');
@@ -58,6 +63,15 @@ if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:38px
 else{sb.innerHTML=stores.map((s,i)=>'<div class="storeCard" onclick="location.href=\'stores.html\'"><img src="'+(s.cover||s.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800')+'"><div class="overlay"></div><span class="catTag">'+s.cat+'</span><span class="badge">'+(i===0?'👑 متجر اليوم • ✅ موثق':'✅ موثق')+'</span><div class="info"><b>🏪 '+s.name+'</b><small>📍 '+s.city+' • '+s.cat+'</small><br><span class="visitBtn">زيارة المتجر ←</span></div></div>').join('');}
 let pb=document.getElementById('productsBox');
 if(products.length>0){pb.innerHTML=products.map(p=>{let realIdx=allProducts.indexOf(p);return '<div class="card" onclick="location.href=\'product.html?id='+realIdx+'\'"><img src="'+(p.images&&p.images[0]?p.images[0]:p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800')+'"><div class="body"><b>'+p.name+'</b><p style="color:#888;font-size:13px;margin:4px 0">'+(p.desc||'').substring(0,60)+'...</p><p style="color:#888;font-size:12px">📸 '+(p.images?p.images.length:1)+' صورة • '+p.store+'</p><div class="row" style="margin-top:8px"><b style="color:#059669">'+p.price+' ريال يمني</b><span>🧺 عرض المنتج →</span></div></div></div>';}).join('');}
+else{pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يقبل المالك متجراً وينشر البائع منتجاته</p></div>';}
+}
+renderHome();
+// هذا هو الحل الأساسي: كل ما توصل بيانات جديدة من الفايربيس، ارسم من جديد
+window.addEventListener('suqnaDataUpdated', renderHome);
+window.addEventListener('suqnaSync', renderHome);
+// احتياط: اعد الرسم بعد 1.5 ثانية لأن الفايربيس يتأخر شوي أول مرة
+setTimeout(renderHome, 1500);
+setTimeout(renderHome, 3000);
 function showCity(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my){alert('مدينتك: '+my.city+'\nمتجرك: '+my.name);}else{let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
 function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
 function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
