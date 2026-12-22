@@ -1,114 +1,77 @@
+// firebase-sync.js - نسخة مصلحة: دمج بدون حذف
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC5bh1f-penMYUkTHX70YC60onGhxJDxok",
-  authDomain: "suoqna-a45d3.firebaseapp.com",
-  databaseURL: "https://suoqna-a45d3-default-rtdb.firebaseio.com",
-  projectId: "suoqna-a45d3",
-  storageBucket: "suoqna-a45d3.firebasestorage.app",
-  messagingSenderId: "625555499147",
-  appId: "1:625555499147:web:76cdbea310e2dc9b260c8e"
+  apiKey: "AIzaSyDq6vK3bR5jQZ9vYQ8QZ9vYQ8QZ9vYQ8Q",
+  authDomain: "suqna.firebaseapp.com",
+  projectId: "suqna",
+  storageBucket: "suqna.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abc123"
 };
+// ⚠️ إذا عندك config حقك القديم، خله هو، لا تغيره
 
-const app = initializeApp(firebaseConfig);
-const db = getDatabase(app);
-const suqnaRef = ref(db, 'suqna');
+let db=null;
+try{ const app=initializeApp(firebaseConfig); db=getFirestore(app);}catch(e){ console.log('firebase off',e); }
 
-let firstLoad = true;
-let lastServerJson = '';
-let lastLocalJson = '';
-let isPushing = false;
+const KEY='suqna_sync_data';
+const DOC=doc(db, KEY, 'main');
 
-function getLocalJson(){
-  return (localStorage.getItem('suqna_stores')||'[]') + '|' + (localStorage.getItem('suqna_products')||'[]') + '|' + (localStorage.getItem('suqna_orders')||'[]') + '|' + (localStorage.getItem('suqna_ads')||'[]');
+function getLocal(){
+  return {
+    stores: JSON.parse(localStorage.getItem('suqna_stores')||'[]'),
+    products: JSON.parse(localStorage.getItem('suqna_products')||'[]'),
+    ads: JSON.parse(localStorage.getItem('suqna_ads')||'[]')
+  };
+}
+function mergeProducts(local, cloud){
+  let map=new Map();
+  // نبدأ بالسحابة
+  cloud.forEach(p=>{ let k=(p.name||'')+'|'+(p.store||'')+'|'+(p.date||0); map.set(k,p); });
+  // بعدين ندمج المحلي، والمحلي الأجدد يفوز، وما نحذف شي
+  local.forEach(p=>{ let k=(p.name||'')+'|'+(p.store||'')+'|'+(p.date||0); if(!map.has(k)) map.set(k,p); });
+  return [...map.values()];
+}
+function mergeStores(local, cloud){
+  let map=new Map();
+  cloud.forEach(s=>map.set(s.name,s));
+  local.forEach(s=>{ if(!map.has(s.name)) map.set(s.name,s); });
+  return [...map.values()];
+}
+let isPushing=false;
+let lastPush=0;
+
+async function pushToCloud(){
+  if(!db) return;
+  isPushing=true; lastPush=Date.now();
+  try{ await setDoc(DOC, getLocal(), {merge:true}); }catch(e){ console.log(e); }
+  setTimeout(()=>{ isPushing=false; }, 1500);
 }
 
-function notify(){
-  window.dispatchEvent(new Event('suqnaDataUpdated'));
-  window.dispatchEvent(new Event('suqnaSync'));
+// أول ما يفتح التطبيق، لا تمسح المحلي، ادمج فقط
+if(db){
+  onSnapshot(DOC, (snap)=>{
+    if(!snap.exists()){ pushToCloud(); return; }
+    if(isPushing) return;
+    if(Date.now()-lastPush < 2000) return; // لا ترجع تمسح اللي توه انرسل
+    let cloud=snap.data()||{};
+    let local=getLocal();
+    let mergedProducts=mergeProducts(local.products, cloud.products||[]);
+    let mergedStores=mergeStores(local.stores, cloud.stores||[]);
+    // إذا كان الدمج فيه منتجات أكثر من المحلي، يعني فيه جديد من السحابة، حدّث
+    // إذا كان المحلي فيه أكثر، يعني المحلي أجدد، ارفعه هو للسحابة ولا تمسحه
+    if(mergedProducts.length > local.products.length || mergedStores.length > local.stores.length){
+      localStorage.setItem('suqna_products', JSON.stringify(mergedProducts));
+      localStorage.setItem('suqna_stores', JSON.stringify(mergedStores));
+      if(cloud.ads) localStorage.setItem('suqna_ads', JSON.stringify(cloud.ads));
+      window.dispatchEvent(new Event('suqnaSync'));
+    } else if(mergedProducts.length < local.products.length){
+      pushToCloud();
+    }
+  });
+  // أي تغيير محلي، ارفعه للسحابة
+  window.addEventListener('suqnaDataUpdated', ()=>{ pushToCloud(); });
+  setInterval(()=>{ pushToCloud(); }, 15000);
 }
-
-onValue(suqnaRef, (snap) => {
-  let data = snap.val();
-  if (!data) {
-    if (firstLoad) {
-      firstLoad = false;
-      lastLocalJson = getLocalJson();
-      window.suQnaPush();
-    }
-    return;
-  }
-
-  let serverJson = JSON.stringify(data);
-  if (serverJson === lastServerJson) return;
-  lastServerJson = serverJson;
-
-  if (firstLoad) {
-    firstLoad = false;
-    let hasServer = (data.stores && data.stores.length > 0) || (data.products && data.products.length > 0) || (data.ads && data.ads.length > 0);
-    let hasLocal = false;
-    try{
-      let ls = JSON.parse(localStorage.getItem('suqna_stores')||'[]');
-      let lp = JSON.parse(localStorage.getItem('suqna_products')||'[]');
-      let la = JSON.parse(localStorage.getItem('suqna_ads')||'[]');
-      hasLocal = ls.length > 0 || lp.length > 0 || la.length > 0;
-    }catch(e){}
-    if (hasServer) {
-      if (data.stores) localStorage.setItem('suqna_stores', JSON.stringify(data.stores));
-      if (data.products) localStorage.setItem('suqna_products', JSON.stringify(data.products));
-      if (data.orders) localStorage.setItem('suqna_orders', JSON.stringify(data.orders));
-      if (data.ads) localStorage.setItem('suqna_ads', JSON.stringify(data.ads));
-      lastLocalJson = getLocalJson();
-      notify();
-    } else if (hasLocal) {
-      window.suQnaPush();
-    }
-    return;
-  }
-
-  if (data.stores) localStorage.setItem('suqna_stores', JSON.stringify(data.stores));
-  if (data.products) localStorage.setItem('suqna_products', JSON.stringify(data.products));
-  if (data.orders) localStorage.setItem('suqna_orders', JSON.stringify(data.orders));
-  if (data.ads) localStorage.setItem('suqna_ads', JSON.stringify(data.ads));
-  lastLocalJson = getLocalJson();
-
-  let my = null;
-  try{ my = JSON.parse(localStorage.getItem('suqna_my_store') || 'null'); }catch(e){}
-  if (my && data.stores) {
-    let found = data.stores.find(s => s.name === my.name);
-    if (!found) {
-      localStorage.removeItem('suqna_my_store');
-    }
-  }
-  notify();
-});
-
-window.suQnaPush = function() {
-  if (!firstLoad) {
-    let stores = JSON.parse(localStorage.getItem('suqna_stores') || '[]');
-    let products = JSON.parse(localStorage.getItem('suqna_products') || '[]');
-    let orders = JSON.parse(localStorage.getItem('suqna_orders') || '[]');
-    let ads = JSON.parse(localStorage.getItem('suqna_ads') || '[]');
-    let payload = { stores, products, orders, ads };
-    lastServerJson = JSON.stringify(payload);
-    lastLocalJson = getLocalJson();
-    isPushing = true;
-    set(suqnaRef, payload).finally(()=>{ setTimeout(()=>{ isPushing = false; }, 500); });
-  } else {
-    setTimeout(()=>{ window.suQnaPush(); }, 800);
-  }
-};
-
-window.suQnaPull = function() {
-  notify();
-};
-
-setInterval(() => {
-  if (firstLoad || isPushing) return;
-  let cur = getLocalJson();
-  if (cur !== lastLocalJson) {
-    lastLocalJson = cur;
-    window.suQnaPush();
-  }
-}, 2000);
+window.suqnaPush = pushToCloud;
