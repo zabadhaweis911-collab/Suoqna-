@@ -21,7 +21,7 @@ let lastLocalJson = '';
 let isPushing = false;
 
 function getLocalJson(){
-  return (localStorage.getItem('suqna_stores')||'[]') + '|' + (localStorage.getItem('suqna_products')||'[]') + '|' + (localStorage.getItem('suqna_orders')||'[]');
+  return (localStorage.getItem('suqna_stores')||'[]') + '|' + (localStorage.getItem('suqna_products')||'[]') + '|' + (localStorage.getItem('suqna_orders')||'[]') + '|' + (localStorage.getItem('suqna_ads')||'[]');
 }
 
 function notify(){
@@ -32,7 +32,6 @@ function notify(){
 onValue(suqnaRef, (snap) => {
   let data = snap.val();
   if (!data) {
-    // السيرفر فاضي، ادفع اللي عندي مرة وحدة بس
     if (firstLoad) {
       firstLoad = false;
       lastLocalJson = getLocalJson();
@@ -45,37 +44,35 @@ onValue(suqnaRef, (snap) => {
   if (serverJson === lastServerJson) return;
   lastServerJson = serverJson;
 
-  // أول مرة: إذا السيرفر فيه بيانات، خذها. وإذا جوالي فيه بيانات والسيرفر فاضي، ادفعها
   if (firstLoad) {
     firstLoad = false;
-    let hasServer = (data.stores && data.stores.length > 0) || (data.products && data.products.length > 0);
+    let hasServer = (data.stores && data.stores.length > 0) || (data.products && data.products.length > 0) || (data.ads && data.ads.length > 0);
     let hasLocal = false;
     try{
       let ls = JSON.parse(localStorage.getItem('suqna_stores')||'[]');
       let lp = JSON.parse(localStorage.getItem('suqna_products')||'[]');
-      hasLocal = ls.length > 0 || lp.length > 0;
+      let la = JSON.parse(localStorage.getItem('suqna_ads')||'[]');
+      hasLocal = ls.length > 0 || lp.length > 0 || la.length > 0;
     }catch(e){}
     if (hasServer) {
-      // خذ من السيرفر
       if (data.stores) localStorage.setItem('suqna_stores', JSON.stringify(data.stores));
       if (data.products) localStorage.setItem('suqna_products', JSON.stringify(data.products));
       if (data.orders) localStorage.setItem('suqna_orders', JSON.stringify(data.orders));
+      if (data.ads) localStorage.setItem('suqna_ads', JSON.stringify(data.ads));
       lastLocalJson = getLocalJson();
       notify();
     } else if (hasLocal) {
-      // السيرفر فاضي وأنا عندي بيانات، ادفعها
       window.suQnaPush();
     }
     return;
   }
 
-  // تحديث جاي من جوال ثاني، لا ترفضه ولا تعيد تحميل الصفحة
   if (data.stores) localStorage.setItem('suqna_stores', JSON.stringify(data.stores));
   if (data.products) localStorage.setItem('suqna_products', JSON.stringify(data.products));
   if (data.orders) localStorage.setItem('suqna_orders', JSON.stringify(data.orders));
+  if (data.ads) localStorage.setItem('suqna_ads', JSON.stringify(data.ads));
   lastLocalJson = getLocalJson();
 
-  // إذا متجري انحذف من السيرفر، احذفه من عندي
   let my = null;
   try{ my = JSON.parse(localStorage.getItem('suqna_my_store') || 'null'); }catch(e){}
   if (my && data.stores) {
@@ -92,19 +89,18 @@ window.suQnaPush = function() {
     let stores = JSON.parse(localStorage.getItem('suqna_stores') || '[]');
     let products = JSON.parse(localStorage.getItem('suqna_products') || '[]');
     let orders = JSON.parse(localStorage.getItem('suqna_orders') || '[]');
-    let payload = { stores, products, orders };
+    let ads = JSON.parse(localStorage.getItem('suqna_ads') || '[]');
+    let payload = { stores, products, orders, ads };
     lastServerJson = JSON.stringify(payload);
     lastLocalJson = getLocalJson();
     isPushing = true;
     set(suqnaRef, payload).finally(()=>{ setTimeout(()=>{ isPushing = false; }, 500); });
   } else {
-    // لسه ما خلص أول تحميل، أجل الدفع شوي
     setTimeout(()=>{ window.suQnaPush(); }, 800);
   }
 };
 
 window.suQnaPull = function() {
-  // للزر 🔄 تحديث في لوحة المالك، يطلب تحديث فوري
   notify();
 };
 
