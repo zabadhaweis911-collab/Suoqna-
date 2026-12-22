@@ -147,4 +147,42 @@ document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 <script type="module" src="firebase-sync.js"></script>
+<!-- إصلاح الأزرار + نافذة المدن - الصقه قبل </body> -->
+<style>
+  .bottom-nav, .bottom-bar, nav, .tab-bar, #bottomNav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 9999 !important;
+    display: flex !important;
+    background: #fff !important;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.12) !important;
+  }
+  body { padding-bottom: 85px !important; }
+
+  #cityOverlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 100000 !important;
+    background: rgba(0,0,0,0.55) !important;
+    display: none !important;
+  }
+  #cityOverlay.show {
+    display: flex !important;
+  }
+</style>
+<script>
+  // ربط زر مدينتي بالنافذة القديمة حقك فقط
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('button, a, div, span').forEach(el => {
+      if((el.textContent||'').trim().includes('مدينتي') && el.children.length === 0){
+        el.onclick = function(e){
+          e.preventDefault(); e.stopPropagation();
+          showCity();
+        };
+      }
+    });
+  });
+</script>
 </body></html>
