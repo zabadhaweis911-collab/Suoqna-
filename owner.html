@@ -21,4 +21,124 @@
 <button onclick="addAd()" style="width:100%;padding:13px;background:#f59e0b;color:#fff;border:0;border-radius:12px;font-weight:900;margin-top:10px;font-family:Tahoma;cursor:pointer">➕ إضافة إعلان</button>
 <div id="adsList" style="margin-top:12px"></div>
 </div>
-<div class
+<div class="sec"><h3>⏳ طلبات بانتظار الموافقة</h3></div>
+<div id="pendingBox"></div>
+<div class="sec"><h3>✅ المتاجر المقبولة</h3></div>
+<div id="storesBox"></div>
+<div class="sec"><h3>📦 المنتجات</h3></div>
+<div id="productsBox"></div>
+<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="owner.html"><div class="on">⚙️<br>الإدارة</div></a></div>
+<script>
+if(sessionStorage.getItem('suqna_owner')!=='yes'){
+let c=prompt('🔐 رمز المالك:');
+if(c!=='7768'){alert('رمز خاطئ');window.location.href='index.html';}
+else{sessionStorage.setItem('suqna_owner','yes');}
+}
+let adImgData='';
+document.getElementById('adImgFile').addEventListener('change',function(e){
+let file=e.target.files[0];if(!file) return;
+let reader=new FileReader();
+reader.onload=function(ev){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement('canvas');
+let max=800;let w=img.width,h=img.height;
+if(w>max){h=h*max/w;w=max;}
+canvas.width=w;canvas.height=h;
+canvas.getContext('2d').drawImage(img,0,0,w,h);
+adImgData=canvas.toDataURL('image/jpeg',0.7);
+document.getElementById('adPreview').src=adImgData;
+document.getElementById('adPreview').style.display='block';
+document.getElementById('adImg').value=adImgData;
+};
+img.src=ev.target.result;
+};
+reader.readAsDataURL(file);
+});
+function renderAdsList(){
+let ads=JSON.parse(localStorage.getItem('suqna_ads')||'[]');
+let box=document.getElementById('adsList');if(!box) return;
+if(ads.length==0){box.innerHTML='<p style="color:#888;font-size:13px;text-align:center">لا توجد إعلانات بعد - بيطلع الإعلان الافتراضي في الرئيسية</p>';return;}
+box.innerHTML=ads.map((a,i)=>'<div style="display:flex;gap:10px;align-items:center;background:#f9fafb;padding:8px;border-radius:12px;margin-top:8px"><img src="'+a.img+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px"><div style="flex:1"><b style="font-size:13px">'+a.title+'</b><br><small style="color:#888">'+a.tag+'</small></div><button onclick="delAd('+i+')" style="background:#fee2e2;color:#dc2626;border:0;padding:8px 10px;border-radius:10px;font-weight:800;cursor:pointer">حذف</button></div>').join('');
+}
+function addAd(){
+let tag=document.getElementById('adTag').value||'🔥 عرض';
+let title=document.getElementById('adTitle').value;
+let desc=document.getElementById('adDesc').value||'';
+let img=document.getElementById('adImg').value;
+let link=document.getElementById('adLink').value;
+if(!title||!img){alert('اكتب العنوان وارفع الصورة من جوالك 📸');return;}
+let ads=JSON.parse(localStorage.getItem('suqna_ads')||'[]');
+ads.push({tag:tag,title:title,desc:desc,img:img,link:link});
+localStorage.setItem('suqna_ads',JSON.stringify(ads));
+if(window.suQnaPush) window.suQnaPush();
+if(window.syncSuqnaData) window.syncSuqnaData();
+document.getElementById('adTitle').value='';document.getElementById('adDesc').value='';document.getElementById('adImg').value='';adImgData='';
+document.getElementById('adPreview').style.display='none';
+document.getElementById('adImgFile').value='';
+renderAdsList();
+alert('تم إضافة الإعلان ✅ بيطلع في الرئيسية الآن');
+}
+function delAd(i){
+if(!confirm('تحذف هذا الإعلان؟'))return;
+let ads=JSON.parse(localStorage.getItem('suqna_ads')||'[]');
+ads.splice(i,1);
+localStorage.setItem('suqna_ads',JSON.stringify(ads));
+if(window.suQnaPush) window.suQnaPush();
+if(window.syncSuqnaData) window.syncSuqnaData();
+renderAdsList();
+}
+function load(){
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+let pending=stores.filter(s=>s.status==='pending');
+let approved=stores.filter(s=>s.status==='approved');
+document.getElementById('oPending').innerText=pending.length;
+document.getElementById('oStores').innerText=approved.length;
+document.getElementById('oProducts').innerText=products.length;
+let bar=document.getElementById('syncBar');
+if(bar){bar.innerText='✅ آخر تحديث: '+new Date().toLocaleTimeString('ar')+' • المتاجر: '+stores.length+' • بانتظار: '+pending.length;}
+let pbx=document.getElementById('pendingBox');
+if(pending.length==0){pbx.innerHTML='<div class="empty"><div style="font-size:36px">✅</div><b>لا توجد طلبات جديدة</b><p>كل الطلبات تمت مراجعتها</p></div>';}
+else{pbx.innerHTML=pending.map((s,i)=>{let idx=stores.indexOf(s);return '<div class="card"><b>'+s.name+'</b> <span class="badge pendingB">⏳ قيد الانتظار</span><p>👤 <b>الاسم كامل:</b> '+(s.fullName||'-')+'</p><p>📱 <b>واتساب:</b> '+(s.phone||'-')+'</p><p>🏦 <b>حساب مصرفي:</b> '+(s.bank||'لم يضف حساب')+'</p><p>🛍️ <b>نوع منتجاته:</b> '+(s.cat||'-')+'</p><p>📍 <b>المدينة:</b> '+(s.city||'-')+' • 📅 '+(s.date||'')+'</p><div class="btns"><button class="accept" onclick="approveStore('+idx+')">✅ قبول المتجر</button><button class="reject" onclick="rejectStore('+idx+')">❌ رفض</button></div></div>';}).join('');}
+let sb=document.getElementById('storesBox');
+if(approved.length==0){sb.innerHTML='<div class="empty"><div style="font-size:36px">🏪</div><b>لا توجد متاجر مقبولة بعد</b><p>اقبل أول متجر من الطلبات فوق ليظهر للزبائن</p></div>';}
+else{sb.innerHTML=approved.map((s,i)=>{let idx=stores.indexOf(s);return '<div class="card"><b>'+s.name+'</b> <span class="badge approvedB">✅ مقبول</span><p>👤 '+(s.fullName||'-')+' • 📱 '+(s.phone||'-')+' • 🏦 '+(s.bank||'بدون حساب')+'</p><p>🛍️ '+(s.cat||'-')+' • 📍 '+(s.city||'-')+'</p><button class="del" onclick="delStore('+idx+')">حذف المتجر</button></div>';}).join('');}
+let prb=document.getElementById('productsBox');
+if(products.length==0){prb.innerHTML='<div class="empty"><div style="font-size:36px">📦</div><b>لا توجد منتجات بعد</b></div>';}
+else{prb.innerHTML=products.map((p,i)=>'<div class="card"><b>'+p.name+'</b><p>'+(p.desc||'')+'</p><p style="color:#fff;font-weight:900">'+p.price+' ريال يمني • متجر: '+p.store+'</p><button class="del" onclick="delProduct('+i+')">حذف المنتج</button></div>').join('');}
+renderAdsList();
+}
+function manualRefresh(){let b=document.getElementById('syncBar');if(b)b.innerText='🔄 جاري جلب آخر المتاجر من السيرفر...';if(window.suQnaPull) window.suQnaPull();setTimeout(load,1200);setTimeout(load,2500);}
+function approveStore(i){let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');s[i].status='approved';localStorage.setItem('suqna_stores',JSON.stringify(s));let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my&&my.name===s[i].name){my.status='approved';localStorage.setItem('suqna_my_store',JSON.stringify(my));}let prods=JSON.parse(localStorage.getItem('suqna_products')||'[]');prods.forEach(p=>{if(p.store===s[i].name)p.storeStatus='approved';});localStorage.setItem('suqna_products',JSON.stringify(prods));if(window.suQnaPush) window.suQnaPush();alert('✅ تم قبول متجر '+s[i].name+'\nالآن سيظهر للزبائن');load();}
+function deleteStoreEverywhere(storeName){
+  let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+  s=s.filter(x=>x.name!==storeName);
+  localStorage.setItem('suqna_stores',JSON.stringify(s));
+  let prods=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+  prods=prods.filter(p=>p.store!==storeName);
+  localStorage.setItem('suqna_products',JSON.stringify(prods));
+  let orders=JSON.parse(localStorage.getItem('suqna_orders')||'[]');
+  orders=orders.filter(o=>o.store!==storeName&&o.storeName!==storeName);
+  localStorage.setItem('suqna_orders',JSON.stringify(orders));
+  let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+  if(my&&my.name===storeName){localStorage.removeItem('suqna_my_store');}
+  if(window.suQnaPush) window.suQnaPush();
+}
+function rejectStore(i){if(!confirm('متأكد تريد رفض هذا المتجر؟ سيتم حذفه'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let name=s[i].name;deleteStoreEverywhere(name);alert('❌ تم رفض متجر '+name+'\nتم حذفه من السوق ومن عند صاحب المتجر ومنتجاته كلها');load();}
+function delStore(i){if(!confirm('متأكد تحذف هذا المتجر؟ سيتم حذفه من السوق ومن عند صاحب المتجر ومنتجاته كلها'))return;let s=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let name=s[i].name;deleteStoreEverywhere(name);alert('🗑️ تم حذف متجر '+name+' بالكامل ✅');load();}
+function delProduct(i){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');p.splice(i,1);localStorage.setItem('suqna_products',JSON.stringify(p));if(window.suQnaPush) window.suQnaPush();load();}
+function showCity(){alert('مدينتك: عدن\nأنت مالك سوقنا 👑');}
+function showAccount(){alert('حسابي 👤\nالاسم: مالك سوقنا\nالدور: المالك والمدير العام\nالمدينة: عدن');}
+function logoutOwner(){if(!confirm('متأكد تريد تسجيل الخروج من المالك؟'))return;sessionStorage.removeItem('suqna_owner');alert('تم تسجيل الخروج من المالك');window.location.href='index.html';}
+document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
+load();
+setTimeout(load,1000);
+setTimeout(load,2500);
+setInterval(load,2000);
+window.addEventListener('storage',load);
+window.addEventListener('suqnaDataUpdated',load);
+window.addEventListener('suqnaSync',load);
+</script>
+<script type="module" src="firebase-sync.js"></script>
+</body></html>
