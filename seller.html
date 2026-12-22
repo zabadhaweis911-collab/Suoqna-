@@ -1,49 +1,105 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:100px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px;font-weight:400}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}.menu{position:fixed;top:65px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none;z-index:100;overflow:hidden}.menu.show{display:block}.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid #f3f4f6;background:#fff;font-size:17px;font-weight:700;font-family:Tahoma;cursor:pointer;text-align:right}.menu a:last-child,.menu button:last-child{border:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px}.stats div{background:linear-gradient(135deg,#064e3b,#059669);border-radius:16px;padding:15px;text-align:center;box-shadow:0 4px 12px rgba(6,78,59,.25)}.stats b{font-size:21px;color:#fff;display:block}.stats small{color:#d1fae5}.box{background:#fff;margin:14px 16px;border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid #f3f4f6}.box h3{margin-bottom:12px}label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:Tahoma;outline:none}input:focus,textarea:focus{border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.12)}textarea{height:70px;resize:none}.btn{width:100%;background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;border:0;padding:13px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer;box-shadow:0 4px 12px rgba(245,158,11,.3)}.btn:active{transform:scale(.98)}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:28px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04)}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.card{background:#fff;margin:12px 16px;border-radius:18px;overflow:hidden;padding:12px;box-shadow:0 2px 10px rgba(0,0,0,.04);border:1px solid #f3f4f6}.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}.card .price{color:#059669;font-weight:900;margin-top:6px}.del{border:0;background:#fef2f2;color:#dc2626;padding:8px 12px;border-radius:10px;font-weight:700;margin-top:8px;cursor:pointer}.pending{background:#fef3c7;border:1px solid #fde68a;border-radius:20px;padding:8px 12px;text-align:center;font-size:12px;line-height:1.6;color:#92400e;font-weight:800}.approved{background:#dcfce7;border:1px solid #bbf7d0;border-radius:20px;padding:8px 12px;text-align:center;font-size:12px;color:#166534;font-weight:800}.statusSmall{margin:10px 16px 0}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.preview img{width:70px!important;height:70px!important;object-fit:cover;border-radius:10px;border:1px solid #eee}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block;box-shadow:0 2px 8px rgba(6,78,59,.2)}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.bottom .on{color:#fff;font-weight:900}.storeHead{position:relative;overflow:hidden;border-radius:18px;margin:14px 16px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}.storeHead .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.storeHead .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(6,78,59,.55))}.storeHead .inner{position:relative;padding:26px 18px;text-align:center;color:#fff}.storeHead .inner h3{font-size:24px;text-shadow:0 2px 8px rgba(0,0,0,.5)}.storeHead .inner p{color:#e7f8ef;font-size:13px;margin-top:6px}.storeHead .inner .emoji{font-size:38px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}.camBtn{position:absolute;bottom:12px;left:12px;z-index:5;width:42px;height:42px;border-radius:50%;background:#fff;border:0;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;place-items:center}</style></head><body>
-<header><div class="logo" onclick="location.href='index.html'"><img src="logo.png"><div><b>سوقنا</b><small>SUQNA</small></div></div><button class="menuBtn" onclick="document.getElementById('menu').classList.toggle('show')">⋮</button></header>
-<div class="menu" id="menu">
-<button onclick="showCity()">مدينتي <span>📍</span></button>
-<a href="my-store.html">متجري <span>🏪</span></a>
-<a href="my-orders.html">طلبات متجري <span>🧾</span></a>
-<button onclick="logoutStore()">تسجيل خروج من المتجر <span>🚪</span></button>
-<button onclick="contact()">تواصل معنا <span>💬</span></button>
-<button onclick="rules()">قوانين سوقنا <span>📜</span></button>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:110px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99;border-bottom:3px solid #f59e0b}.logo{display:flex;align-items:center;gap:8px}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}
+/* غلاف المتجر - بدون صورة 24 وبدون اسم في النص */
+.cover{margin:12px 16px;border:2px solid #f59e0b;border-radius:22px;overflow:hidden;position:relative;height:190px;background:linear-gradient(180deg,#6b9b8a,#3a6b5a,#1e4a3a);box-shadow:0 12px 25px rgba(5,150,105,.35),0 4px 0 #d97706}.cover>img.bg{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.45}.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.10))}.coverInfo{position:absolute;bottom:0;left:0;right:0;padding:14px;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}.coverText{text-align:right}.coverText b{font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);display:block;line-height:1.2}.coverText small{color:#fff;font-size:14px;opacity:.95;display:block;margin-top:4px}.coverText small span{opacity:.9}.camBtn{width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid #f59e0b;display:grid;place-items:center;font-size:26px;cursor:pointer;flex:0 0 auto;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.okMsg{margin:12px 16px;background:#dcfce7;border:2px solid #bbf7d0;border-radius:16px;padding:13px;text-align:center;color:#166534;font-weight:800;font-size:14px;box-shadow:0 6px 14px rgba(5,150,105,.15)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px}.stats div{background:linear-gradient(135deg,#064e3b,#059669);border:2px solid #f59e0b;border-radius:18px;padding:16px;text-align:center;box-shadow:0 10px 20px rgba(5,150,105,.30),0 4px 0 #d97706}.stats b{font-size:26px;color:#fff;display:block}.stats small{color:#d1fae5;font-size:13px}
+/* فورم 3D */
+.formCard{margin:14px 16px;background:#fff;border:2px solid #f59e0b;border-radius:22px;padding:16px;box-shadow:0 10px 22px rgba(5,150,105,.28),0 4px 0 #d97706}.formCard h3{font-size:19px;margin-bottom:14px}.formCard label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}.formCard input,.formCard textarea,.formCard select{width:100%;padding:13px;border:2px solid #fde68a;border-radius:14px;font-family:Tahoma;font-size:15px;outline:none;background:#fff;box-shadow:0 4px 10px rgba(5,150,105,.10)}.formCard input:focus,.formCard textarea:focus{border-color:#f59e0b;box-shadow:0 6px 14px rgba(5,150,105,.20)}.imgBtn{width:100%;padding:13px;border:2px dashed #f59e0b;border-radius:14px;background:#fffbeb;font-family:Tahoma;font-weight:800;cursor:pointer}.publishBtn{width:100%;padding:14px;background:#f59e0b;color:#fff;border:0;border-radius:14px;font-weight:900;font-size:17px;font-family:Tahoma;cursor:pointer;margin-top:14px;box-shadow:0 4px 0 #b45309}.publishBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #b45309}
+/* معاينة 150x150 */
+.preview{margin:14px 0 0;display:none}.preview.show{display:block}.previewTitle{font-size:13px;color:#888;text-align:center;margin-bottom:8px}.previewCard{background:#fff;border:2px solid #f59e0b;border-radius:22px;overflow:hidden;box-shadow:0 10px 22px rgba(5,150,105,.28),0 4px 0 #d97706;text-align:center;padding:10px 8px}.previewCard img{width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 auto;display:block;background:#e7f8ef;filter:contrast(1.08) saturate(1.12)}.previewBody{padding:10px 2px 2px;text-align:right}.previewBody b{font-size:14px}.previewBody small{color:#888;font-size:11px;display:block}.previewBody .price{color:#059669;font-weight:900;font-size:14px;margin-top:6px}
+.secTitle{margin:20px 16px 10px;font-size:18px;font-weight:900}.myGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px}.myCard{background:#fff;border:2px solid #f59e0b;border-radius:22px;overflow:hidden;box-shadow:0 10px 22px rgba(5,150,105,.28),0 4px 0 #d97706;text-align:center;padding:10px 8px}.myCard img{width:150px;height:150px;object-fit:cover;border-radius:16px;margin:0 auto;display:block;background:#e7f8ef;filter:contrast(1.08) saturate(1.12)}.myCard .b{padding:10px 2px 2px;text-align:right}.myCard .b b{font-size:13px}.myCard .b small{color:#888;font-size:11px;display:block}.delBtn{width:100%;padding:9px;background:#fee2e2;color:#dc2626;border:0;border-radius:10px;font-weight:800;font-family:Tahoma;margin-top:8px;cursor:pointer}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#064e3b;color:#fff;padding:12px 18px;border-radius:20px;font-weight:800;z-index:999;opacity:0;transition:.3s}.toast.show{opacity:1}</style></head><body>
+<header><div class="logo"><img src="logo.png"><div><b>سوقنا</b><small>SUQNA</small></div></div><button class="menuBtn" onclick="location.href='index.html'">⋮</button></header>
+
+<!-- الغلاف الجديد -->
+<div class="cover" id="cover">
+<img class="bg" id="coverBg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800">
+<div class="coverInfo">
+<div class="coverText">
+<b id="storeName">أفق OFOQ</b>
+<small id="storeMeta">أخرى <span>•</span> حضرموت <span>•</span> <span id="storePhone">776846141</span></small>
 </div>
-<input id="newCover" type="file" accept="image/*" style="display:none" onchange="changeCover()">
-<div id="myStoreBox"></div>
-<div class="stats"><div><b>0 ر.ي</b><small>مبيعات اليوم</small></div><div><b>0</b><small>طلبات</small></div><div><b id="sCount">0</b><small>منتج</small></div><div><b>⭐ -</b><small>تقييم متجرك</small></div></div>
-<div class="box"><h3>➕ نشر منتج جديد</h3><label>اسم المنتج *</label><input id="pName" placeholder="مثال: سماعات لاسلكية"><label>سعره (بالريال اليمني) *</label><input id="pPrice" type="number" placeholder="مثال: 15000"><label>اضافة صورة أو أكثر *</label><input id="pImages" type="file" accept="image/*" multiple onchange="previewImages()"><div class="preview" id="previewBox"></div><label>وصف للمنتج *</label><textarea id="pDesc" placeholder="اكتب وصف للمنتج... مثال: سماعات أصلية، صوت نقي، بطارية تدوم 20 ساعة"></textarea><button class="btn" onclick="addProduct()">نشر المنتج</button></div>
-<div id="productsBox"></div>
-<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="seller.html"><div class="on">🏪<br>متجري</div></a></div>
+<label class="camBtn" for="coverInput">📷<input type="file" id="coverInput" accept="image/*" hidden></label>
+</div>
+</div>
+
+<div class="okMsg">✅ تم قبول متجرك من الإدارة - متجرك الآن ظاهر للزبائن</div>
+
+<div class="stats">
+<div><b id="todaySales">0 ر.ي</b><small>مبيعات اليوم</small></div>
+<div><b id="ordersCount">0</b><small>طلبات</small></div>
+<div><b id="prodCount">1</b><small>منتج</small></div>
+<div><b>⭐ -</b><small>تقييم متجرك</small></div>
+</div>
+
+<!-- فورم نشر + معاينة -->
+<div class="formCard">
+<h3>➕ نشر منتج جديد</h3>
+<label>اسم المنتج *</label>
+<input id="pName" placeholder="مثال: سماعات لاسلكية" oninput="updatePreview()">
+<label>السعر (ريال) *</label>
+<input id="pPrice" type="number" placeholder="مثال: 15000" oninput="updatePreview()">
+<label>الوصف</label>
+<textarea id="pDesc" rows="2" placeholder="اكتب وصف قصير للمنتج..."></textarea>
+<label>صورة المنتج</label>
+<button class="imgBtn" onclick="document.getElementById('pImg').click()">📷 اختر صورة المنتج</button>
+<input type="file" id="pImg" accept="image/*" hidden onchange="previewImg(event)">
+<!-- معاينة حية -->
+<div class="preview" id="previewBox">
+<div class="previewTitle">👀 معاينة - هكذا بيشوفها الزبون</div>
+<div class="previewCard">
+<img id="previewImg" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+<div class="previewBody"><b id="previewName">اسم المنتج</b><small id="previewStore">أفق OFOQ</small><div class="price" id="previewPrice">0 ريال يمني</div><div style="margin-top:8px;text-align:center;background:#f3f4f6;border-radius:10px;padding:7px;font-size:12px;font-weight:900;color:#064e3b">عرض المنتج →</div></div>
+</div>
+</div>
+<button class="publishBtn" onclick="publishProduct()">انشر المنتج 🚀</button>
+</div>
+
+<div class="secTitle">📦 منتجاتي</div>
+<div class="myGrid" id="myGrid"></div>
+
+<div class="toast" id="toast"></div>
+<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="seller.html"><div>🏪<br>متجري</div></a></div>
+
 <script>
-let tempImages=[];
-function previewImages(){let files=document.getElementById('pImages').files;tempImages=[];let box=document.getElementById('previewBox');box.innerHTML='';for(let f of files){let r=new FileReader();r.onload=function(e){tempImages.push(e.target.result);box.innerHTML+='<img src="'+e.target.result+'">';};r.readAsDataURL(f);}}
-function changeCover(){let f=document.getElementById('newCover').files[0];if(!f)return;let r=new FileReader();r.onload=function(e){let newCover=e.target.result;let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(!my)return;my.cover=newCover;my.img=newCover;localStorage.setItem('suqna_my_store',JSON.stringify(my));let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');let idx=stores.findIndex(s=>s.name===my.name);if(idx!==-1){stores[idx].cover=newCover;stores[idx].img=newCover;localStorage.setItem('suqna_stores',JSON.stringify(stores));}if(window.suQnaPush) window.suQnaPush();load();alert('✅ تم تغيير خلفية متجرك بنجاح');};r.readAsDataURL(f);}
-function load(){
-let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
-let box=document.getElementById('myStoreBox');
-if(!my){box.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>ليس لديك متجر بعد</b><p>أنشئ متجرك أولاً، وبعدها ستظهر منتجاتك هنا</p><a href="create-store.html" style="display:inline-block;background:#f59e0b;color:#fff;padding:11px 18px;border-radius:12px;font-weight:800;margin-top:10px">➕ أنشئ متجرك</a></div>';}
-else{
-let statusHtml=my.status==='approved'?'<div class="statusSmall"><div class="approved">✅ تم قبول متجرك من الإدارة - متجرك الآن ظاهر للزبائن</div></div>':'<div class="statusSmall"><div class="pending">⏳ متجرك قيد المراجعة من الإدارة - لن يظهر للزبائن إلا بعد الموافقة</div></div>';
-let coverImg = my.cover || my.img || 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800';
-box.innerHTML='<div class="storeHead"><img class="bg" src="'+coverImg+'"><div class="overlay"></div><div class="inner"><div class="emoji">🏪</div><h3>'+my.name+'</h3><p>'+my.cat+' • '+my.city+' • 📞 '+my.phone+'</p></div><button class="camBtn" onclick="document.getElementById(\'newCover\').click()" title="تغيير الخلفية">📷</button></div>'+statusHtml;
+let myStore=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+if(myStore){
+document.getElementById('storeName').innerText=myStore.name||'أفق OFOQ';
+document.getElementById('previewStore').innerText=myStore.name||'أفق OFOQ';
+document.getElementById('storeMeta').innerHTML=(myStore.cat||'أخرى')+' <span>•</span> '+(myStore.city||'حضرموت')+' <span>•</span> <span>'+(myStore.phone||myStore.whatsapp||'776846141')+'</span>';
+if(myStore.img) document.getElementById('coverBg').src=myStore.img;
 }
-// ✅ الحل هنا: كل متجر يشوف منتجاته هو بس
-let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
-let myProducts = my ? products.filter(p=>p.store===my.name) : [];
-document.getElementById('sCount').innerText=myProducts.length;
-let pb=document.getElementById('productsBox');
-if(myProducts.length==0){pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>انشر أول منتج حقيقي لمتجرك</p></div>';}
-else{pb.innerHTML=myProducts.map((p)=>{let realIdx=products.indexOf(p);return '<div class="card"><img src="'+(p.images&&p.images[0]?p.images[0]:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400')+'"><div style="padding:6px 2px"><b>'+p.name+'</b><p style="color:#888;font-size:13px;margin:4px 0">'+(p.desc||'')+'</p><div class="price">'+p.price+' ريال يمني</div><p style="color:#888;font-size:12px">📸 '+(p.images?p.images.length:0)+' صورة • '+p.store+'</p><button class="del" onclick="delP('+realIdx+')">حذف</button></div></div>';}).join('');}
+let tempImg='';
+function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempImg=ev.target.result;document.getElementById('previewImg').src=tempImg;updatePreview();};r.readAsDataURL(f);}
+function updatePreview(){
+let n=document.getElementById('pName').value.trim();
+let pr=document.getElementById('pPrice').value.trim();
+if(n||pr||tempImg){document.getElementById('previewBox').classList.add('show');}
+document.getElementById('previewName').innerText=n||'اسم المنتج';
+document.getElementById('previewPrice').innerText=(pr?Number(pr).toLocaleString():'0')+' ريال يمني';
 }
-function addProduct(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(!my){alert('أنشئ متجرك أولاً');window.location.href='create-store.html';return;}let name=document.getElementById('pName').value.trim();let price=document.getElementById('pPrice').value.trim();let desc=document.getElementById('pDesc').value.trim();if(!name||!price||!desc){alert('اكتب اسم المنتج وسعره ووصفه');return;}if(tempImages.length==0){alert('أضف صورة واحدة على الأقل للمنتج');return;}let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');products.push({name:name,price:price,desc:desc,images:tempImages,cat:my.cat,store:my.name,storeStatus:my.status});localStorage.setItem('suqna_products',JSON.stringify(products));if(window.suQnaPush) window.suQnaPush();document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';document.getElementById('pImages').value='';document.getElementById('previewBox').innerHTML='';tempImages=[];alert('تم نشر المنتج ✅');load();}
-function delP(realIdx){let p=JSON.parse(localStorage.getItem('suqna_products')||'[]');let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');let target=p[realIdx];if(!target) return;if(my && target.store!==my.name){alert('⛔ هذا المنتج مو حق متجرك، ما تقدر تحذفه');return;}if(!confirm('متأكد تحذف هذا المنتج؟\n'+target.name))return;p.splice(realIdx,1);localStorage.setItem('suqna_products',JSON.stringify(p));if(window.suQnaPush) window.suQnaPush();load();}
-function showCity(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');alert(my?'مدينتك: '+my.city+'\nمتجرك: '+my.name:'ليس لديك متجر بعد، أنشئ متجرك أولاً');}
-function logoutStore(){if(!confirm('متأكد تريد تسجيل الخروج من المتجر؟'))return;localStorage.removeItem('suqna_my_store');alert('تم تسجيل الخروج من المتجر');window.location.href='index.html';}
-function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، أنا بائع في سوقنا وأحتاج مساعدة'),'_blank');}
-function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب الرد على طلبات الزبائن بسرعة\n4- أي غش أو خداع يؤدي لحذف المتجر');}
-document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
-load();
-window.addEventListener('suqnaDataUpdated', load);
+function showToast(t){let x=document.getElementById('toast');x.innerText=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500);}
+function publishProduct(){
+let n=document.getElementById('pName').value.trim();
+let pr=document.getElementById('pPrice').value.trim();
+if(!n||!pr){showToast('اكتب اسم المنتج والسعر أولاً');return;}
+let all=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+all.push({name:n,price:pr,desc:document.getElementById('pDesc').value,store:myStore?myStore.name:'أفق OFOQ',images:tempImg?[tempImg]:['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800'],date:Date.now()});
+localStorage.setItem('suqna_products',JSON.stringify(all));
+window.dispatchEvent(new Event('suqnaDataUpdated'));
+showToast('✅ تم نشر المنتج بنجاح');
+document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';tempImg='';document.getElementById('previewBox').classList.remove('show');
+renderMy();
+}
+function renderMy(){
+let all=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+let mine=all.filter(p=>p.store===(myStore?myStore.name:'أفق OFOQ'));
+document.getElementById('prodCount').innerText=mine.length;
+let g=document.getElementById('myGrid');
+if(mine.length==0){g.innerHTML='<div style="grid-column:1/-1;background:#fff;border-radius:16px;padding:20px;text-align:center;color:#888">لا توجد منتجات بعد، انشر أول منتج فوق 👆</div>';return;}
+g.innerHTML=mine.map(p=>{let idx=all.indexOf(p);return '<div class="myCard"><img src="'+(p.images&&p.images[0]?p.images[0]:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400')+'"><div class="b"><b>'+p.name+'</b><small>'+p.price+' ريال</small><button class="delBtn" onclick="delProd('+idx+')">🗑️ حذف</button></div></div>';}).join('');
+}
+function delProd(idx){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let all=JSON.parse(localStorage.getItem('suqna_products')||'[]');all.splice(idx,1);localStorage.setItem('suqna_products',JSON.stringify(all));renderMy();}
+document.getElementById('coverInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){document.getElementById('coverBg').src=ev.target.result;if(myStore){myStore.img=ev.target.result;localStorage.setItem('suqna_my_store',JSON.stringify(myStore));}showToast('✅ تم تغيير غلاف المتجر');};r.readAsDataURL(f);});
+renderMy();
 </script>
-<script type="module" src="firebase-sync.js"></script>
 </body></html>
