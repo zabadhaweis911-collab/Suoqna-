@@ -16,7 +16,7 @@
 <div id="productsBox"><div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يقبل المالك متجراً وينشر البائع منتجاته</p></div></div>
 <div class="footerNote">❤️ صُنع بحب في سوقنا • شكراً لأنك معنا</div>
 <div class="toast" id="toast">💌 أهلاً بك في سوقنا، نورتنا ❤️</div>
-<div class="bottom"><a href="index.html"><div class="on">🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="cart.html"><div>🛒<br>السلة</div></a><a href="create-store.html" id="bottomStoreLink"><div>➕<br><span id="bottomStoreText">أنشئ متجر</span></div></a></div>
+<div class="bottom"><a href="index.html"><div class="on">🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="create-store.html" id="bottomStoreLink"><div>➕<br><span id="bottomStoreText">أنشئ متجر</span></div></a></div>
 <script>
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
@@ -81,4 +81,24 @@ document.getElementById('cStores').innerText=stores.length;
 document.getElementById('cProducts').innerText=products.length;
 let sb=document.getElementById('storesBox');
 if(stores.length==0){sb.innerHTML='<div class="empty"><div style="font-size:38px">🏪</div><b>لا توجد متاجر مقبولة بعد</b><p>عندما يقبل المالك أول متجر، سيظهر هنا مباشرة</p><a href="create-store.html" class="btn o">➕ أنشئ متجرك الآن</a></div>';}
-else{sb.innerHTML=stores.map((s,i)=>'<div class="storeCard" onclick="location.href=\'stores.html?store='+encodeURIComponent(s.name)+'\'"><img src="'+(s.cover||s.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800')+'"><div class="overlay"></div><span class="catTag">'+s.cat+'</span><span class="badge">'+(i===0?'👑 متجر اليوم • ✅ موثق':'✅ موثق')+'</span><div class="info"><b>🏪
+else{sb.innerHTML=stores.map((s,i)=>'<div class="storeCard" onclick="location.href=\'stores.html?store='+encodeURIComponent(s.name)+'\'"><img src="'+(s.cover||s.img||'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800')+'"><div class="overlay"></div><span class="catTag">'+s.cat+'</span><span class="badge">'+(i===0?'👑 متجر اليوم • ✅ موثق':'✅ موثق')+'</span><div class="info"><b>🏪 '+s.name+'</b><small>📍 '+s.city+' • '+s.cat+'</small><br><span class="visitBtn">زيارة المتجر ←</span></div></div>').join('');}
+let pb=document.getElementById('productsBox');
+if(products.length>0){pb.innerHTML=products.map(p=>{let realIdx=allProducts.indexOf(p);return '<div class="card" onclick="location.href=\'product.html?id='+realIdx+'\'"><img src="'+(p.images&&p.images[0]?p.images[0]:p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800')+'"><div class="body"><b>'+p.name+'</b><p style="color:#888;font-size:13px;margin:4px 0">'+(p.desc||'').substring(0,60)+'...</p><p style="color:#888;font-size:12px">📸 '+(p.images?p.images.length:1)+' صورة • '+p.store+'</p><div class="row" style="margin-top:8px"><b style="color:#059669">'+p.price+' ريال يمني</b><span>🧺 عرض المنتج →</span></div></div></div>';}).join('');}
+else{pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>ستظهر المنتجات هنا عندما يقبل المالك متجراً وينشر البائع منتجاته</p></div>';}
+}
+renderHome();
+window.addEventListener('suqnaDataUpdated', renderHome);
+window.addEventListener('suqnaSync', renderHome);
+setTimeout(renderHome, 1500);
+setTimeout(renderHome, 3000);
+function showCity(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my){alert('مدينتك: '+my.city+'\nمتجرك: '+my.name);}else{let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
+function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
+function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
+function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'سوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
+document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
+</script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+<script type="module" src="firebase-sync.js"></script>
+</body></html>
