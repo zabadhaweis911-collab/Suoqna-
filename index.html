@@ -4,7 +4,8 @@
 <button id="installBtn">📲 ثبّت تطبيق سوقنا الآن</button>
 <div class="giftBar">🎁 هديتنا لك اليوم: تسوّق من متاجرنا الموثقة واستمتع بتجربة مميزة</div>
 <div class="greet" id="greet"></div>
-<div class="search">🔍 ابحث عن منتجات، متاجر...</div>
+<input id="searchInput" class="search" placeholder="🔍 ابحث عن منتجات، متاجر..." style="width:calc(100% - 32px);font-family:Tahoma;font-size:15px;outline:none">
+<div id="searchBox"></div>
 <div class="hero"><h1>كل ما تحتاجه<br>في <b>سوق واحد</b></h1><p>اكتشف المنتجات من متاجرك المحلية المفضلة، مع توصيل سريع ودفع آمن.</p><a href="shop.html" class="btn o">تسوّق الآن ←</a> <a href="all-stores.html" class="btn w">تصفّح المتاجر</a></div>
 <div class="feat"><div>🛡️<b>دفع آمن</b><small>معاملات محمية 100%</small></div><div>🚀<b>شحن سريع</b><small>توصيل خلال 24 ساعة</small></div><div>✅<b>متاجر موثقة</b><small>جودة مضمونة</small></div><div>🎧<b>دعم 24/7</b><small>نحن هنا لمساعدتك</small></div></div>
 <div class="billboard" id="billboard"><img id="bImg" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"><div class="bOverlay"></div><div class="bDots" id="bDots"></div><div class="bInfo"><small id="bTag">🔥 عرض اليوم</small><b id="bTitle">خصومات تصل إلى 20% على كل المتاجر</b><p id="bDesc">تسوّق الآن من أفضل متاجر المكلا الموثقة</p></div></div>
@@ -53,6 +54,21 @@ function showAd(){ads=getAds();if(ads.length==0) return;let a=ads[adIdx%ads.leng
 showAd();setInterval(showAd,4000);
 window.addEventListener('suqnaDataUpdated',function(){ads=getAds();showAd();});
 window.addEventListener('suqnaSync',function(){ads=getAds();showAd();});
+document.getElementById('searchInput').addEventListener('input',function(){
+let q=this.value.trim();
+let box=document.getElementById('searchBox');
+if(q.length<2){box.innerHTML='';return;}
+let allStores=JSON.parse(localStorage.getItem('suqna_stores')||'[]').filter(s=>s.status==='approved');
+let allProducts=JSON.parse(localStorage.getItem('suqna_products')||'[]');
+let fStores=allStores.filter(s=>s.name.includes(q)||(s.cat||'').includes(q)||(s.city||'').includes(q));
+let fProducts=allProducts.filter(p=>p.name.includes(q)||(p.desc||'').includes(q));
+if(fStores.length==0 && fProducts.length==0){box.innerHTML='<div style="margin:0 16px;background:#fff;border-radius:14px;padding:14px;text-align:center;color:#888">لا توجد نتائج لـ "'+q+'"</div>';return;}
+let html='<div style="margin:0 16px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)">';
+fStores.forEach(s=>{html+='<div onclick="location.href=\'stores.html?store='+encodeURIComponent(s.name)+'\'" style="display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #f3f4f6;cursor:pointer"><span style="font-size:22px">🏪</span><div><b>'+s.name+'</b><br><small style="color:#888">'+s.cat+' • '+s.city+'</small></div><span style="margin-right:auto;color:#059669;font-weight:900">متجر ←</span></div>';});
+fProducts.forEach(p=>{let idx=allProducts.indexOf(p);html+='<div onclick="location.href=\'product.html?id='+idx+'\'" style="display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #f3f4f6;cursor:pointer"><img src="'+(p.images&&p.images[0]?p.images[0]:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200')+'" style="width:50px;height:50px;object-fit:cover;border-radius:10px"><div><b>'+p.name+'</b><br><small style="color:#059669;font-weight:900">'+p.price+' ريال • '+p.store+'</small></div><span style="margin-right:auto;color:#059669;font-weight:900">عرض ←</span></div>';});
+html+='</div>';
+box.innerHTML=html;
+});
 function renderHome(){
 let allStores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
 let stores=allStores.filter(s=>s.status==='approved');
