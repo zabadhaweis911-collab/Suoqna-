@@ -12,7 +12,7 @@
 <div class="coverBox" onclick="document.getElementById('sCover').click()"><span>🖼️</span><p>اضغط لاختيار خلفية متجرك<br><small>صورة محلك أو بضاعتك - ستظهر في الرئيسية</small></p></div>
 <input id="sCover" type="file" accept="image/*" style="display:none" onchange="previewCover()">
 <img id="coverPreview" class="coverPreview">
-<button class="btn" onclick="createStore()">إرسال طلب إنشاء المتجر</button>
+<button class="btn" id="createBtn" type="button">إرسال طلب إنشاء المتجر</button>
 <div class="note">⚠️ تنبيه: متجرك لن يظهر للزبائن إلا بعد موافقة إدارة سوقنا.<br>سنراجع طلبك قريباً.</div>
 </div>
 <div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="favorites.html"><div>❤️<br>المفضلة</div></a><a href="create-store.html"><div class="on">➕<br>أنشئ متجر</div></a></div>
@@ -46,6 +46,8 @@ if(window.suqnaPush){ try{ await window.suqnaPush(); }catch(e){} }
 alert('✅ تم إرسال طلبك بنجاح\nمتجرك الآن قيد المراجعة، وسيظهر للزبائن بعد موافقة الإدارة');
 setTimeout(function(){window.location.href='seller.html';},1500);
 }
+window.createStore = createStore;
+document.getElementById('createBtn').addEventListener('click', createStore);
 </script>
 <script type="module" src="firebase-sync.js?v=2"></script>
 </body></html>
