@@ -28,7 +28,7 @@ function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع الم�
 function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'سوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
 document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
 let coverData='';
-function previewCover(){let f=document.getElementById('sCover').files[0];if(!f)return;let r=new FileReader();r.onload=function(e){coverData=e.target.result;let img=document.getElementById('coverPreview');img.src=coverData;img.style.display='block';};r.readAsDataURL(f);}
+function previewCover(){let f=document.getElementById('sCover').files[0];if(!f)return;let r=new FileReader();r.onload=function(e){let img=new Image();img.onload=function(){let canvas=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);coverData=canvas.toDataURL('image/jpeg',0.7);let p=document.getElementById('coverPreview');p.src=coverData;p.style.display='block';};img.src=e.target.result;};r.readAsDataURL(f);}
 function createStore(){
 let name=document.getElementById('sName').value.trim();
 let fullName=document.getElementById('sFullName').value.trim();
@@ -38,8 +38,7 @@ if(!coverData){alert('اختر خلفية لمتجرك 🖼️');return;}
 let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
 let newStore={name:name,fullName:fullName,bank:document.getElementById('sBank').value.trim(),phone:phone,cat:document.getElementById('sCat').value,city:document.getElementById('sCity').value,cover:coverData,img:coverData,status:'pending',date:new Date().toLocaleDateString('ar')};
 stores.push(newStore);
-localStorage.setItem('suqna_stores',JSON.stringify(stores));
-localStorage.setItem('suqna_my_store',JSON.stringify(newStore));
+try{localStorage.setItem('suqna_stores',JSON.stringify(stores));localStorage.setItem('suqna_my_store',JSON.stringify(newStore));}catch(e){alert('الصورة كبيرة أو ذاكرة التطبيق ممتلئة، اختر صورة أصغر');return;}
 if(window.suQnaPush) window.suQnaPush();
 alert('✅ تم إرسال طلبك بنجاح\nمتجرك الآن قيد المراجعة، وسيظهر للزبائن بعد موافقة الإدارة');
 setTimeout(function(){window.location.href='seller.html';},600);
