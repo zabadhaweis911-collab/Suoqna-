@@ -41,7 +41,7 @@ stores.push(newStore);
 try{localStorage.setItem('suqna_stores',JSON.stringify(stores));localStorage.setItem('suqna_my_store',JSON.stringify(newStore));}catch(e){alert('الصورة كبيرة أو ذاكرة التطبيق ممتلئة، اختر صورة أصغر');return;}
 if(window.suQnaPush) window.suQnaPush();
 alert('✅ تم إرسال طلبك بنجاح\nمتجرك الآن قيد المراجعة، وسيظهر للزبائن بعد موافقة الإدارة');
-setTimeout(function(){window.location.href='seller.html';},600);
+setTimeout(function(){window.location.href='seller.html';},400);
 }
 </script>
 <script type="module" src="firebase-sync.js?v=4"></script>
