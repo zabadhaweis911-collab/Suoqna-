@@ -34,7 +34,7 @@
 let myStore=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
 if(myStore){document.getElementById('storeName').innerText=myStore.name||'أفق OFOQ';document.getElementById('previewStore').innerText=myStore.name||'أفق OFOQ';document.getElementById('storeMeta').innerHTML=(myStore.cat||'أخرى')+' <span>•</span> '+(myStore.city||'حضرموت')+' <span>•</span> <span>'+(myStore.phone||myStore.whatsapp||'776846141')+'</span>';if(myStore.img) document.getElementById('coverBg').src=myStore.img;}
 let tempImg='';
-function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempImg=ev.target.result;document.getElementById('previewImg').src=tempImg;updatePreview();};r.readAsDataURL(f);}
+function previewImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){let canvas=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);tempImg=canvas.toDataURL('image/jpeg',0.7);document.getElementById('previewImg').src=tempImg;updatePreview();};img.src=ev.target.result;};r.readAsDataURL(f);}
 function updatePreview(){let n=document.getElementById('pName').value.trim();let pr=document.getElementById('pPrice').value.trim();let c=document.getElementById('pCat').value;if(n||pr||tempImg||c){document.getElementById('previewBox').classList.add('show');}document.getElementById('previewName').innerText=n||'اسم المنتج';document.getElementById('previewPrice').innerText=(pr?Number(pr).toLocaleString():'0')+' ريال يمني';document.getElementById('previewCat').innerText=c||'اختر الفئة';}
 function showToast(t){let x=document.getElementById('toast');x.innerText=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2500);}
 function publishProduct(){
@@ -45,11 +45,10 @@ let c=document.getElementById('pCat').value;
 if(!n||!pr){showToast('اكتب اسم المنتج والسعر أولاً');btn.disabled=false;btn.innerText='انشر المنتج 🚀';return;}
 if(!c){showToast('⚠️ اختر فئة المنتج أولاً');document.getElementById('pCat').focus();btn.disabled=false;btn.innerText='انشر المنتج 🚀';return;}
 let all=JSON.parse(localStorage.getItem('suqna_products')||'[]');
-let newProd={id:'p_'+Date.now()+'_'+Math.floor(Math.random()*9999),name:n,price:pr,cat:c,category:c,desc:document.getElementById('pDesc').value,store:myStore?myStore.name:'أفق OFOQ',images:tempImg?[tempImg]:['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800'],date:Date.now()};
+let newProd={id:'p_'+Date.now()+'_'+Math.floor(Math.random()*9999),name:n,price:pr,cat:c,category:c,desc:document.getElementById('pDesc').value,store:myStore?myStore.name:'أفق OFOQ',img:tempImg||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800',images:tempImg?[tempImg]:['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800'],date:Date.now()};
 all.push(newProd);
-localStorage.setItem('suqna_products',JSON.stringify(all));
+try{localStorage.setItem('suqna_products',JSON.stringify(all));}catch(e){showToast('الصورة كبيرة أو ذاكرة التطبيق ممتلئة');btn.disabled=false;btn.innerText='انشر المنتج 🚀';return;}
 localStorage.setItem('suqna_products_updated',Date.now());
-// أهم سطر لإصلاح الحذف: ارفع للسحابة فوراً، ولا تنتظر المزامنة التلقائية
 window.dispatchEvent(new Event('suqnaDataUpdated'));
 if(window.suqnaPush){ window.suqnaPush(); }
 setTimeout(()=>{ if(window.suqnaPush) window.suqnaPush(); },2000);
@@ -64,11 +63,10 @@ let mine=all.filter(p=>p.store===(myStore?myStore.name:'أفق OFOQ'));
 document.getElementById('prodCount').innerText=mine.length;
 let g=document.getElementById('myGrid');
 if(mine.length==0){g.innerHTML='<div style="grid-column:1/-1;background:#fff;border-radius:16px;padding:20px;text-align:center;color:#888">لا توجد منتجات بعد، انشر أول منتج فوق 👆</div>';return;}
-g.innerHTML=mine.map(p=>{let idx=all.indexOf(p);return '<div class="myCard"><img src="'+(p.images&&p.images[0]?p.images[0]:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400')+'"><div class="b"><b>'+p.name+'</b><small>'+(p.cat||p.category||'بدون فئة')+' • '+p.price+' ريال</small><button class="delBtn" onclick="delProd('+idx+')">🗑️ حذف</button></div></div>';}).join('');
+g.innerHTML=mine.map(p=>{let idx=all.indexOf(p);return '<div class="myCard"><img src="'+(p.images&&p.images[0]?p.images[0]:(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'))+'"><div class="b"><b>'+p.name+'</b><small>'+(p.cat||p.category||'بدون فئة')+' • '+p.price+' ريال</small><button class="delBtn" onclick="delProd('+idx+')">🗑️ حذف</button></div></div>';}).join('');
 }
 function delProd(idx){if(!confirm('متأكد تحذف هذا المنتج؟'))return;let all=JSON.parse(localStorage.getItem('suqna_products')||'[]');all.splice(idx,1);localStorage.setItem('suqna_products',JSON.stringify(all));window.dispatchEvent(new Event('suqnaDataUpdated'));if(window.suqnaPush) window.suqnaPush();renderMy();}
-document.getElementById('coverInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){document.getElementById('coverBg').src=ev.target.result;if(myStore){myStore.img=ev.target.result;localStorage.setItem('suqna_my_store',JSON.stringify(myStore));}showToast('✅ تم تغيير غلاف المتجر');};r.readAsDataURL(f);});
-// لا تمسح المنتجات لما تجي مزامنة من السحابة، ادمج فقط
+document.getElementById('coverInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=new Image();img.onload=function(){let canvas=document.createElement('canvas');let max=800;let w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);let small=canvas.toDataURL('image/jpeg',0.7);document.getElementById('coverBg').src=small;if(myStore){myStore.img=small;localStorage.setItem('suqna_my_store',JSON.stringify(myStore));}showToast('✅ تم تغيير غلاف المتجر');};img.src=ev.target.result;};r.readAsDataURL(f);});
 window.addEventListener('suqnaSync', ()=>{ setTimeout(renderMy, 300); });
 renderMy();
 </script>
