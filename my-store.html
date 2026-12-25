@@ -1,24 +1,56 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:100px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px;font-weight:400}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}.menu{position:fixed;top:65px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none;z-index:100;overflow:hidden}.menu.show{display:block}.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid #f3f4f6;background:#fff;font-size:17px;font-weight:700;font-family:Tahoma;cursor:pointer;text-align:right}.menu a:last-child,.menu button:last-child{border:0}.box{background:#fff;margin:14px 16px;border-radius:18px;padding:20px;text-align:center}.box p{color:#888;font-size:13px;margin-top:6px;line-height:1.7}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:30px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:12px}.btnDel{display:inline-block;background:#fee2e2;color:#dc2626;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:10px;border:0;font-family:Tahoma;font-size:15px;cursor:pointer}.card{background:#fff;margin:12px 16px;border-radius:18px;overflow:hidden;display:flex;gap:12px;padding:12px;align-items:center}.card img{width:80px;height:80px;object-fit:cover;border-radius:12px}.card .price{color:#059669;font-weight:900;margin-top:4px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.bottom .on{color:#fff;font-weight:900}</style></head><body>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجري - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:100px}a{text-decoration:none;color:inherit}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px;font-weight:400}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}.menu{position:fixed;top:65px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none;z-index:100;overflow:hidden}.menu.show{display:block}.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid #f3f4f6;background:#fff;font-size:17px;font-weight:700;font-family:Tahoma;cursor:pointer;text-align:right}.menu a:last-child,.menu button:last-child{border:0}.box{background:#fff;margin:14px 16px;border-radius:18px;padding:20px;text-align:center}.box p{color:#888;font-size:13px;margin-top:6px;line-height:1.7}.empty{background:#fff;margin:14px 16px;border-radius:18px;padding:30px 16px;text-align:center}.empty p{color:#888;font-size:13px;margin-top:8px;line-height:1.6}.btn{display:inline-block;background:#f59e0b;color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:12px}.verified{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1877F2;color:#fff;font-size:14px;font-weight:900;vertical-align:middle;margin-right:4px}.status{display:inline-block;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800;margin-top:8px}.stApproved{background:#dcfce7;color:#166534}.stPending{background:#fef3c7;color:#92400e}.stHidden{background:#e5e7eb;color:#374151}.dangerBox{background:#fff;margin:14px 16px;border-radius:18px;padding:20px;text-align:center}.btnLogout{display:block;width:100%;background:#e5e7eb;color:#111;padding:14px;border-radius:12px;font-weight:900;border:0;font-family:Tahoma;font-size:16px;cursor:pointer}.btnDel{display:block;width:100%;background:#fee2e2;color:#dc2626;padding:14px;border-radius:12px;font-weight:900;margin-top:10px;border:0;font-family:Tahoma;font-size:16px;cursor:pointer}.dangerBox p{color:#888;font-size:12px;margin-top:8px;line-height:1.7}.card{background:#fff;margin:12px 16px;border-radius:18px;overflow:hidden;display:flex;gap:12px;padding:12px;align-items:center}.card img{width:80px;height:80px;object-fit:cover;border-radius:12px}.card .price{color:#059669;font-weight:900;margin-top:4px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.bottom .on{color:#fff;font-weight:900}</style></head><body>
 <header><div class="logo" onclick="location.href='index.html'"><img src="logo.png"><div><b>سوقنا</b><small>SUQNA</small></div></div><button class="menuBtn" onclick="document.getElementById('menu').classList.toggle('show')">⋮</button></header>
-<div class="menu" id="menu"><button onclick="showCity()">مدينتي <span>📍</span></button><a href="my-store.html">متجري <span>🏪</span></a><a href="my-orders.html">طلبات متجري <span>🧾</span></a><a href="create-store.html">إنشاء متجر <span>🏪</span></a><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button></div>
+<div class="menu" id="menu"><button onclick="showCity()">مدينتي <span>📍</span></button><a href="my-store.html">متجري <span>🏪</span></a><a href="my-orders.html">طلبات متجري <span>🧾</span></a><a href="create-store.html">إنشاء متجر <span>🏪</span></a><button onclick="logoutStore()">تسجيل خروج من المتجر <span>🚪</span></button><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button></div>
 <div id="storeBox"></div>
 <div id="productsBox"></div>
-<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="my-store.html"><div class="on">🏪<br>متجري</div></a></div>
+<div id="dangerBox"></div>
+<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="my-store.html"><div class="on">🏪<br>متجري</div></a></div>
 <script>
+function normPhone(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('967'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return p;}
 let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
-let sb=document.getElementById('storeBox');
-if(!my){sb.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>ليس لديك متجر بعد</b><p>أنشئ متجرك أولاً وسيظهر هنا مباشرة</p><a href="create-store.html" class="btn">➕ أنشئ متجرك الآن</a></div>';}
-else{sb.innerHTML='<div class="box"><div style="font-size:40px">🏪</div><h2 style="margin-top:8px">'+my.name+'</h2><p>'+my.cat+' • '+my.city+'<br>📞 '+my.phone+'<br>'+(my.desc||'')+'</p><a href="seller.html" class="btn">إدارة متجري - إضافة منتجات ←</a><br><button class="btnDel" onclick="deleteMyStore()">🗑️ حذف متجري نهائياً</button><p style="font-size:11px;margin-top:8px">عند الحذف سيتم حذف متجرك من السوق ومن عند الملك ومنتجاتك كلها</p></div>';}
-let products=JSON.parse(localStorage.getItem('suqna_products')||'[]');
-let pb=document.getElementById('productsBox');
-if(products.length==0&&my){pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>أضف أول منتج من صفحة إدارة متجري</p></div>';}
-else if(products.length>0){pb.innerHTML='<div class="box"><h3>منتجاتي ('+products.length+')</h3></div>'+products.map(p=>'<div class="card"><img src="'+(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400')+'"><div><b>'+p.name+'</b><p style="color:#888;font-size:13px">'+p.cat+'</p><div class="price">'+p.price+' ر.س</div></div></div>').join('');}
-function deleteMyStore(){
-  if(!my){alert('ليس لديك متجر لحذفه');return;}
-  if(!confirm('متأكد تريد حذف متجر "'+my.name+'" نهائياً؟\nسيتم حذفه من السوق ومن عند الملك ومنتجاتك كلها، ولا يمكن التراجع.')) return;
-  let storeName=my.name;
+function syncMyFromServer(checkDeleted){
+  if(!my) return;
   let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
-  stores=stores.filter(s=>s.name!==storeName);
+  let fresh=stores.find(s=>normPhone(s.phone)===normPhone(my.phone))||stores.find(s=>s.name===my.name);
+  if(fresh){my=fresh;localStorage.setItem('suqna_my_store',JSON.stringify(my));}
+  else if(checkDeleted){my=null;localStorage.removeItem('suqna_my_store');}
+}
+function render(){
+  let sb=document.getElementById('storeBox');
+  let pb=document.getElementById('productsBox');
+  let db=document.getElementById('dangerBox');
+  if(!my){
+    sb.innerHTML='<div class="empty"><div style="font-size:40px">🏪</div><b>ليس لديك متجر بعد</b><p>إذا عندك متجر سابق ارجع له، أو أنشئ متجر جديد</p><a href="create-store.html" class="btn">🏪 متجري في سوقنا</a></div>';
+    pb.innerHTML='';db.innerHTML='';return;
+  }
+  let badge=my.status==='approved'?' <span class="verified">✓</span>':'';
+  let st=my.status==='approved'?'<span class="status stApproved">✅ مقبول وموثق، ظاهر للزبائن</span>':my.status==='hidden'?'<span class="status stHidden">🚪 مسجل خروج، مخفي عن الزبائن</span>':'<span class="status stPending">⏳ قيد المراجعة عند الإدارة</span>';
+  sb.innerHTML='<div class="box"><div style="font-size:40px">🏪</div><h2 style="margin-top:8px">'+my.name+badge+'</h2>'+st+'<p>'+my.cat+' • '+my.city+'<br>📞 '+my.phone+'<br>'+(my.desc||'')+'</p><a href="seller.html" class="btn">إدارة متجري - إضافة منتجات ←</a></div>';
+  let products=JSON.parse(localStorage.getItem('suqna_products')||'[]').filter(p=>p.store===my.name);
+  if(products.length==0){pb.innerHTML='<div class="empty"><div style="font-size:38px">📦</div><b>لا توجد منتجات بعد</b><p>أضف أول منتج من صفحة إدارة متجري</p></div>';}
+  else{pb.innerHTML='<div class="box"><h3>منتجاتي ('+products.length+')</h3></div>'+products.map(p=>'<div class="card"><img src="'+(p.images&&p.images[0]?p.images[0]:(p.img||'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'))+'"><div><b>'+p.name+'</b><p style="color:#888;font-size:13px">'+(p.cat||'')+'</p><div class="price">'+p.price+' ريال يمني</div></div></div>').join('');}
+  db.innerHTML='<div class="dangerBox"><button class="btnLogout" onclick="logoutStore()">🚪 تسجيل خروج من المتجر</button><p>بيختفي متجرك ومنتجاتك عن الزبائن، ويبقى محفوظ عند الإدارة، وتقدر ترجع له برقم الواتس آب والرمز ويرجع كل شي مثل ما كان</p><button class="btnDel" onclick="deleteMyStore()">🗑️ حذف المتجر</button><p>بينحذف متجرك ومنتجاتك نهائياً من السيرفر، وما تقدر ترجع له أبداً</p></div>';
+}
+async function logoutStore(){
+  if(!my){alert('ليس لديك متجر');return;}
+  if(!confirm('متأكد تريد تسجيل الخروج من المتجر؟\n\nبيختفي متجرك ومنتجاتك عن الزبائن، ويبقى محفوظ عند الإدارة.\nوتقدر ترجع له برقم الواتس آب والرمز، ويرجع كل شي مثل ما كان.'))return;
+  if(window.suQnaPull){try{await window.suQnaPull();}catch(e){}}
+  let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+  let store=stores.find(s=>normPhone(s.phone)===normPhone(my.phone))||stores.find(s=>s.name===my.name);
+  if(store){if(store.status!=='hidden')store.hiddenFrom=store.status;store.status='hidden';localStorage.setItem('suqna_stores',JSON.stringify(stores));}
+  if(window.suQnaPush) await window.suQnaPush();
+  localStorage.removeItem('suqna_my_store');
+  alert('تم تسجيل خروجك ✅\nمتجرك مخفي عن الزبائن ومحفوظ عند الإدارة');
+  location.href='index.html';
+}
+async function deleteMyStore(){
+  if(!my){alert('ليس لديك متجر لحذفه');return;}
+  if(!confirm('متأكد تريد حذف متجر "'+my.name+'" نهائياً؟ ⚠️\n\nبينحذف من السيرفر كامل هو ومنتجاتك، وما تقدر ترجع له أبداً.\nإذا تبغى ترجع بعدين، سجل خروج بدل الحذف.'))return;
+  if(!confirm('تأكيد أخير: حذف نهائي بدون رجوع؟'))return;
+  let storeName=my.name,phone=normPhone(my.phone);
+  if(window.suQnaPull){try{await window.suQnaPull();}catch(e){}}
+  let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+  stores=stores.filter(s=>normPhone(s.phone)!==phone);
   localStorage.setItem('suqna_stores',JSON.stringify(stores));
   let allProducts=JSON.parse(localStorage.getItem('suqna_products')||'[]');
   allProducts=allProducts.filter(p=>p.store!==storeName);
@@ -26,16 +58,26 @@ function deleteMyStore(){
   let orders=JSON.parse(localStorage.getItem('suqna_orders')||'[]');
   orders=orders.filter(o=>o.store!==storeName&&o.storeName!==storeName);
   localStorage.setItem('suqna_orders',JSON.stringify(orders));
+  let reqs=JSON.parse(localStorage.getItem('suqna_return_requests')||'[]');
+  reqs=reqs.filter(r=>normPhone(r.phone)!==phone);
+  localStorage.setItem('suqna_return_requests',JSON.stringify(reqs));
   localStorage.removeItem('suqna_my_store');
-  if(window.suQnaPush) window.suQnaPush();
-  alert('تم حذف متجرك من السوق بالكامل ✅\nتم حذفه من عند الملك ومنتجاتك كلها');
-  setTimeout(function(){location.href='index.html';},600);
+  if(window.suQnaPush) await window.suQnaPush();
+  alert('تم حذف متجرك نهائياً من السيرفر ✅');
+  location.href='index.html';
 }
-function showCity(){let my2=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my2){alert('مدينتك: '+my2.city+'\nمتجرك: '+my2.name);}else{let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
+function showCity(){if(my){alert('مدينتك: '+my.city+'\nمتجرك: '+my.name);}else{let c=prompt('اكتب مدينتك:','المكلا');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
 function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
 function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
 function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'سوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
 document.addEventListener('click',function(e){if(!e.target.closest('.menuBtn')&&!e.target.closest('.menu')){document.getElementById('menu').classList.remove('show');}});
+syncMyFromServer(false);
+render();
+window.addEventListener('suqnaDataUpdated',function(){syncMyFromServer(false);render();});
+window.addEventListener('suqnaSync',function(){syncMyFromServer(false);render();});
+setTimeout(async function(){
+  if(window.suQnaPull){try{await window.suQnaPull();syncMyFromServer(true);render();}catch(e){}}
+},1500);
 </script>
-<script type="module" src="firebase-sync.js?v=4"></script>
+<script type="module" src="firebase-sync.js?v=6"></script>
 </body></html>
