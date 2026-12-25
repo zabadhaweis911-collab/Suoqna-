@@ -122,4 +122,18 @@ location.href='index.html';
 };
 })();
 </script>
+  <script>
+(function(){
+function norm(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('967'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return p;}
+function guard(){
+let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+if(!my){document.documentElement.style.display='none';location.replace('create-store.html');return;}
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let store=stores.find(s=>norm(s.phone)===norm(my.phone))||stores.find(s=>s.name===my.name);
+if(store&&store.status==='hidden'){localStorage.removeItem('suqna_my_store');document.documentElement.style.display='none';location.replace('create-store.html');}
+}
+guard();
+window.addEventListener('suqnaDataUpdated',guard);
+})();
+</script>
 </body></html>
