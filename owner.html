@@ -179,4 +179,23 @@ window.addEventListener('suqnaDataUpdated',load);
 window.addEventListener('suqnaSync',load);
 </script>
 <script type="module" src="firebase-sync.js?v=6"></script>
+<script>
+(function(){
+const OWNER_PHONE='739412557';
+const OWNER_PIN='7394'; /* غير 0000 لرمز سري خاص فيك، لا ترسله لي ولا لأحد */
+function norm(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('967'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return p;}
+document.addEventListener('click',function(e){
+let btn=e.target.closest('button');
+if(!btn)return;
+if(!btn.textContent.includes('موافقة وإرسال الرمز'))return;
+if(localStorage.getItem('suqna_owner_device')===OWNER_PHONE)return;
+let phone=prompt('هذا الزر خاص بالمالك فقط\nاكتب رقم جوال المالك:');
+if(norm(phone)!==OWNER_PHONE){e.preventDefault();e.stopPropagation();alert('هذا الرقم مو رقم المالك ❌\nإرسال الرمز من جوال المالك فقط');return;}
+let pin=prompt('اكتب الرمز السري للمالك:');
+if(pin!==OWNER_PIN){e.preventDefault();e.stopPropagation();alert('الرمز السري غلط ❌');return;}
+localStorage.setItem('suqna_owner_device',OWNER_PHONE);
+alert('تم تفعيل هذا الجوال كجوال المالك ✅');
+},true);
+})();
+</script>
 </body></html>
