@@ -1,33 +1,103 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أنشئ متجرك - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:100px}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px;font-weight:400}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}.menu{position:fixed;top:65px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none;z-index:100;overflow:hidden}.menu.show{display:block}.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid #f3f4f6;background:#fff;font-size:17px;font-weight:700;font-family:Tahoma;cursor:pointer;text-align:right}.menu a:last-child,.menu button:last-child{border:0}.box{background:#fff;margin:16px;border-radius:20px;padding:20px}.box h2{text-align:center;margin-bottom:6px}.box p{text-align:center;color:#888;font-size:13px;line-height:1.6}label{display:block;font-weight:800;margin:14px 0 6px;font-size:14px}label small{color:#888;font-weight:400}input,select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:Tahoma;outline:none;background:#fff;color:#111}input.green{background:linear-gradient(135deg,#064e3b,#059669,#10b981);color:#fff;border:2px solid #059669}input.green::placeholder{color:#d1fae5;opacity:1}.btn{width:100%;background:#f59e0b;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:16px;cursor:pointer}.btn.whats{background:#25D366}.btn.gray{background:#e5e7eb;color:#333}.verified{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1877F2;color:#fff;font-size:13px;font-weight:900;vertical-align:middle;margin-right:4px}.note{background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:#92400e;margin-top:14px;text-align:center}.coverPreview{width:100%;height:160px;border-radius:14px;object-fit:cover;background:#f3f4f6;display:none;margin-top:8px}.coverBox{border:2px dashed #d1d5db;border-radius:14px;padding:16px;text-align:center;cursor:pointer}.coverBox span{font-size:30px}.coverBox p{color:#888;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.bottom .on{color:#fff;font-weight:900}a{text-decoration:none;color:inherit}#done{display:none;text-align:center}</style></head><body>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أنشئ متجرك - سوقنا</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma}body{background:#f6f8f6;padding-bottom:100px}header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}.logo{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}.logo img{width:52px;height:52px;border-radius:14px;object-fit:cover}.logo b{font-size:22px;color:#064e3b}.logo small{display:block;font-size:10px;color:#888;letter-spacing:2px;font-weight:400}.menuBtn{width:40px;height:40px;border-radius:50%;background:#f3f0ff;display:grid;place-items:center;font-size:22px;cursor:pointer;border:0}.menu{position:fixed;top:65px;left:12px;right:12px;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none;z-index:100;overflow:hidden}.menu.show{display:block}.menu a,.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border:0;border-bottom:1px solid #f3f4f6;background:#fff;font-size:17px;font-weight:700;font-family:Tahoma;cursor:pointer;text-align:right}.menu a:last-child,.menu button:last-child{border:0}.box{background:#fff;margin:16px;border-radius:20px;padding:20px}.box h2{text-align:center;margin-bottom:6px}.box p{text-align:center;color:#888;font-size:13px;line-height:1.6}label{display:block;font-weight:800;margin:14px 0 6px;font-size:14px}label small{color:#888;font-weight:400}input,select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:Tahoma;outline:none;background:#fff;color:#111}input.green{background:linear-gradient(135deg,#064e3b,#059669,#10b981);color:#fff;border:2px solid #059669}input.green::placeholder{color:#d1fae5;opacity:1}.btn{width:100%;background:#f59e0b;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:16px;cursor:pointer}.btn.whats{background:#25D366}.btn.greenBtn{background:#059669}.btn.gray{background:#e5e7eb;color:#333}.choice{width:100%;border:2px solid #d1fae5;background:#f0fdf4;border-radius:16px;padding:20px 14px;margin-top:14px;cursor:pointer;font-family:Tahoma;text-align:center}.choice b{display:block;font-size:18px;color:#064e3b;margin:6px 0}.choice span{font-size:34px}.choice small{color:#888;font-size:13px;line-height:1.6}.verified{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1877F2;color:#fff;font-size:13px;font-weight:900;vertical-align:middle;margin-right:4px}.note{background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;color:#92400e;margin-top:14px;text-align:center}.coverPreview{width:100%;height:160px;border-radius:14px;object-fit:cover;background:#f3f4f6;display:none;margin-top:8px}.coverBox{border:2px dashed #d1d5db;border-radius:14px;padding:16px;text-align:center;cursor:pointer}.coverBox span{font-size:30px}.coverBox p{color:#888;font-size:13px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;gap:8px;justify-content:space-between;padding:10px 12px;border-top:1px solid #eee}.bottom a{flex:1;background:linear-gradient(135deg,#064e3b,#059669);border-radius:14px;padding:8px 4px;display:block}.bottom div{text-align:center;font-size:13px;color:#fff;font-weight:700}.bottom .on{color:#fff;font-weight:900}a{text-decoration:none;color:inherit}#done,#formBox,#returnBox,#codeBox{display:none}#done{text-align:center}#codeInput{text-align:center;font-size:26px;letter-spacing:8px;font-weight:900}</style></head><body>
 <header><div class="logo" onclick="location.href='index.html'"><img src="logo.png"><div><b>سوقنا</b><small>SUQNA</small></div></div><button class="menuBtn" onclick="document.getElementById('menu').classList.toggle('show')">⋮</button></header>
 <div class="menu" id="menu"></div>
+
+<div class="box" id="choiceBox"><h2>🏪 متجرك في سوقنا</h2><p>عندك متجر من قبل وسجلت خروج؟ ارجع له، أو أنشئ متجر جديد</p>
+<button class="choice" onclick="showReturn()"><span>↩️</span><b>الرجوع إلى متجرك السابق</b><small>برقم الواتس آب، وبعد موافقة الإدارة يوصلك رمز الدخول</small></button>
+<button class="choice" onclick="showForm()"><span>➕</span><b>إنشاء متجر جديد</b><small>إذا ما عندك متجر من قبل في سوقنا</small></button>
+</div>
+
+<div class="box" id="returnBox"><h2>↩️ الرجوع لمتجرك السابق</h2><p>اكتب رقم الواتس آب المسجل في متجرك، وسيصل طلبك للإدارة</p>
+<label>رقم الواتس آب *</label><input id="rPhone" class="green" type="tel" placeholder="مثال: 739412557">
+<button class="btn greenBtn" id="returnBtn" onclick="requestReturn()">إرسال طلب الرجوع</button>
+<button class="btn gray" onclick="showChoice()">رجوع</button>
+<div class="note">بعد موافقة الإدارة بيوصلك رمز من 4 أرقام على واتس آب، تكتبه هنا وتدخل متجرك.</div>
+</div>
+
+<div class="box" id="codeBox"><h2>🔐 اكتب رمز الدخول</h2><p id="codeText">تم إرسال طلبك للإدارة، انتظر الرمز على واتس آب</p>
+<label>الرمز المكون من 4 أرقام</label><input id="codeInput" type="tel" maxlength="4" placeholder="----">
+<button class="btn greenBtn" onclick="verifyCode()">دخول متجري</button>
+<button class="btn gray" onclick="showChoice()">رجوع</button>
+<div class="note">الرمز يستخدم مرة وحدة بس، وينتهي بعد 10 دقايق.</div>
+</div>
+
 <div class="box" id="formBox"><h2>أنشئ متجرك 🏪</h2><p>املأ بيانات متجرك، وسيتم إرساله لإدارة سوقنا للمراجعة والموافقة</p>
 <label>اسم المتجر *</label><input id="sName" class="green" placeholder="مثال: متجر النور">
 <label>الاسم كامل *</label><input id="sFullName" class="green" placeholder="مثال: محمد أحمد علي">
 <label>حساب مصرفي <small>(اختياري)</small></label><input id="sBank" class="green" placeholder="مثال: الكريمي - 123456789 أو اتركه فاضي">
-<label>رقم الواتس آب *</label><input id="sPhone" class="green" placeholder="مثال: 739412557">
+<label>رقم الواتس آب *</label><input id="sPhone" class="green" type="tel" placeholder="مثال: 739412557">
 <label>نوع منتجاتك *</label><select id="sCat"><option>عطور</option><option>عناية بالبشرة</option><option>مكياج</option><option>هدايا</option><option>ملابس وأزياء</option><option>أخرى</option></select>
 <label>المدينة *</label><select id="sCity"><option>المكلا</option><option>الشحر</option><option>غيل باوزير</option><option>سيئون</option><option>تريم</option><option>القطن</option><option>الريدة الشرقية</option><option>غيل بن يمين</option><option>الديس الشرقية</option></select>
 <label>🖼️ خلفية متجرك * - اختر صورة تجذب الزبائن</label>
 <div class="coverBox" onclick="document.getElementById('sCover').click()"><span>🖼️</span><p>اضغط لاختيار خلفية متجرك<br><small>صورة محلك أو بضاعتك - ستظهر في الرئيسية</small></p></div>
 <input id="sCover" type="file" accept="image/*" style="display:none" onchange="previewCover()">
 <img id="coverPreview" class="coverPreview">
-<button class="btn" onclick="createStore()">إرسال طلب إنشاء المتجر</button>
+<button class="btn" id="createBtn" onclick="createStore()">إرسال طلب إنشاء المتجر</button>
+<button class="btn gray" onclick="showChoice()">رجوع</button>
 <div class="note">⚠️ تنبيه: متجرك لن يظهر للزبائن إلا بعد موافقة إدارة سوقنا.<br>سنراجع طلبك قريباً.</div>
 </div>
+
 <div class="box" id="done"><h2 id="doneName"></h2><p>تم إرسال طلبك بنجاح، ومتجرك الآن قيد المراجعة.</p>
 <div class="note">الخطوة الأخيرة: أكّد رقمك عند الإدارة عشان تتم الموافقة على متجرك.</div>
 <button class="btn whats" onclick="confirmWhatsApp()">تأكيد رقمي عبر واتس آب ✅</button>
-<button class="btn gray" onclick="window.location.href='seller.html?v=5'">إضافة منتجاتي الآن</button>
+<button class="btn gray" onclick="window.location.href='seller.html?v=6'">إضافة منتجاتي الآن</button>
 </div>
-<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="stores.html"><div>🔍<br>المتاجر</div></a><a href="create-store.html"><div class="on">➕<br>أنشئ متجر</div></a></div>
+<div class="bottom"><a href="index.html"><div>🏠<br>الرئيسية</div></a><a href="all-stores.html"><div>🔍<br>المتاجر</div></a><a href="create-store.html"><div class="on">➕<br>أنشئ متجر</div></a></div>
 <script>
 let myStore=JSON.parse(localStorage.getItem('suqna_my_store')||'null');
+if(myStore){location.replace('my-store.html');}
 let menu=document.getElementById('menu');
-if(myStore){menu.innerHTML='<button onclick="showCity()">مدينتي <span>📍</span></button><a href="my-store.html">متجري <span>🏪</span></a><a href="my-orders.html">طلبات متجري <span>🧾</span></a><button onclick="logoutStore()">تسجيل خروج من المتجر <span>🚪</span></button><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button>';}
-else{menu.innerHTML='<button onclick="showCity()">مدينتي <span>📍</span></button><a href="create-store.html">إنشاء متجر <span>🏪</span></a><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button>';}
-function logoutStore(){if(!confirm('متأكد تريد تسجيل الخروج من المتجر؟'))return;localStorage.removeItem('suqna_my_store');location.reload();}
-function showCity(){let my=JSON.parse(localStorage.getItem('suqna_my_store')||'null');if(my){alert('مدينتك: '+my.city+'\nمتجرك: '+my.name);}else{let c=prompt('اكتب مدينتك:','عدن');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}}
+menu.innerHTML='<button onclick="showCity()">مدينتي <span>📍</span></button><a href="create-store.html">إنشاء متجر <span>🏪</span></a><button onclick="contact()">تواصل معنا <span>💬</span></button><button onclick="rules()">قوانين سوقنا <span>📜</span></button><button onclick="shareSuqna()">رابط سوقنا <span>🔗</span></button>';
+function normPhone(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('967'))p=p.slice(3);if(p.startsWith('0'))p=p.slice(1);return p;}
+function hideAll(){['choiceBox','returnBox','codeBox','formBox','done'].forEach(id=>document.getElementById(id).style.display='none');}
+function showChoice(){hideAll();document.getElementById('choiceBox').style.display='block';window.scrollTo(0,0);}
+function showReturn(){hideAll();document.getElementById('returnBox').style.display='block';window.scrollTo(0,0);}
+function showForm(){hideAll();document.getElementById('formBox').style.display='block';window.scrollTo(0,0);}
+let myRequestId=null;
+async function requestReturn(){
+let phone=normPhone(document.getElementById('rPhone').value);
+if(phone.length<9){alert('اكتب رقم واتس آب صحيح');return;}
+let btn=document.getElementById('returnBtn');btn.disabled=true;btn.innerText='جاري البحث عن متجرك...';
+if(window.suQnaPull){try{await window.suQnaPull();}catch(e){}}
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let store=stores.find(s=>normPhone(s.phone)===phone);
+btn.disabled=false;btn.innerText='إرسال طلب الرجوع';
+if(!store){alert('ما لقينا متجر مربوط بهذا الرقم ⚠️\nتأكد من الرقم، أو أنشئ متجر جديد');return;}
+let code=String(Math.floor(1000+Math.random()*9000));
+myRequestId='ret-'+Date.now();
+let reqs=JSON.parse(localStorage.getItem('suqna_return_requests')||'[]');
+reqs=reqs.filter(r=>normPhone(r.phone)!==phone);
+reqs.push({id:myRequestId,phone:phone,storeName:store.name,code:code,status:'pending',created:Date.now(),expires:Date.now()+10*60*1000});
+localStorage.setItem('suqna_return_requests',JSON.stringify(reqs));
+if(window.suQnaPush) await window.suQnaPush();
+hideAll();document.getElementById('codeBox').style.display='block';
+document.getElementById('codeText').innerText='تم إرسال طلبك للإدارة للرجوع لمتجر "'+store.name+'"، انتظر الرمز على واتس آب ⏳';
+window.scrollTo(0,0);
+}
+async function verifyCode(){
+let code=document.getElementById('codeInput').value.trim();
+if(code.length!==4){alert('اكتب الرمز المكون من 4 أرقام');return;}
+if(window.suQnaPull){try{await window.suQnaPull();}catch(e){}}
+let reqs=JSON.parse(localStorage.getItem('suqna_return_requests')||'[]');
+let req=reqs.find(r=>r.id===myRequestId);
+if(!req){alert('طلبك ما عاد موجود، أرسل طلب رجوع جديد');showReturn();return;}
+if(Date.now()>req.expires){alert('انتهت مدة الرمز ⚠️\nأرسل طلب رجوع جديد');showReturn();return;}
+if(req.status==='rejected'){alert('تم رفض طلبك من الإدارة ❌\nتواصل معنا واتس آب للاستفسار');return;}
+if(req.status!=='approved'){alert('طلبك لسه بانتظار موافقة الإدارة ⏳\nانتظر يوصلك الرمز على واتس آب');return;}
+if(code!==req.code){alert('الرمز غلط ⚠️\nتأكد من الرمز اللي وصلك واتس آب');return;}
+let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+let store=stores.find(s=>normPhone(s.phone)===normPhone(req.phone));
+if(!store){alert('متجرك ما عاد موجود، يمكن انحذف نهائياً');return;}
+if(store.status==='hidden'){store.status=store.hiddenFrom||'approved';delete store.hiddenFrom;}
+localStorage.setItem('suqna_stores',JSON.stringify(stores));
+localStorage.setItem('suqna_my_store',JSON.stringify(store));
+reqs=reqs.filter(r=>r.id!==myRequestId);
+localStorage.setItem('suqna_return_requests',JSON.stringify(reqs));
+if(window.suQnaPush) await window.suQnaPush();
+alert('أهلاً بعودتك ✅\nرجع متجرك "'+store.name+'" ومنتجاتك مثل ما كانت');
+location.href='my-store.html';
+}
+function showCity(){let c=prompt('اكتب مدينتك:','المكلا');if(c){localStorage.setItem('suqna_city',c);alert('تم حفظ مدينتك: '+c+' 📍');}}
 function contact(){window.open('https://wa.me/967739412557?text='+encodeURIComponent('السلام عليكم، تواصلت معكم من سوقنا'),'_blank');}
 function rules(){alert('📜 قوانين سوقنا\n1- يمنع بيع المنتجات الممنوعة\n2- يجب أن تكون الأسعار واضحة وحقيقية\n3- يجب احترام الزبائن والبائعين\n4- أي غش يؤدي لحذف المتجر');}
 function shareSuqna(){let link='https://zabadhaweis911-collab.github.io/Suoqna-/';let text='🛍️ سوقنا - كل ما تحتاجه في سوق واحد\nثبّت التطبيق وتسوّق من متاجرك المحلية 👇\n'+link;if(navigator.share){navigator.share({title:'سوقنا',text:text,url:link});}else if(navigator.clipboard){navigator.clipboard.writeText(link).then(()=>{alert('تم نسخ رابط سوقنا ✅\n'+link);});}else{prompt('انسخ رابط سوقنا:',link);}}
@@ -42,20 +112,22 @@ window.open('https://wa.me/967739412557?text='+encodeURIComponent(msg),'_blank')
 async function createStore(){
 let name=document.getElementById('sName').value.trim();
 let fullName=document.getElementById('sFullName').value.trim();
-let phone=document.getElementById('sPhone').value.trim();
-if(!name||!fullName||!phone){alert('اكتب اسم المتجر والاسم الكامل ورقم الواتس آب');return;}
+let phone=normPhone(document.getElementById('sPhone').value);
+if(!name||!fullName||phone.length<9){alert('اكتب اسم المتجر والاسم الكامل ورقم واتس آب صحيح');return;}
 if(!coverData){alert('اختر خلفية لمتجرك 🖼️');return;}
-let btn=document.querySelector('.btn'); btn.disabled=true; btn.innerText='جاري إرسال طلبك... لا تسكر الصفحة';
+let btn=document.getElementById('createBtn');btn.disabled=true;btn.innerText='جاري إرسال طلبك... لا تسكر الصفحة';
+if(window.suQnaPull){try{await window.suQnaPull();}catch(e){}}
 let stores=JSON.parse(localStorage.getItem('suqna_stores')||'[]');
+if(stores.some(s=>normPhone(s.phone)===phone)){btn.disabled=false;btn.innerText='إرسال طلب إنشاء المتجر';alert('هذا الرقم عنده متجر من قبل ⚠️\nإذا هذا متجرك، ارجع له من خيار الرجوع إلى متجرك السابق');showReturn();document.getElementById('rPhone').value=phone;return;}
+if(stores.some(s=>s.name.trim()===name)){btn.disabled=false;btn.innerText='إرسال طلب إنشاء المتجر';alert('فيه متجر بنفس الاسم، غيّر الاسم شوي');return;}
 let newStore={name:name,fullName:fullName,bank:document.getElementById('sBank').value.trim(),phone:phone,cat:document.getElementById('sCat').value,city:document.getElementById('sCity').value,cover:coverData,img:coverData,status:'pending',date:new Date().toLocaleDateString('ar')};
 stores.push(newStore);
 try{localStorage.setItem('suqna_stores',JSON.stringify(stores));localStorage.setItem('suqna_my_store',JSON.stringify(newStore));}catch(e){alert('الصورة كبيرة أو ذاكرة التطبيق ممتلئة، اختر صورة أصغر');btn.disabled=false;btn.innerText='إرسال طلب إنشاء المتجر';return;}
 if(window.suQnaPush) await window.suQnaPush();
-document.getElementById('formBox').style.display='none';
-document.getElementById('done').style.display='block';
-document.getElementById('doneName').innerHTML=name+(newStore.status==='approved'?' <span class="verified">✓</span>':'');
+hideAll();document.getElementById('done').style.display='block';
+document.getElementById('doneName').innerText=name;
 window.scrollTo(0,0);
 }
 </script>
-<script type="module" src="firebase-sync.js?v=5"></script>
+<script type="module" src="firebase-sync.js?v=6"></script>
 </body></html>
